@@ -8,7 +8,7 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.1.4'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.0'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
 $releasesUrl = 'https://github.com/kaueyago/Kaue-Modz/releases/latest'
 $updateApiUrl = 'https://api.github.com/repos/kaueyago/Kaue-Modz/releases/latest'
 $xUrl = 'https://x.com/eukaueyago'
@@ -226,6 +226,40 @@ if (Test-Path $stateFile) {
         </ControlTemplate.Triggers>
       </ControlTemplate></Setter.Value></Setter>
     </Style>
+
+    <Style x:Key="DarkComboItem" TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="#F2F2F5"/><Setter Property="Background" Value="#16161D"/>
+      <Setter Property="Padding" Value="12,9"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+        <Border x:Name="b" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="6" Margin="4,2"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="#3D0F16"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="#5A1018"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="DarkCombo" TargetType="ComboBox">
+      <Setter Property="Foreground" Value="#F2F2F5"/><Setter Property="Background" Value="#1A1A20"/>
+      <Setter Property="BorderBrush" Value="#2E2E38"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Height" Value="40"/><Setter Property="ItemContainerStyle" Value="{StaticResource DarkComboItem}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+        <Grid>
+          <ToggleButton x:Name="Toggle" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+              <Border x:Name="b" Background="#1A1A20" BorderBrush="#2E2E38" BorderThickness="1" CornerRadius="8"/>
+              <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#E10600"/></Trigger>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#E10600"/><Setter TargetName="b" Property="Background" Value="#241016"/></Trigger></ControlTemplate.Triggers>
+            </ControlTemplate></ToggleButton.Template>
+          </ToggleButton>
+          <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="12,0,36,0" VerticalAlignment="Center"/>
+          <Path IsHitTestVisible="False" Data="M0,0 L5,6 L10,0" Stroke="#FF4D4D" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"/>
+          <Popup x:Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+            <Border Background="#16161D" BorderBrush="#5A1A1A" BorderThickness="1" CornerRadius="10" Padding="4" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="320">
+              <ScrollViewer><ItemsPresenter/></ScrollViewer>
+            </Border>
+          </Popup>
+        </Grid>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
   </Window.Resources>
 
   <Grid>
@@ -264,7 +298,7 @@ if (Test-Path $stateFile) {
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <Grid Grid.Row="0" Margin="4,0,2,14">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-          <Image x:Name="LogoImg" Height="34" Width="44" Stretch="UniformToFill" HorizontalAlignment="Left" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <Image x:Name="LogoImg" Height="48" Width="48" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
           <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
             <TextBlock Text="Kauê Modz" FontSize="15" FontWeight="SemiBold"/>
             <TextBlock FontSize="11" Foreground="{StaticResource Subtle}"><Run Text="v"/><Run x:Name="VerRun" Text=""/></TextBlock>
@@ -317,16 +351,19 @@ if (Test-Path $stateFile) {
       <ScrollViewer x:Name="PagePlay" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <Border CornerRadius="12" Height="300" Margin="0,14,12,22" BorderBrush="#26262E" BorderThickness="1" ClipToBounds="True">
-            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#17171E" Offset="0"/><GradientStop Color="#120608" Offset="0.55"/><GradientStop Color="#3D0A12" Offset="1"/></LinearGradientBrush></Border.Background>
-            <Grid Margin="28,22,28,26">
-              <Grid VerticalAlignment="Bottom"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Bottom">
-                  <TextBlock Text="Jogar rápido" FontSize="28" FontWeight="Bold"/>
-                  <TextBlock Text="Configure uma vez: escolha o gerador e os ajustes. Depois é só clicar em JOGAR." FontSize="13.5" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/>
-                  <TextBlock Text="Larp + VODKA 0.7.1 · Frame Gen até 6x · mods e saves em um só lugar" FontSize="12.5" Foreground="{StaticResource Subtle}" Margin="0,3,0,0"/>
-                </StackPanel>
-                <Button x:Name="BtnPlayHero" Grid.Column="1" Cursor="Hand" VerticalAlignment="Bottom"><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="b" Background="#E10600" CornerRadius="8" Padding="34,13"><TextBlock Text="&#x25B6;  JOGAR" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF2A2A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Button.Template></Button>
+          <Border CornerRadius="12" Height="300" Margin="0,14,12,22" BorderBrush="#5A1A1A" BorderThickness="1" ClipToBounds="True" Background="#120608">
+            <Grid>
+              <Image x:Name="HeroImg" Stretch="UniformToFill"/>
+              <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#E60B0B0F" Offset="0"/><GradientStop Color="#660B0B0F" Offset="0.45"/><GradientStop Color="#000B0B0F" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+              <Grid Margin="28,22,28,26">
+                <Grid VerticalAlignment="Bottom"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <StackPanel VerticalAlignment="Bottom">
+                    <TextBlock Text="KAUÊ MODZ" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D"/>
+                    <TextBlock Text="Jogar rápido" FontSize="34" FontWeight="Bold" Margin="0,4,0,0"/>
+                    <TextBlock Text="Larp + VODKA 0.7.1 · Frame Gen até 6x · mods e saves em um só lugar" FontSize="12.5" Foreground="#D8D8E2" Margin="0,6,0,0"/>
+                  </StackPanel>
+                  <Button x:Name="BtnPlayHero" Grid.Column="1" Cursor="Hand" VerticalAlignment="Bottom"><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="b" Background="#E10600" CornerRadius="8" Padding="34,13"><TextBlock Text="&#x25B6;  JOGAR" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF2A2A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Button.Template></Button>
+                </Grid>
               </Grid>
             </Grid>
           </Border>
@@ -497,7 +534,7 @@ if (Test-Path $stateFile) {
               <TextBlock Style="{StaticResource Section}" Margin="0,0,0,4" Text="PRESETS DE SAVE"/>
               <TextBlock Style="{StaticResource Hint}" FontSize="12" Margin="0,0,0,10" Text="Escolha um preset (igual ao Americas Launcher) e clique em Instalar: ele baixa e instala no lugar certo do Kauê Modz. Seu save atual vira backup antes. Prefere manual? Use Abrir pasta acima."/>
               <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <ComboBox x:Name="SavePresetBox" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="SavePresetBox" Style="{StaticResource DarkCombo}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
                 <Button x:Name="BtnSavePreset" Grid.Column="1" Style="{StaticResource Btn}" FontSize="12.5"><TextBlock Text="Instalar preset" FontWeight="SemiBold" Foreground="#FF4D4D"/></Button>
               </Grid>
             </StackPanel>
@@ -512,14 +549,14 @@ if (Test-Path $stateFile) {
       </ScrollViewer>
 
       <!-- pagina Graficos Avancados (ETAPA 44): as opcoes graficas do F10, montadas pelo codigo a partir de bin\graficos-avancados.txt -->
-      <Grid x:Name="PageGraphics" Grid.Row="0" Margin="34,0,22,0" Visibility="Collapsed">
+      <Grid x:Name="PageGraphics" Grid.Row="0" Margin="34,14,22,0" Visibility="Collapsed">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
         <StackPanel Grid.Row="0">
           <TextBlock Text="Gráficos Avançados" FontSize="30" FontWeight="Bold"/>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,14" Text="As mesmas opções gráficas do F10, para ajustar antes de abrir o jogo. Cada mudança é salva na hora no settings.ini. Padrão do jogo: deixa o valor que o jogo usaria. Geração de quadros e multiplicador ficam na aba Jogar."/>
           <WrapPanel x:Name="GraphicsTabs" Margin="0,0,0,8"/>
         </StackPanel>
-        <ScrollViewer x:Name="GraphicsScroll" Grid.Row="0" VerticalScrollBarVisibility="Hidden" Padding="0,0,0,10">
+        <ScrollViewer x:Name="GraphicsScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,10"><ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
           <StackPanel x:Name="GraphicsList"/>
         </ScrollViewer>
       </Grid>
@@ -667,6 +704,20 @@ if (Test-Path $stateFile) {
         <StackPanel>
           <TextBlock Text="Correções realizadas" FontSize="30" FontWeight="Bold" Margin="0,0,0,6"/>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,18" Text="Tudo o que foi corrigido e melhorado no Kauê Modz até agora, incluindo erros do VODKA e do Larp que a nossa build resolveu."/>
+          <Border Style="{StaticResource Panel}" Padding="18,16,18,10"><StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="PORT VODKA 0.6.3 → 0.7.1 (TUDO QUE VEIO DO PORT)"/>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.6.3: menu inicial responde enquanto pipelines compilam; alinhamento de renderização restaurado atrás dos reflexos listrados; hotfix de entrada do menu e reflexos."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.0: saves em segundo plano; FOV de primeira pessoa 70°–120° no F10; página de Mods/VISE; suporte experimental Radeon RDNA 2+."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.0: colunas granuladas e blocos quadrados nas sombras ray-traced corrigidos; reflexos Ultra GI listrados corrigidos; overlay F9 redimensionável."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: partículas corrigidas — fumaça não pisca nem troca de textura (emissores casados às próprias texturas em GPUs de 32 lanes)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: streaming de texturas mais estável (textura completa anterior mantida se faltar VRAM), reflexos na água corrigidos e menos travadas de streaming."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: preparação de shaders mais estável — até 8 configurações no cache, retomada quando a RAM volta, progresso visível e shaders mantidos mesmo se o cache em disco falhar."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: controles mais confiáveis — retorno após fechar o F10 mesmo com drift, botões do mouse liberados ao perder foco e prompts seguindo seu binding."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: Radeon — vidro do carro pulado na RX 6000 (evita hang de driver), padrões RDNA 3 na RX 7600M XT e matemática mais conservadora nas RX 9000."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: diagnósticos melhores — DLL/função faltante nomeada, parada antes do gameplay se o D3D12 falhar e leitura de save inconsistente rejeitada."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: limite de 40 FPS explícito preservado, histórico do FSR resetado após upscale perdido e Frame Warp opt-in (desligado por padrão)."/></Grid>
+            </StackPanel></Border>
+
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="DESEMPENHO E ESTABILIDADE"/>
@@ -925,7 +976,8 @@ function Read-Image([string]$path) {
     $b = New-Object Windows.Media.Imaging.BitmapImage
     $b.BeginInit(); $b.CacheOption = 'OnLoad'; $b.UriSource = [Uri]$path; $b.EndInit(); $b.Freeze(); $b
 }
-$logoImg = Read-Image (Join-Path $bin 'assets\logo.png')
+$logoImg = Read-Image (Join-Path $bin 'assets\logo-sidebar.png'); if (-not $logoImg) { $logoImg = Read-Image (Join-Path $bin 'assets\logo.png') }
+$heroImg = Read-Image (Join-Path $bin 'assets\hero.jpg'); if ($heroImg) { $win.FindName('HeroImg').Source = $heroImg }
 if ($logoImg) { $win.FindName('LogoImg').Source = $logoImg; $win.FindName('WelcomeLogo').Source = $logoImg }
 # contato: X e YouTube, nas abas Sobre e Orientacoes
 foreach ($n in 'BtnDiscord', 'BtnDiscordGuide', 'BtnYoutubeAbout') {

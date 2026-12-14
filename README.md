@@ -10,7 +10,7 @@
 
 Build feita por **Kauê Modz** — YouTube: <https://www.youtube.com/@eukaueyago> · X: <https://x.com/eukaueyago>
 
-Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a placas AMD. Traz um launcher próprio, em preto e vermelho, design novo v1.1 (sidebar moderna estilo Americas Launcher, aba Mods estilo VODKA com toggles, pasta extra e console), onde você escolhe o gerador de quadros, o multiplicador e o console, e ajusta todas as opções gráficas antes de jogar.
+Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a placas AMD. Traz um launcher próprio, em preto e vermelho, v1.0 final: layout AmericasLauncher adaptado e autêntico Kauê Modz em preto/vermelho, hero Jogar rápido com arte GTA 6, nova logo KM na sidebar, aba Mods estilo VODKA com toggles, pasta extra e console, onde você escolhe o gerador de quadros, o multiplicador e o console, e ajusta todas as opções gráficas antes de jogar.
 
 > [!WARNING]
 > **O suporte a placas AMD é experimental.** O launcher detecta a placa sozinho: NVIDIA abre o núcleo VODKA, AMD abre o núcleo do Larp (larp-amd 4.7.3). Ainda não testamos numa AMD de verdade, e há relatos de crashes em algumas placas. Placas Intel não são suportadas. Placas GTX não têm suporte oficial: o launcher avisa e deixa marcado o FSR 3 FG em 2x para quem quiser tentar.
@@ -78,10 +78,10 @@ No launcher, a aba **Gráficos Avançados** traz as mesmas opções gráficas do
 
 ## O que tem aqui
 
-- Launcher gráfico (`bin/launcher.ps1`), aberto por `Kauê Modz Launcher.exe` (fonte em `bin/assets/launcher-exe.cs`), em preto e vermelho, design novo v1.1 (sidebar moderna estilo Americas Launcher, aba Mods estilo VODKA com toggles, pasta extra e console), com atualização automática pelo aviso de nova versão (`bin/updater.ps1`).
+- Launcher gráfico (`bin/launcher.ps1`), aberto por `Kauê Modz Launcher.exe` (fonte em `bin/assets/launcher-exe.cs`), em preto e vermelho, v1.0 final: layout AmericasLauncher adaptado e autêntico Kauê Modz em preto/vermelho, hero Jogar rápido com arte GTA 6, nova logo KM na sidebar, aba Mods estilo VODKA com toggles, pasta extra e console, com atualização automática pelo aviso de nova versão (`bin/updater.ps1`).
 - `bin/placa.ps1`: descobre se a placa é NVIDIA ou AMD pelo código do fabricante.
 - `bin/launch.ps1`: abre o `vodka.exe` (NVIDIA) ou o `larp-amd/larp.exe` (AMD) com o gerador escolhido e o tema vermelho do menu.
-- `bin/vodka.exe` (na Release): o [VODKA v0.6.3](https://github.com/skuza-oss/vodka) compilado pelo StivenLVDK. As mudanças (6x, menus em português, o visual novo do F10 portado do Larp e o título da janela) estão em `bin/licencas-vodka/fonte-stivenlarp/`, e a receita da compilação em `BUILD.txt`. Nada de qualidade de imagem foi alterado.
+- `bin/vodka.exe` (na Release): o [VODKA v0.7.1](https://github.com/skuza-oss/vodka) oficial (tudo do 0.6.3 pra frente: saves em segundo plano, FOV de primeira pessoa, Mods/VISE, partículas, shaders e streaming corrigidos), F10 em português.
 - `bin/larp-amd/larp.exe` (na Release): o [larp-amd 4.7.3](https://github.com/iceboerg00/larp-amd), de iceboerg00, recompilado com o MVFG, o visual e os ajustes do StivenLVDK (`bin/larp-amd/stivenlvdk-larp.patch`). Não é uma build oficial do larp-amd nem do LarpCity.
 - Configurações otimizadas em `data/7952987A/settings.ini`, e "Restaurar padrão" no launcher para voltar a elas.
 
@@ -104,19 +104,13 @@ GPL-3.0, a mesma do StivenLVDK, do VODKA e do Larp (veja `LICENSE`). Os componen
 Projeto de fã, sem nenhuma ligação com a Rockstar Games ou a Take-Two Interactive.
 
 
-## v1.1.1
+## v1.0 final
 
-- **1 só .exe**: `Kaue-Modz-Launcher.exe` instala em `%LOCALAPPDATA%\KaueModz\app`; mods em `%LOCALAPPDATA%\KaueModz\mods` (migra de `bin\mods`), abertos pelo launcher.
-- Aba Mods: botão **Instalar Kauê Modz Menu** baixa da Release e instala na pasta de mods.
-- Saves: importar busca no PC (Larp/VODKA), Abrir pasta manual e **presets de save** igual Americas Launcher, instalando em `data\7952987A\saves` com backup do atual.
-## v1.1.2
+Versão final consolidada, com tudo junto:
 
-- Layout novo estilo Americas Launcher (hero grande, sidebar larga, cards arredondados), mantendo as cores preto e vermelho do Kauê Modz.
-- Atualização automática com barra de progresso: download em segundo plano, sem travar a janela, mostrando % e MB baixados.
-- Núcleo atualizado para o **VODKA v0.7.1** (tudo do 0.6.3 pra frente), funcionando igual ao jogo: saves em segundo plano, FOV de primeira pessoa no F10, Mods/VISE, partículas/shaders corrigidos, F10 em pt-BR. O pacote de atualização também troca o núcleo.
-## v1.1.3
-
-- Front refeito como cópia do layout do AmericasLauncher (barra de título no topo, sidebar 240px com categorias Geral/Jogar/Biblioteca/Mais, hero "Jogar rápido", cards planos), com poucas modificações para ficar autêntico Kauê Modz na paleta preto/vermelho. Todo o back e as funções do Kauê Modz continuam os mesmos. Crédito do layout nos créditos do launcher (AmericasLauncher, GPL-3.0).
-## v1.1.4
-
-- Layout Americas adaptado e funcional para o Kauê Modz, sem enfeite desnecessário: hero menor com botão JOGAR de verdade, sidebar só com o que funciona (Início, Correções, Gráficos Avançados, Mods, Orientações, Sobre e créditos, Siga-nos no X).
+- **1 só .exe**: `Kaue-Modz-Launcher.exe` instala em `%LOCALAPPDATA%\KaueModz\app`; mods em `%LOCALAPPDATA%\KaueModz\mods`, abertos pelo launcher. Botão **Instalar Kauê Modz Menu** na aba Mods.
+- **Layout AmericasLauncher adaptado**, autêntico Kauê Modz em preto/vermelho: barra de título, sidebar com categorias e nova logo KM, hero **Jogar rápido** com arte GTA 6 personalizada, aba Mods igual aos prints do VODKA, sem tirar nenhuma funcionalidade.
+- **Núcleo VODKA v0.7.1** (tudo do 0.6.3 pra frente), F10 em pt-BR; aba **Correções** lista as correções do port versão a versão.
+- **Atualização automática com barra de progresso** pelo aviso no launcher, sem travar a janela.
+- **Saves**: importar buscando no PC, Abrir pasta manual e presets de save (dropdown no visual do launcher) instalando no lugar certo, com backup.
+- Créditos mantidos: StivenLVDK/Stiven Melo, VODKA/skuza, Larp/LarpCity, larp-amd, AmericasLauncher (layout), dlssg_sm86 e demais componentes nas licenças próprias.
