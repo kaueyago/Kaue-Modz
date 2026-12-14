@@ -10,7 +10,7 @@
 
 Build feita por **Kauê Modz** — YouTube: <https://www.youtube.com/@eukaueyago> · X: <https://x.com/eukaueyago>
 
-Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a placas AMD. Traz um launcher próprio, em preto e vermelho, onde você escolhe o gerador de quadros, o multiplicador e o console, e ajusta todas as opções gráficas antes de jogar.
+Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a placas AMD. Traz um launcher próprio, em preto e vermelho, design novo v1.1 (sidebar moderna estilo Americas Launcher, aba Mods estilo VODKA com toggles, pasta extra e console), onde você escolhe o gerador de quadros, o multiplicador e o console, e ajusta todas as opções gráficas antes de jogar.
 
 > [!WARNING]
 > **O suporte a placas AMD é experimental.** O launcher detecta a placa sozinho: NVIDIA abre o núcleo VODKA, AMD abre o núcleo do Larp (larp-amd 4.7.3). Ainda não testamos numa AMD de verdade, e há relatos de crashes em algumas placas. Placas Intel não são suportadas. Placas GTX não têm suporte oficial: o launcher avisa e deixa marcado o FSR 3 FG em 2x para quem quiser tentar.
@@ -78,7 +78,7 @@ No launcher, a aba **Gráficos Avançados** traz as mesmas opções gráficas do
 
 ## O que tem aqui
 
-- Launcher gráfico (`bin/launcher.ps1`), aberto por `Kauê Modz Launcher.exe` (fonte em `bin/assets/launcher-exe.cs`), em preto e vermelho, com atualização automática pelo aviso de nova versão (`bin/updater.ps1`).
+- Launcher gráfico (`bin/launcher.ps1`), aberto por `Kauê Modz Launcher.exe` (fonte em `bin/assets/launcher-exe.cs`), em preto e vermelho, design novo v1.1 (sidebar moderna estilo Americas Launcher, aba Mods estilo VODKA com toggles, pasta extra e console), com atualização automática pelo aviso de nova versão (`bin/updater.ps1`).
 - `bin/placa.ps1`: descobre se a placa é NVIDIA ou AMD pelo código do fabricante.
 - `bin/launch.ps1`: abre o `vodka.exe` (NVIDIA) ou o `larp-amd/larp.exe` (AMD) com o gerador escolhido e o tema vermelho do menu.
 - `bin/vodka.exe` (na Release): o [VODKA v0.6.3](https://github.com/skuza-oss/vodka) compilado pelo StivenLVDK. As mudanças (6x, menus em português, o visual novo do F10 portado do Larp e o título da janela) estão em `bin/licencas-vodka/fonte-stivenlarp/`, e a receita da compilação em `BUILD.txt`. Nada de qualidade de imagem foi alterado.

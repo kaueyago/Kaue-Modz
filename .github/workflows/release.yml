@@ -91,7 +91,8 @@ jobs:
           **O Kauê Modz não inclui o jogo.** Você precisa ter a sua própria cópia do GTA 6 de Xbox: escolha a pasta que tem o arquivo ``game_scarlett_master.exe``.
 
           ### O que tem nesta versão
-          - Launcher próprio em **preto e vermelho**, com logo e ícone novos do Kauê Modz.
+          - **Design novo completo v1.1**: launcher profissional e moderno em preto e vermelho, inspirado no Americas Launcher e no VODKA, exclusivo do Kauê Modz, com ícone novo vermelho.
+          - **Aba Mods igual aos prints do VODKA**: Mods nativos com toggle, pasta de mods com Abrir pasta, lista de .dll/.asi com toggle e selo ViceHook, pasta extra de mods (Procurar...), Console e Atualizar.
           - **Aba Mods** igual à do VODKA: pasta ``bin\mods`` — o que você colocar dentro (.dll/.asi e pastas de dados do mod) é o mod; marcar/desmarcar ativa/desativa, e dá para desligar todos os mods nativos.
           - **Atualização automática** pelo aviso no launcher.
           - Dúvidas e ajuda pelo X: https://x.com/eukaueyago (sem servidor no Discord).

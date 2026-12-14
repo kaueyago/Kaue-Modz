@@ -62,6 +62,7 @@ if (-not (Test-Path $env:LARP_MODS_DIR)) { New-Item -ItemType Directory -Force $
 try {
     $launcherState = Get-Content (Join-Path $bin 'launcher.json') -Raw -ErrorAction Stop | ConvertFrom-Json
     if ($launcherState.nativeMods -eq 'off') { $env:LARP_NO_MODS = '1' }
+    if ($launcherState.extraModsDir -and (Test-Path $launcherState.extraModsDir)) { $env:LARP_EXTRA_MODS_DIR = $launcherState.extraModsDir }
 } catch {}
 $env:LARP_CACHE_DIR = Join-Path $here 'cache'
 $env:LARP_DATA_DIR = Join-Path $here 'data'
