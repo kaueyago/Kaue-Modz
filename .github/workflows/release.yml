@@ -60,7 +60,7 @@ jobs:
           if (-not (Test-Path (Join-Path $pkg 'bin\mods'))) { New-Item -ItemType Directory -Force (Join-Path $pkg 'bin\mods') | Out-Null }
           # compila o exe do launcher com o icone novo
           $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-          & $csc /target:winexe "/win32icon:$pkg\bin\assets\icon.ico" "/out:$pkg\Kauê Modz Launcher.exe" "$pkg\bin\assets\launcher-exe.cs"
+          & $csc /target:winexe /reference:System.IO.Compression.FileSystem.dll "/win32icon:$pkg\bin\assets\icon.ico" "/out:$pkg\Kauê Modz Launcher.exe" "$pkg\bin\assets\launcher-exe.cs"
           if ($LASTEXITCODE -ne 0) { throw 'csc falhou' }
           # pacote completo
           Compress-Archive -Path $pkg -DestinationPath "Kaue-Modz-v$v.zip" -Force
