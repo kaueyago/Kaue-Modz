@@ -885,11 +885,11 @@ if (Test-Path $stateFile) {
     <Border x:Name="UpdateProgressPanel" Grid.RowSpan="3" Grid.ColumnSpan="2" Background="#CC0B0B0F" Visibility="Collapsed">
       <Border Background="#181212" BorderBrush="#E10600" BorderThickness="1" CornerRadius="16" Width="560" Padding="34,28" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
-          <TextBlock Text="Atualizando o Kauê Modz" FontSize="22" FontWeight="Black" Foreground="#F2F2F5"/>
+          <TextBlock x:Name="UpdateProgressTitle" Text="Atualizando o Kauê Modz" FontSize="22" FontWeight="Black" Foreground="#F2F2F5"/>
           <TextBlock x:Name="UpdateProgressText" Text="Preparando..." FontSize="13" Foreground="#A3A3B5" Margin="0,8,0,16" TextWrapping="Wrap"/>
           <ProgressBar x:Name="UpdateProgress" Minimum="0" Maximum="100" Value="0" Height="14" Foreground="#E10600" Background="#2A2A36" BorderThickness="0"/>
           <TextBlock x:Name="UpdateProgressPct" Text="0%" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D" HorizontalAlignment="Right" Margin="0,8,0,0"/>
-          <TextBlock Text="Pode deixar aberto: o launcher continua respondendo e reabre sozinho no final." FontSize="11.5" Foreground="#7C7C8E" Margin="0,6,0,0"/>
+          <TextBlock x:Name="UpdateProgressHint" Text="Pode deixar aberto: o launcher continua respondendo e reabre sozinho no final." FontSize="11.5" Foreground="#7C7C8E" Margin="0,6,0,0"/>
         </StackPanel>
       </Border>
     </Border>
@@ -986,8 +986,17 @@ foreach ($n in 'BtnDiscord', 'BtnDiscordGuide', 'BtnYoutubeAbout') {
 # Siga-nos no X, no menu lateral e nas abas Sobre e Orientacoes
 foreach ($n in 'BtnServer', 'BtnServerAbout', 'BtnServerGuide') { $win.FindName($n).Add_Click({ Start-Process $xUrl }) }
 $win.AddHandler([Windows.Documents.Hyperlink]::RequestNavigateEvent, [Windows.Navigation.RequestNavigateEventHandler]{ param($s, $e) Start-Process $e.Uri.AbsoluteUri; $e.Handled = $true })
-$iconFile = Join-Path $bin 'assets\icon.ico'
+# icone na barra de tarefas: identidade propria (nao agrupar como PowerShell) + brasao KM
+try {
+    if (-not ('KaueModzShell' -as [type])) {
+        Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static class KaueModzShell { [DllImport("shell32.dll")] public static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)] string AppID); }'
+    }
+    [void][KaueModzShell]::SetCurrentProcessExplicitAppUserModelID('KaueModz.Launcher')
+} catch {}
+$iconFile = Join-Path $bin 'assets\icon.png'
+if (-not (Test-Path $iconFile)) { $iconFile = Join-Path $bin 'assets\icon.ico' }
 if (Test-Path $iconFile) { try { $win.Icon = [Windows.Media.Imaging.BitmapFrame]::Create([Uri]$iconFile) } catch {} }
+try { $win.TaskbarItemInfo = New-Object Windows.Shell.TaskbarItemInfo } catch {}
 
 
 # --- aba Mods v1.1 (igual aos prints do VODKA: toggles, pasta, pasta extra, console) ---
@@ -1749,30 +1758,83 @@ $win.FindName('BtnSavePreset').Add_Click({
     $name = [string]$presetBox.SelectedItem
     if (-not $name) { return }
     if ([Windows.MessageBox]::Show("Instalar o preset '$name'?`n`nSeu save atual será guardado em data\7952987A\saves-backup antes, e o preset entra no lugar dele.", 'Kauê Modz', 'YesNo', 'Question') -ne 'Yes') { return }
-    try {
-        $ui.Status.Text = "Baixando preset $name..."
-        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $url = 'https://raw.githubusercontent.com/isaac-btw/AmericasLauncher/main/saves/' + [Uri]::EscapeDataString("$name.zip")
-        $tmp = Join-Path $env:TEMP ('kaue-modz-preset-' + [guid]::NewGuid().ToString('N'))
-        New-Item -ItemType Directory -Force $tmp | Out-Null
-        $zip = Join-Path $tmp 'preset.zip'
-        Invoke-WebRequest $url -OutFile $zip -UseBasicParsing
-        Expand-Archive $zip -DestinationPath $tmp -Force
-        $srcSaves = Join-Path $tmp 'saves'
-        if (-not (Test-Path $srcSaves)) { $srcSaves = (Get-ChildItem $tmp -Directory -Recurse | Where-Object { $_.Name -eq 'saves' } | Select-Object -First 1).FullName }
-        if (-not $srcSaves -or -not (Get-SaveProfiles $srcSaves)) { throw 'preset sem save reconhecido' }
-        if (Test-Path $saveRoot) {
-            $bk = Join-Path $here ('data\7952987A\saves-backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
-            New-Item -ItemType Directory -Force $bk | Out-Null
-            Copy-Item $saveRoot $bk -Recurse -Force -ErrorAction Stop
+    # barra de progresso igual a da atualizacao: download/instalacao em outra thread, janela nao trava
+    $panel = $win.FindName('UpdateProgressPanel'); $bar = $win.FindName('UpdateProgress')
+    $txt = $win.FindName('UpdateProgressText'); $pct = $win.FindName('UpdateProgressPct')
+    $win.FindName('UpdateProgressTitle').Text = 'Instalando preset de save'
+    $win.FindName('UpdateProgressHint').Text = 'Pode deixar aberto: o launcher continua respondendo até finalizar a instalação.'
+    $panel.Visibility = 'Visible'; $bar.Value = 0; $pct.Text = '0%'; $txt.Text = "Preparando o preset $name..."
+    $ui.Status.Text = "Instalando preset $name..."
+    $presetState = [hashtable]::Synchronized(@{ pct = 2; msg = "Preparando o preset $name..."; done = $false; error = '' })
+    $presetPs = [powershell]::Create()
+    [void]$presetPs.AddScript({
+        param($state, $name, $here, $saveRoot)
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $url = 'https://raw.githubusercontent.com/isaac-btw/AmericasLauncher/main/saves/' + [Uri]::EscapeDataString("$name.zip")
+            $tmp = Join-Path $env:TEMP ('kaue-modz-preset-' + [guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Force $tmp | Out-Null
+            $zip = Join-Path $tmp 'preset.zip'
+            $state.msg = "Baixando preset $name..."
+            $req = [Net.HttpWebRequest]::Create($url); $req.UserAgent = 'Kaue-Modz-Launcher'; $req.Timeout = 900000
+            $resp = $req.GetResponse(); $total = $resp.ContentLength
+            $in = $resp.GetResponseStream(); $out = [IO.File]::Create($zip)
+            $buf = New-Object byte[] 262144; $got = [int64]0
+            try {
+                while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) {
+                    $out.Write($buf, 0, $n); $got += $n
+                    if ($total -gt 0) {
+                        $state.pct = [int](5 + (65 * $got / $total))
+                        $state.msg = ("Baixando preset {0}... {1:N1} de {2:N1} MB" -f $name, ($got/1MB), ($total/1MB))
+                    }
+                }
+            } finally { $out.Close(); $in.Close(); $resp.Close() }
+            $state.pct = 74; $state.msg = 'Extraindo o preset...'
+            Expand-Archive $zip -DestinationPath $tmp -Force
+            $srcSaves = Join-Path $tmp 'saves'
+            if (-not (Test-Path $srcSaves)) { $srcSaves = (Get-ChildItem $tmp -Directory -Recurse | Where-Object { $_.Name -eq 'saves' } | Select-Object -First 1).FullName }
+            if (-not $srcSaves -or -not (Get-ChildItem $srcSaves -Recurse -File -ErrorAction SilentlyContinue)) { throw 'preset sem save reconhecido' }
+            $state.pct = 82; $state.msg = 'Guardando seu save atual em saves-backup...'
+            if (Test-Path $saveRoot) {
+                $bk = Join-Path $here ('data\7952987A\saves-backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
+                New-Item -ItemType Directory -Force $bk | Out-Null
+                Copy-Item $saveRoot $bk -Recurse -Force -ErrorAction Stop
+            }
+            $state.pct = 90; $state.msg = 'Instalando o preset no lugar certo...'
+            New-Item -ItemType Directory -Force $saveRoot | Out-Null
+            $files = @(Get-ChildItem $srcSaves -Recurse -File)
+            $doneFiles = 0
+            foreach ($f in $files) {
+                $rel = $f.FullName.Substring($srcSaves.Length).TrimStart('\')
+                $destFile = Join-Path $saveRoot $rel
+                New-Item -ItemType Directory -Force (Split-Path $destFile) | Out-Null
+                Copy-Item $f.FullName $destFile -Force -ErrorAction Stop
+                $doneFiles++
+                if ($files.Count -gt 0) { $state.pct = [int](90 + (9 * $doneFiles / $files.Count)); $state.msg = "Instalando o preset... arquivo $doneFiles de $($files.Count)" }
+            }
+            Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+            $state.pct = 100; $state.msg = 'Preset instalado.'
+        } catch { $state.error = $_.Exception.Message }
+        $state.done = $true
+    }).AddArgument($presetState).AddArgument($name).AddArgument($here).AddArgument($saveRoot)
+    $presetAsync = $presetPs.BeginInvoke()
+    $presetTimer = New-Object Windows.Threading.DispatcherTimer
+    $presetTimer.Interval = [TimeSpan]::FromMilliseconds(120)
+    $presetTimer.Add_Tick({
+        $bar.Value = [double]$presetState.pct; $pct.Text = "$([int]$presetState.pct)%"; $txt.Text = [string]$presetState.msg
+        $ui.Status.Text = [string]$presetState.msg
+        if (-not $presetState.done) { return }
+        $presetTimer.Stop(); try { $presetPs.EndInvoke($presetAsync) } catch {}; $presetPs.Dispose()
+        $panel.Visibility = 'Collapsed'
+        if ($presetState.error) {
+            $ui.Status.Text = 'Não deu para instalar o preset.'
+            [void][Windows.MessageBox]::Show("Não deu para instalar o preset:`n$($presetState.error)`nSeu save anterior está em data\7952987A\saves-backup.", 'Kauê Modz', 'OK', 'Error')
+            return
         }
-        New-Item -ItemType Directory -Force $saveRoot | Out-Null
-        Copy-Item (Join-Path $srcSaves '*') $saveRoot -Recurse -Force -ErrorAction Stop
-        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
         Show-Saves; $ui.Status.Text = "Preset '$name' instalado. O save anterior ficou em saves-backup."
-    } catch { [void][Windows.MessageBox]::Show("Não deu para instalar o preset:`n$($_.Exception.Message)`nSeu save anterior está em data\7952987A\saves-backup.", 'Kauê Modz', 'OK', 'Error') }
+    }.GetNewClosure())
+    $presetTimer.Start()
 })
-
 
 # --- versao e aviso de versao nova (ETAPA 28) ---
 $win.FindName('VerRun').Text = $appVersion
@@ -1796,6 +1858,7 @@ function Invoke-AutoUpdate {
     $ui.UpdateBox.IsEnabled = $false
     $panel = $win.FindName('UpdateProgressPanel'); $bar = $win.FindName('UpdateProgress')
     $txt = $win.FindName('UpdateProgressText'); $pct = $win.FindName('UpdateProgressPct')
+    $win.FindName('UpdateProgressTitle').Text = 'Atualizando o Kauê Modz'; $win.FindName('UpdateProgressHint').Text = 'Pode deixar aberto: o launcher continua respondendo e reabre sozinho no final.'
     $panel.Visibility = 'Visible'; $bar.Value = 0; $pct.Text = '0%'; $txt.Text = 'Procurando a atualização no GitHub...'
     $ui.Status.Text = 'Atualizando...'
     # Download + extracao rodam em outra thread (runspace): a janela nao trava e a barra anda de verdade.
