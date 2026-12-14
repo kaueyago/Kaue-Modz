@@ -109,3 +109,7 @@ Projeto de fã, sem nenhuma ligação com a Rockstar Games ou a Take-Two Interac
 - **1 só .exe**: `Kaue-Modz-Launcher.exe` instala em `%LOCALAPPDATA%\KaueModz\app`; mods em `%LOCALAPPDATA%\KaueModz\mods` (migra de `bin\mods`), abertos pelo launcher.
 - Aba Mods: botão **Instalar Kauê Modz Menu** baixa da Release e instala na pasta de mods.
 - Saves: importar busca no PC (Larp/VODKA), Abrir pasta manual e **presets de save** igual Americas Launcher, instalando em `data\7952987A\saves` com backup do atual.
+## v1.1.2
+
+- Layout novo estilo Americas Launcher (hero grande, sidebar larga, cards arredondados), mantendo as cores preto e vermelho do Kauê Modz.
+- Atualização automática com barra de progresso: download em segundo plano, sem travar a janela, mostrando % e MB baixados.

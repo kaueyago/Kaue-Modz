@@ -8,7 +8,7 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.1.1'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.1.2'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
 $releasesUrl = 'https://github.com/kaueyago/Kaue-Modz/releases/latest'
 $updateApiUrl = 'https://api.github.com/repos/kaueyago/Kaue-Modz/releases/latest'
 $xUrl = 'https://x.com/eukaueyago'
@@ -22,7 +22,7 @@ if (Test-Path $stateFile) {
 [xml]$xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Kauê Modz" Width="1280" Height="880" WindowStartupLocation="CenterScreen"
+        Title="Kauê Modz" Width="1320" Height="900" WindowStartupLocation="CenterScreen"
         WindowStyle="None" ResizeMode="CanMinimize" Background="#0B0B0F" BorderBrush="#2A2A36" BorderThickness="1"
         FontFamily="Segoe UI" Foreground="#F2F2F5">
   <!-- ETAPA 40: visual no estilo do launcher do VODKA (trilho lateral, cabecalho de pagina, cartoes planos,
@@ -44,7 +44,7 @@ if (Test-Path $stateFile) {
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="b" Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,11">
+            <Border x:Name="b" Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="16" Padding="16,13">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
@@ -97,7 +97,7 @@ if (Test-Path $stateFile) {
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
             <Grid>
-              <Border x:Name="b" Background="Transparent" CornerRadius="16" Padding="16,12">
+              <Border x:Name="b" Background="Transparent" CornerRadius="16" Padding="18,15">
                 <ContentPresenter/>
               </Border>
               <Border x:Name="bar" Width="3" HorizontalAlignment="Left" Margin="0,8" CornerRadius="2" Background="#E10600" Visibility="Hidden"/>
@@ -234,7 +234,7 @@ if (Test-Path $stateFile) {
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="284"/>
+      <ColumnDefinition Width="300"/>
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
 
@@ -317,13 +317,21 @@ if (Test-Path $stateFile) {
       <ScrollViewer x:Name="PagePlay" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <Border CornerRadius="20" Padding="28,24" Margin="0,6,12,22" BorderBrush="#E10600" BorderThickness="1">
-            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1A0E12" Offset="0"/><GradientStop Color="#3D0A12" Offset="0.62"/><GradientStop Color="#E10600" Offset="1.35"/></LinearGradientBrush></Border.Background>
-            <StackPanel>
-              <TextBlock Text="KAUÊ MODZ" FontSize="13" FontWeight="Bold" Foreground="#FF8A8A"/>
-              <TextBlock Text="Jogar" FontSize="44" FontWeight="Bold" Margin="0,2,0,4"/>
-              <TextBlock Text="Larp + VODKA · até 6x · mods e saves em um só lugar" FontSize="14" Foreground="#E8E8EE"/>
-            </StackPanel>
+          <Border CornerRadius="24" Padding="36,30" Margin="0,6,12,22" BorderBrush="#E10600" BorderThickness="1">
+            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#120608" Offset="0"/><GradientStop Color="#3D0A12" Offset="0.55"/><GradientStop Color="#E10600" Offset="1.3"/></LinearGradientBrush></Border.Background>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="KAUÊ MODZ · GTA 6 LAUNCHER" FontSize="13" FontWeight="Bold" Foreground="#FF8A8A"/>
+                <TextBlock Text="Jogar" FontSize="56" FontWeight="Black" Margin="0,2,0,6"/>
+                <TextBlock Text="Larp + VODKA · até 6x · mods e saves em um só lugar" FontSize="15" Foreground="#E8E8EE"/>
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                  <Border Background="#2A0D0D" BorderBrush="#E10600" BorderThickness="1" CornerRadius="999" Padding="12,5" Margin="0,0,8,0"><TextBlock Text="Frame Gen até 6x" FontSize="12" FontWeight="SemiBold"/></Border>
+                  <Border Background="#2A0D0D" BorderBrush="#E10600" BorderThickness="1" CornerRadius="999" Padding="12,5" Margin="0,0,8,0"><TextBlock Text="Mods" FontSize="12" FontWeight="SemiBold"/></Border>
+                  <Border Background="#2A0D0D" BorderBrush="#E10600" BorderThickness="1" CornerRadius="999" Padding="12,5"><TextBlock Text="Presets de save" FontSize="12" FontWeight="SemiBold"/></Border>
+                </StackPanel>
+              </StackPanel>
+              <Border Grid.Column="1" Background="#0B0B0F" BorderBrush="#FF4D4D" BorderThickness="1" CornerRadius="16" Padding="16,12" VerticalAlignment="Top"><StackPanel><TextBlock Text="VERSÃO" FontSize="10" FontWeight="Bold" Foreground="#FF8A8A" HorizontalAlignment="Center"/><TextBlock Text="1.1.2" FontSize="26" FontWeight="Black" Foreground="#FF4D4D" HorizontalAlignment="Center"/></StackPanel></Border>
+            </Grid>
           </Border>
           <TextBlock x:Name="PlayHint" Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,20" Text="Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a AMD. Escolha como jogar e clique em JOGAR. O F10 dentro do jogo ajusta o resto na hora."/>
           <!-- ETAPA 74: aviso para placas que nao sao NVIDIA (o VODKA nao da suporte) -->
@@ -806,10 +814,10 @@ if (Test-Path $stateFile) {
         <Button x:Name="BtnPlay" Grid.Column="3" Cursor="Hand">
           <Button.Template>
             <ControlTemplate TargetType="Button">
-              <Border x:Name="b" CornerRadius="12" Padding="40,12" Background="#E10600">
+              <Border x:Name="b" CornerRadius="16" Padding="52,16" Background="#E10600">
                 <StackPanel Orientation="Horizontal">
                   <TextBlock Text="&#x25B6;" FontSize="14" Foreground="#0B0B0F" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                  <TextBlock Text="JOGAR" FontSize="17" FontWeight="Black" Foreground="#0B0B0F"/>
+                  <TextBlock Text="JOGAR" FontSize="19" FontWeight="Black" Foreground="#0B0B0F"/>
                 </StackPanel>
               </Border>
               <ControlTemplate.Triggers>
@@ -1836,7 +1844,7 @@ if ($env:KAUEMODZ_LAUNCHER_FAKE_LATEST) {
 if ($env:KAUEMODZ_LAUNCHER_PAGE -eq 'graphics') { $win.FindName('NavGraphics').IsChecked = $true }   # so para conferir o visual
 if ($env:KAUEMODZ_LAUNCHER_SNAPSHOT) {
     # so para conferir o visual: desenha a janela num PNG e sai, sem abrir nada
-    if ($env:KAUEMODZ_LAUNCHER_SNAPSHOT_PROGRESS) { $win.FindName('UpdateProgressPanel').Visibility='Visible'; $win.FindName('UpdateProgress').Value=42; $win.FindName('UpdateProgressPct').Text='42%'; $win.FindName('UpdateProgressText').Text='Baixando Kaue-Modz-update-v1.1.1.zip... 5,9 de 13,9 MB' }
+    if ($env:KAUEMODZ_LAUNCHER_SNAPSHOT_PROGRESS) { $win.FindName('UpdateProgressPanel').Visibility='Visible'; $win.FindName('UpdateProgress').Value=42; $win.FindName('UpdateProgressPct').Text='42%'; $win.FindName('UpdateProgressText').Text='Baixando Kaue-Modz-update-v1.1.2.zip... 5,9 de 13,9 MB' }
     $win.Show(); $win.UpdateLayout()
     $rtb = New-Object Windows.Media.Imaging.RenderTargetBitmap ([int]$win.ActualWidth), ([int]$win.ActualHeight), 96, 96, ([Windows.Media.PixelFormats]::Pbgra32)
     $rtb.Render($win)
