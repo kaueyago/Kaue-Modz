@@ -1,0 +1,40 @@
+name: Sincronizar asset do menu
+
+# Baixa o zip do menu do repo Kaue-Modz-Menu (com bodyshape.ini em
+# mods/KaueModz, ao lado do KaueModz.asi) e troca o asset da Release v1.0,
+# sem rebuildar o pacote completo. Para sincronizar de novo, altere
+# .github/menu-asset-sync.txt ou rode manualmente (workflow_dispatch).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/menu-asset-sync.txt'
+      - '.github/workflows/menu-asset.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  menu-asset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar menu do repo Kaue-Modz-Menu e trocar asset da v1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -sL -o Kaue-Modz-Menu-0.0.1-alpha-larp.zip \
+            https://github.com/kaueyago/Kaue-Modz-Menu/releases/download/v0.0.1-alpha/Kaue-Modz-Menu-0.0.1-alpha-larp.zip
+          python3 - << 'PY'
+          import zipfile, hashlib, os
+          z = zipfile.ZipFile('Kaue-Modz-Menu-0.0.1-alpha-larp.zip')
+          assert z.testzip() is None
+          assert 'Kauê Modz Menu/mods/KaueModz/bodyshape.ini' in z.namelist()
+          assert 'Kauê Modz Menu/mods/KaueModz.asi' in z.namelist()
+          print('size', os.path.getsize('Kaue-Modz-Menu-0.0.1-alpha-larp.zip'),
+                'sha256', hashlib.sha256(open('Kaue-Modz-Menu-0.0.1-alpha-larp.zip','rb').read()).hexdigest())
+          PY
+          gh release upload v1.0 Kaue-Modz-Menu-0.0.1-alpha-larp.zip \
+            --repo "$GITHUB_REPOSITORY" --clobber

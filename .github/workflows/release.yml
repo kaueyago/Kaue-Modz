@@ -10,6 +10,9 @@ name: Release Kauê Modz
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/menu-asset-sync.txt'
+      - '.github/workflows/menu-asset.yml'
   workflow_dispatch:
 
 permissions:
@@ -113,7 +116,6 @@ jobs:
           - **Layout AmericasLauncher adaptado e autêntico Kauê Modz (hero GTA 6, nova logo KM na sidebar, dropdown de presets no visual do launcher, aba Gráficos sem sobreposição)**: barra de título no topo, sidebar com categorias Geral/Jogar/Biblioteca/Mais e hero Jogar rápido, com poucas modificações autênticas Kauê Modz em preto/vermelho; todo o back e as funções continuam os do Kauê Modz.
           - **Aba Mods igual aos prints do VODKA**: Mods nativos com toggle, pasta de mods com Abrir pasta, lista de .dll/.asi com toggle e selo ViceHook, pasta extra de mods (Procurar...), Console e Atualizar.
           - **Aba Mods** igual à do VODKA: pasta ``bin\mods`` — o que você colocar dentro (.dll/.asi e pastas de dados do mod) é o mod; marcar/desmarcar ativa/desativa, e dá para desligar todos os mods nativos.
-          - **Esquema de controles no Início**: PC (padrão), PlayStation ou Xbox — troca os ícones dentro do jogo, com o mesmo mapeamento do VODKA.
           - **Preset de save com barra de progresso** igual à da atualização, até finalizar a instalação. **Atualização automática com barra de progresso** pelo aviso no launcher: mostra MB baixados, % e instalação, sem travar a janela.
           - Dúvidas e ajuda pelo X: https://x.com/eukaueyago (sem servidor no Discord).
           - Geração de quadros até 6x (RTX 2000/3000), DLSS FG nativo (RTX 40/50), FSR 3 FG e XeSS FG/MVFG no AMD experimental, tudo em português, F10/F9 dentro do jogo.
@@ -123,13 +125,11 @@ jobs:
           Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo principal: **VODKA v0.7.1** (tudo do 0.6.3 pra frente: saves em segundo plano, FOV 1ª pessoa, Mods/VISE, partículas e shaders corrigidos) de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. Layout da interface: **AmericasLauncher** de isaac-btw (GPL-3.0). NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
           "@
           Set-Content notes.md $notes -Encoding utf8
-          # v1.0 final: preserva o asset do menu de qualquer release antiga
-          $menuAsset = $null
-          foreach ($rel in (gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName --jq '.[].tagName')) {
-            gh release download $rel --repo $env:GITHUB_REPOSITORY --pattern 'Kaue-Modz-Menu-0.0.1-alpha-larp.zip' --dir keep-menu --clobber 2>$null
-            $menuAsset = Get-ChildItem keep-menu -Filter 'Kaue-Modz-Menu-0.0.1-alpha-larp.zip' -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($menuAsset) { break }
-          }
+          # menu vem do repo Kaue-Modz-Menu: mesmo zip de la (com bodyshape.ini
+          # em mods\KaueModz, ao lado do KaueModz.asi), sem depender de release antiga
+          New-Item -ItemType Directory -Force keep-menu | Out-Null
+          Invoke-WebRequest 'https://github.com/kaueyago/Kaue-Modz-Menu/releases/download/v0.0.1-alpha/Kaue-Modz-Menu-0.0.1-alpha-larp.zip' -OutFile 'keep-menu\Kaue-Modz-Menu-0.0.1-alpha-larp.zip' -UseBasicParsing
+          $menuAsset = Get-Item 'keep-menu\Kaue-Modz-Menu-0.0.1-alpha-larp.zip'
           if (gh release view "v$v" --repo $env:GITHUB_REPOSITORY 2>$null) {
             gh release upload "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --clobber
             gh release edit "v$v" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
