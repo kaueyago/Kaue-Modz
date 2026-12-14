@@ -125,8 +125,8 @@ jobs:
           # v1.0 final: preserva o asset do menu de qualquer release antiga
           $menuAsset = $null
           foreach ($rel in (gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName --jq '.[].tagName')) {
-            gh release download $rel --repo $env:GITHUB_REPOSITORY --pattern 'Kaue-Modz-Menu-*.zip' --dir keep-menu --clobber 2>$null
-            $menuAsset = Get-ChildItem keep-menu -Filter 'Kaue-Modz-Menu-*.zip' -ErrorAction SilentlyContinue | Select-Object -First 1
+            gh release download $rel --repo $env:GITHUB_REPOSITORY --pattern 'Kaue-Modz-Menu-0.11.1-alpha-larp.zip' --dir keep-menu --clobber 2>$null
+            $menuAsset = Get-ChildItem keep-menu -Filter 'Kaue-Modz-Menu-0.11.1-alpha-larp.zip' -ErrorAction SilentlyContinue | Select-Object -First 1
             if ($menuAsset) { break }
           }
           if (gh release view "v$v" --repo $env:GITHUB_REPOSITORY 2>$null) {
