@@ -117,3 +117,6 @@ Projeto de fã, sem nenhuma ligação com a Rockstar Games ou a Take-Two Interac
 ## v1.1.3
 
 - Front refeito como cópia do layout do AmericasLauncher (barra de título no topo, sidebar 240px com categorias Geral/Jogar/Biblioteca/Mais, hero "Jogar rápido", cards planos), com poucas modificações para ficar autêntico Kauê Modz na paleta preto/vermelho. Todo o back e as funções do Kauê Modz continuam os mesmos. Crédito do layout nos créditos do launcher (AmericasLauncher, GPL-3.0).
+## v1.1.4
+
+- Layout Americas adaptado e funcional para o Kauê Modz, sem enfeite desnecessário: hero menor com botão JOGAR de verdade, sidebar só com o que funciona (Início, Correções, Gráficos Avançados, Mods, Orientações, Sobre e créditos, Siga-nos no X).

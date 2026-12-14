@@ -8,7 +8,7 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.1.3'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.1.4'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
 $releasesUrl = 'https://github.com/kaueyago/Kaue-Modz/releases/latest'
 $updateApiUrl = 'https://api.github.com/repos/kaueyago/Kaue-Modz/releases/latest'
 $xUrl = 'https://x.com/eukaueyago'
@@ -269,7 +269,6 @@ if (Test-Path $stateFile) {
             <TextBlock Text="Kauê Modz" FontSize="15" FontWeight="SemiBold"/>
             <TextBlock FontSize="11" Foreground="{StaticResource Subtle}"><Run Text="v"/><Run x:Name="VerRun" Text=""/></TextBlock>
           </StackPanel>
-          <TextBlock Grid.Column="2" Text="&#x2630;" FontSize="15" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
         </Grid>
         <Border Grid.Row="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Margin="0,0,0,-2" VerticalAlignment="Bottom"/>
         <StackPanel Grid.Row="1">
@@ -282,7 +281,7 @@ if (Test-Path $stateFile) {
           </RadioButton>
           <TextBlock Text="Jogar" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Subtle}" Margin="10,16,0,6"/>
           <RadioButton x:Name="NavGraphics" GroupName="nav" Style="{StaticResource Nav}" >
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="&#x25B6;" FontSize="14" Width="26" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBlock Text="Lançar" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="&#x25B6;" FontSize="14" Width="26" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBlock Text="Gráficos Avançados" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
           </RadioButton>
           <RadioButton x:Name="NavMods" GroupName="nav" Style="{StaticResource Nav}" Margin="26,0,0,2">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="Mods" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center"/><Border Background="#E10600" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center"><TextBlock Text="Novo" FontSize="10" FontWeight="Bold" Foreground="#FFFFFF"/></Border></StackPanel>
@@ -305,9 +304,6 @@ if (Test-Path $stateFile) {
               <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2A0D0D"/></Trigger></ControlTemplate.Triggers>
             </ControlTemplate></Button.Template>
           </Button>
-          <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="6,10,6,0">
-            <Grid><TextBlock Text="&#x25CE;    &#x2726;" FontSize="15" Foreground="{StaticResource Muted}"/><TextBlock Text="&#x23FB;" FontSize="14" Foreground="{StaticResource Muted}" HorizontalAlignment="Right"/></Grid>
-          </Border>
         </StackPanel>
       </Grid>
     </Border>
@@ -321,17 +317,16 @@ if (Test-Path $stateFile) {
       <ScrollViewer x:Name="PagePlay" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <Border CornerRadius="12" Height="380" Margin="0,14,12,22" BorderBrush="#26262E" BorderThickness="1" ClipToBounds="True">
+          <Border CornerRadius="12" Height="300" Margin="0,14,12,22" BorderBrush="#26262E" BorderThickness="1" ClipToBounds="True">
             <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#17171E" Offset="0"/><GradientStop Color="#120608" Offset="0.55"/><GradientStop Color="#3D0A12" Offset="1"/></LinearGradientBrush></Border.Background>
             <Grid Margin="28,22,28,26">
-              <TextBlock Text="&#x2699;" FontSize="18" Foreground="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Top"/>
               <Grid VerticalAlignment="Bottom"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Bottom">
                   <TextBlock Text="Jogar rápido" FontSize="28" FontWeight="Bold"/>
                   <TextBlock Text="Configure uma vez: escolha o gerador e os ajustes. Depois é só clicar em JOGAR." FontSize="13.5" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/>
                   <TextBlock Text="Larp + VODKA 0.7.1 · Frame Gen até 6x · mods e saves em um só lugar" FontSize="12.5" Foreground="{StaticResource Subtle}" Margin="0,3,0,0"/>
                 </StackPanel>
-                <Border Grid.Column="1" Background="#E10600" CornerRadius="8" Padding="26,13" VerticalAlignment="Bottom"><TextBlock Text="v1.1.3" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/></Border>
+                <Button x:Name="BtnPlayHero" Grid.Column="1" Cursor="Hand" VerticalAlignment="Bottom"><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="b" Background="#E10600" CornerRadius="8" Padding="34,13"><TextBlock Text="&#x25B6;  JOGAR" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF2A2A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Button.Template></Button>
               </Grid>
             </Grid>
           </Border>
@@ -910,6 +905,7 @@ $ui = @{}
 $win.FindName('TitleBar').Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
 $win.FindName('BtnMin').Add_Click({ $win.WindowState = 'Minimized' })
 $win.FindName('BtnClose').Add_Click({ $win.Close() })
+$win.FindName('BtnPlayHero').Add_Click({ $ui.BtnPlay.RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Primitives.ButtonBase]::ClickEvent)) })
 $win.FindName('BtnMax').Add_Click({ if ($win.WindowState -eq 'Maximized') { $win.WindowState = 'Normal' } else { $win.WindowState = 'Maximized' } })
 $win.FindName('BtnWelcomeClose').Add_Click({ $win.Close() })
 $pages = @('PagePlay', 'PageGraphics', 'PageMods', 'PageFixes', 'PageAbout', 'PageGuide')
