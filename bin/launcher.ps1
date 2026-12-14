@@ -239,7 +239,7 @@ if (Test-Path $stateFile) {
     </Grid.ColumnDefinitions>
 
     <!-- trilho lateral -->
-    <Border x:Name="Rail" Grid.Row="0" Grid.Column="0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0B2447" Offset="0"/><GradientStop Color="#050D18" Offset="1"/></LinearGradientBrush></Border.Background> BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+    <Border x:Name="Rail" Grid.Row="0" Grid.Column="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0B2447" Offset="0"/><GradientStop Color="#050D18" Offset="1"/></LinearGradientBrush></Border.Background>
       <Grid Margin="16,18,16,16">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <StackPanel Grid.Row="0" Margin="4,0,0,22">
