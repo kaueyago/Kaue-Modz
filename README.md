@@ -114,3 +114,6 @@ Projeto de fã, sem nenhuma ligação com a Rockstar Games ou a Take-Two Interac
 - Layout novo estilo Americas Launcher (hero grande, sidebar larga, cards arredondados), mantendo as cores preto e vermelho do Kauê Modz.
 - Atualização automática com barra de progresso: download em segundo plano, sem travar a janela, mostrando % e MB baixados.
 - Núcleo atualizado para o **VODKA v0.7.1** (tudo do 0.6.3 pra frente), funcionando igual ao jogo: saves em segundo plano, FOV de primeira pessoa no F10, Mods/VISE, partículas/shaders corrigidos, F10 em pt-BR. O pacote de atualização também troca o núcleo.
+## v1.1.3
+
+- Front refeito como cópia do layout do AmericasLauncher (barra de título no topo, sidebar 240px com categorias Geral/Jogar/Biblioteca/Mais, hero "Jogar rápido", cards planos), com poucas modificações para ficar autêntico Kauê Modz na paleta preto/vermelho. Todo o back e as funções do Kauê Modz continuam os mesmos. Crédito do layout nos créditos do launcher (AmericasLauncher, GPL-3.0).

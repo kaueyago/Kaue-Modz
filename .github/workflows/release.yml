@@ -110,7 +110,7 @@ jobs:
 
           ### O que tem nesta versão
           - **1 só .exe**: baixe o ``Kaue-Modz-Launcher.exe``, abra e ele instala sozinho em ``%LOCALAPPDATA%\KaueModz`` (mods em ``%LOCALAPPDATA%\KaueModz\mods``, abertos pelo launcher). Botão **Instalar Kauê Modz Menu** na aba Mods e **presets de save** (igual Americas Launcher) instalando no lugar certo, com backup. Importar save busca no PC e Abrir pasta continua manual.
-          - **Design novo completo v1.1**: launcher profissional e moderno em preto e vermelho, inspirado no Americas Launcher e no VODKA, exclusivo do Kauê Modz, com ícone novo vermelho.
+          - **Layout v1.1.3 cópia do AmericasLauncher**: barra de título no topo, sidebar com categorias Geral/Jogar/Biblioteca/Mais e hero Jogar rápido, com poucas modificações autênticas Kauê Modz em preto/vermelho; todo o back e as funções continuam os do Kauê Modz.
           - **Aba Mods igual aos prints do VODKA**: Mods nativos com toggle, pasta de mods com Abrir pasta, lista de .dll/.asi com toggle e selo ViceHook, pasta extra de mods (Procurar...), Console e Atualizar.
           - **Aba Mods** igual à do VODKA: pasta ``bin\mods`` — o que você colocar dentro (.dll/.asi e pastas de dados do mod) é o mod; marcar/desmarcar ativa/desativa, e dá para desligar todos os mods nativos.
           - **Atualização automática com barra de progresso** pelo aviso no launcher: mostra MB baixados, % e instalação, sem travar a janela.
@@ -119,7 +119,7 @@ jobs:
 
           ### Créditos
           Build feita por **Kauê Modz**: https://www.youtube.com/@eukaueyago · https://x.com/eukaueyago
-          Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo principal: **VODKA v0.7.1** (tudo do 0.6.3 pra frente: saves em segundo plano, FOV 1ª pessoa, Mods/VISE, partículas e shaders corrigidos) de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
+          Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo principal: **VODKA v0.7.1** (tudo do 0.6.3 pra frente: saves em segundo plano, FOV 1ª pessoa, Mods/VISE, partículas e shaders corrigidos) de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. Layout da interface: **AmericasLauncher** de isaac-btw (GPL-3.0). NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
           "@
           Set-Content notes.md $notes -Encoding utf8
           if (gh release view "v$v" --repo $env:GITHUB_REPOSITORY 2>$null) {

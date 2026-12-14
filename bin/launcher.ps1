@@ -8,7 +8,7 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.1.2'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.1.3'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
 $releasesUrl = 'https://github.com/kaueyago/Kaue-Modz/releases/latest'
 $updateApiUrl = 'https://api.github.com/repos/kaueyago/Kaue-Modz/releases/latest'
 $xUrl = 'https://x.com/eukaueyago'
@@ -22,8 +22,8 @@ if (Test-Path $stateFile) {
 [xml]$xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Kauê Modz" Width="1320" Height="900" WindowStartupLocation="CenterScreen"
-        WindowStyle="None" ResizeMode="CanMinimize" Background="#0B0B0F" BorderBrush="#2A2A36" BorderThickness="1"
+        Title="Kauê Modz" Width="1600" Height="900" MinWidth="1024" MinHeight="620" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="CanResize" Background="#0B0B0F" BorderBrush="#2A2A36" BorderThickness="1"
         FontFamily="Segoe UI" Foreground="#F2F2F5">
   <!-- ETAPA 40: visual no estilo do launcher do VODKA (trilho lateral, cabecalho de pagina, cartoes planos,
        barra de acao embaixo), nas cores do Kauê Modz (preto e vermelho). As opcoes e as recomendacoes sao as mesmas de antes. -->
@@ -44,7 +44,7 @@ if (Test-Path $stateFile) {
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="b" Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="16" Padding="16,13">
+            <Border x:Name="b" Background="#1A1A20" BorderBrush="#26262E" BorderThickness="1" CornerRadius="10" Padding="16,13">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
@@ -97,15 +97,15 @@ if (Test-Path $stateFile) {
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
             <Grid>
-              <Border x:Name="b" Background="Transparent" CornerRadius="16" Padding="18,15">
+              <Border x:Name="b" Background="Transparent" CornerRadius="8" Padding="10,0" Height="36">
                 <ContentPresenter/>
               </Border>
               <Border x:Name="bar" Width="3" HorizontalAlignment="Left" Margin="0,8" CornerRadius="2" Background="#E10600" Visibility="Hidden"/>
             </Grid>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1E1418"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1C1C22"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="b" Property="Background" Value="#3A0E18"/>
+                <Setter TargetName="b" Property="Background" Value="#26262E"/>
                 <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
                 <Setter Property="Foreground" Value="#F2F2F5"/>
               </Trigger>
@@ -132,11 +132,11 @@ if (Test-Path $stateFile) {
       <Setter Property="Margin" Value="0,3,0,0"/>
     </Style>
     <Style x:Key="Panel" TargetType="Border">
-      <Setter Property="Background" Value="{StaticResource Elev}"/>
+      <Setter Property="Background" Value="#1A1A20"/>
       <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
       <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="CornerRadius" Value="10"/>
-      <Setter Property="Padding" Value="18,16,8,8"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="20,18,12,10"/>
       <Setter Property="Margin" Value="0,0,0,14"/>
     </Style>
     <Style x:Key="Badge" TargetType="Border">
@@ -183,7 +183,7 @@ if (Test-Path $stateFile) {
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="b" Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="16,12">
+            <Border x:Name="b" Background="#26262E" BorderBrush="#2E2E38" BorderThickness="1" CornerRadius="8" Padding="14,8">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -213,8 +213,8 @@ if (Test-Path $stateFile) {
     <Style x:Key="Toggle" TargetType="CheckBox">
       <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
-        <Border x:Name="track" Width="52" Height="30" CornerRadius="15" Background="#3A3A42">
-          <Ellipse x:Name="knob" Width="24" Height="24" Fill="#0B0B0F" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+        <Border x:Name="track" Width="42" Height="22" CornerRadius="11" Background="#3A3A42">
+          <Ellipse x:Name="knob" Width="16" Height="16" Fill="#FFFFFF" HorizontalAlignment="Left" Margin="3,0,0,0"/>
         </Border>
         <ControlTemplate.Triggers>
           <Trigger Property="IsChecked" Value="True">
@@ -230,107 +230,109 @@ if (Test-Path $stateFile) {
 
   <Grid>
     <Grid.RowDefinitions>
+      <RowDefinition Height="36"/>
       <RowDefinition Height="*"/>
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="300"/>
+      <ColumnDefinition Width="240"/>
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
 
-    <!-- trilho lateral -->
-    <Border x:Name="Rail" Grid.Row="0" Grid.Column="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1A0E12" Offset="0"/><GradientStop Color="#0B0B0F" Offset="1"/></LinearGradientBrush></Border.Background>
-      <Grid Margin="16,18,16,16">
+    <!-- barra de titulo estilo AmericasLauncher: atualizacao a esquerda, titulo no centro, janela a direita -->
+    <Grid x:Name="TitleBar" Grid.Row="0" Grid.ColumnSpan="2" Background="#0E0E12" Height="36">
+      <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1"/>
+      <Button x:Name="UpdateBox" Cursor="Hand" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0">
+        <Button.Template><ControlTemplate TargetType="Button">
+          <TextBlock Text="{TemplateBinding Tag}" Foreground="#FFC53D" FontWeight="SemiBold" FontSize="12.5"/>
+        </ControlTemplate></Button.Template>
+      </Button>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="KM" FontWeight="Black" FontSize="12" Foreground="#E10600" Margin="0,0,8,0"/>
+        <TextBlock Text="Kauê Modz" FontWeight="SemiBold" FontSize="13"/><TextBlock Text=" - Início" Foreground="{StaticResource Muted}" FontSize="13"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="BtnMin" Style="{StaticResource WinBtn}"><TextBlock Text="&#x2014;" FontSize="12"/></Button>
+        <Button x:Name="BtnMax" Style="{StaticResource WinBtn}"><TextBlock Text="&#x25A1;" FontSize="12"/></Button>
+        <Button x:Name="BtnClose" Style="{StaticResource WinBtn}"><TextBlock Text="&#x2715;" FontSize="12"/></Button>
+      </StackPanel>
+    </Grid>
+
+    <!-- trilho lateral estilo AmericasLauncher -->
+    <Border x:Name="Rail" Grid.Row="1" Grid.Column="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1A0E12" Offset="0"/><GradientStop Color="#0B0B0F" Offset="1"/></LinearGradientBrush></Border.Background>
+      <Grid Margin="10,14,10,12">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <StackPanel Grid.Row="0" Margin="4,0,0,22">
-          <Image x:Name="LogoImg" Height="122" HorizontalAlignment="Left" Margin="-8,-10,0,2" RenderOptions.BitmapScalingMode="HighQuality"/>
-          <TextBlock Text="NVIDIA RTX · AMD em teste" Foreground="{StaticResource Subtle}" FontSize="11.5" Margin="1,2,0,0"/>
-        </StackPanel>
+        <Grid Grid.Row="0" Margin="4,0,2,14">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Image x:Name="LogoImg" Height="34" Width="44" Stretch="UniformToFill" HorizontalAlignment="Left" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="Kauê Modz" FontSize="15" FontWeight="SemiBold"/>
+            <TextBlock FontSize="11" Foreground="{StaticResource Subtle}"><Run Text="v"/><Run x:Name="VerRun" Text=""/></TextBlock>
+          </StackPanel>
+          <TextBlock Grid.Column="2" Text="&#x2630;" FontSize="15" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+        </Grid>
+        <Border Grid.Row="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Margin="0,0,0,-2" VerticalAlignment="Bottom"/>
         <StackPanel Grid.Row="1">
+          <TextBlock Text="Geral" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Subtle}" Margin="10,16,0,6"/>
           <RadioButton x:Name="NavPlay" GroupName="nav" Style="{StaticResource Nav}" IsChecked="True">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x25B6;" FontSize="11" Margin="0,2,12,0" Foreground="#E10600"/><TextBlock Text="Jogar" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="&#x2302;" FontSize="14" Width="26" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBlock Text="Início" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
           </RadioButton>
-          <RadioButton x:Name="NavGraphics" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2699;" FontSize="13" Margin="0,0,11,0" Foreground="#FF4D4D"/><TextBlock Text="Gráficos Avançados" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+          <RadioButton x:Name="NavFixes" GroupName="nav" Style="{StaticResource Nav}" >
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="&#x25A4;" FontSize="14" Width="26" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBlock Text="Correções" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
           </RadioButton>
-          <RadioButton x:Name="NavMods" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2726;" FontSize="13" Margin="0,0,11,0" Foreground="#FF4D4D"/><TextBlock Text="Mods" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+          <TextBlock Text="Jogar" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Subtle}" Margin="10,16,0,6"/>
+          <RadioButton x:Name="NavGraphics" GroupName="nav" Style="{StaticResource Nav}" >
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="&#x25B6;" FontSize="14" Width="26" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBlock Text="Lançar" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
           </RadioButton>
-          <RadioButton x:Name="NavFixes" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2714;" FontSize="12" Margin="0,1,11,0" Foreground="#FF4D4D"/><TextBlock Text="Correções realizadas" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+          <RadioButton x:Name="NavMods" GroupName="nav" Style="{StaticResource Nav}" Margin="26,0,0,2">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="Mods" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center"/><Border Background="#E10600" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center"><TextBlock Text="Novo" FontSize="10" FontWeight="Bold" Foreground="#FFFFFF"/></Border></StackPanel>
           </RadioButton>
-          <RadioButton x:Name="NavAbout" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2139;" FontSize="13" Margin="0,0,12,0" Foreground="#FF4D4D"/><TextBlock Text="Sobre e créditos" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+          <TextBlock Text="Biblioteca" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Subtle}" Margin="10,16,0,6"/>
+          <RadioButton x:Name="NavGuide" GroupName="nav" Style="{StaticResource Nav}" >
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="&#x2691;" FontSize="14" Width="26" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBlock Text="Orientações" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
           </RadioButton>
-          <RadioButton x:Name="NavGuide" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2691;" FontSize="13" Margin="0,0,11,0" Foreground="#FF4D4D"/><TextBlock Text="Orientações" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+          <TextBlock Text="Mais" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Subtle}" Margin="10,16,0,6"/>
+          <RadioButton x:Name="NavAbout" GroupName="nav" Style="{StaticResource Nav}" >
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="&#x2139;" FontSize="14" Width="26" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBlock Text="Sobre e créditos" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
           </RadioButton>
         </StackPanel>
         <StackPanel Grid.Row="2">
-          <Button x:Name="UpdateBox" Cursor="Hand" Visibility="Collapsed" Margin="0,0,0,10">
-            <Button.Template>
-              <ControlTemplate TargetType="Button">
-                <Border x:Name="b" Background="#3D0F16" BorderBrush="#E10600" BorderThickness="1" CornerRadius="12" Padding="12,8">
-                  <StackPanel>
-                    <TextBlock Text="{TemplateBinding Tag}" Foreground="#FF4D4D" FontWeight="Bold" FontSize="12.5" TextWrapping="Wrap"/>
-                    <TextBlock Text="Clique para atualizar automaticamente" Foreground="#A3A3B5" FontSize="11"/>
-                  </StackPanel>
-                </Border>
-                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#3A1212"/></Trigger></ControlTemplate.Triggers>
-              </ControlTemplate>
-            </Button.Template>
-          </Button>
-          <!-- Siga-nos no X -->
           <Button x:Name="BtnServer" Cursor="Hand" Margin="0,0,0,10">
-            <Button.Template>
-              <ControlTemplate TargetType="Button">
-                <Border x:Name="b" Background="#111111" BorderBrush="#E10600" BorderThickness="1" CornerRadius="12" Padding="12,8">
-                  <StackPanel>
-                    <TextBlock Text="Siga-nos no X" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12.5"/>
-                    <TextBlock Text="@eukaueyago · novidades e comunidade" Foreground="#A3A3B5" FontSize="11"/>
-                  </StackPanel>
-                </Border>
-                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2A1212"/></Trigger></ControlTemplate.Triggers>
-              </ControlTemplate>
-            </Button.Template>
+            <Button.Template><ControlTemplate TargetType="Button">
+              <Border x:Name="b" Background="#1A0D0D" BorderBrush="#3A1212" BorderThickness="1" CornerRadius="8" Padding="10,7">
+                <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2665;" Foreground="#E10600" FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/><StackPanel><TextBlock Text="Siga-nos no X" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="@eukaueyago" Foreground="#A3A3B5" FontSize="11"/></StackPanel></StackPanel>
+              </Border>
+              <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2A0D0D"/></Trigger></ControlTemplate.Triggers>
+            </ControlTemplate></Button.Template>
           </Button>
-          <Border Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="12,9">
-            <TextBlock FontSize="12" Foreground="{StaticResource Muted}"><Run Text="Kauê Modz" Foreground="#FF4D4D" FontWeight="Bold"/><Run x:Name="VerRun" Text="" Foreground="#FF4D4D" FontWeight="Bold"/><LineBreak/><Run Text="Larp + VODKA · até 6x" Foreground="#7C7C8E" FontSize="11"/></TextBlock>
+          <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="6,10,6,0">
+            <Grid><TextBlock Text="&#x25CE;    &#x2726;" FontSize="15" Foreground="{StaticResource Muted}"/><TextBlock Text="&#x23FB;" FontSize="14" Foreground="{StaticResource Muted}" HorizontalAlignment="Right"/></Grid>
           </Border>
         </StackPanel>
       </Grid>
     </Border>
 
     <!-- area principal -->
-    <Grid Grid.Row="0" Grid.Column="1">
-      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid Grid.Row="1" Grid.Column="1">
+      <Grid.RowDefinitions><RowDefinition Height="*"/></Grid.RowDefinitions>
 
-      <!-- barra de titulo (arrastar, minimizar, fechar) -->
-      <Grid x:Name="TitleBar" Grid.Row="0" Background="Transparent" Height="34">
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-          <Button x:Name="BtnMin" Style="{StaticResource WinBtn}"><TextBlock Text="&#x2014;" FontSize="12"/></Button>
-          <Button x:Name="BtnClose" Style="{StaticResource WinBtn}"><TextBlock Text="&#x2715;" FontSize="12"/></Button>
-        </StackPanel>
-      </Grid>
 
       <!-- pagina Jogar -->
-      <ScrollViewer x:Name="PagePlay" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10">
+      <ScrollViewer x:Name="PagePlay" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <Border CornerRadius="24" Padding="36,30" Margin="0,6,12,22" BorderBrush="#E10600" BorderThickness="1">
-            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#120608" Offset="0"/><GradientStop Color="#3D0A12" Offset="0.55"/><GradientStop Color="#E10600" Offset="1.3"/></LinearGradientBrush></Border.Background>
-            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-              <StackPanel>
-                <TextBlock Text="KAUÊ MODZ · GTA 6 LAUNCHER" FontSize="13" FontWeight="Bold" Foreground="#FF8A8A"/>
-                <TextBlock Text="Jogar" FontSize="56" FontWeight="Black" Margin="0,2,0,6"/>
-                <TextBlock Text="Larp + VODKA · até 6x · mods e saves em um só lugar" FontSize="15" Foreground="#E8E8EE"/>
-                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
-                  <Border Background="#2A0D0D" BorderBrush="#E10600" BorderThickness="1" CornerRadius="999" Padding="12,5" Margin="0,0,8,0"><TextBlock Text="Frame Gen até 6x" FontSize="12" FontWeight="SemiBold"/></Border>
-                  <Border Background="#2A0D0D" BorderBrush="#E10600" BorderThickness="1" CornerRadius="999" Padding="12,5" Margin="0,0,8,0"><TextBlock Text="Mods" FontSize="12" FontWeight="SemiBold"/></Border>
-                  <Border Background="#2A0D0D" BorderBrush="#E10600" BorderThickness="1" CornerRadius="999" Padding="12,5"><TextBlock Text="Presets de save" FontSize="12" FontWeight="SemiBold"/></Border>
+          <Border CornerRadius="12" Height="380" Margin="0,14,12,22" BorderBrush="#26262E" BorderThickness="1" ClipToBounds="True">
+            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#17171E" Offset="0"/><GradientStop Color="#120608" Offset="0.55"/><GradientStop Color="#3D0A12" Offset="1"/></LinearGradientBrush></Border.Background>
+            <Grid Margin="28,22,28,26">
+              <TextBlock Text="&#x2699;" FontSize="18" Foreground="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+              <Grid VerticalAlignment="Bottom"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Bottom">
+                  <TextBlock Text="Jogar rápido" FontSize="28" FontWeight="Bold"/>
+                  <TextBlock Text="Configure uma vez: escolha o gerador e os ajustes. Depois é só clicar em JOGAR." FontSize="13.5" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/>
+                  <TextBlock Text="Larp + VODKA 0.7.1 · Frame Gen até 6x · mods e saves em um só lugar" FontSize="12.5" Foreground="{StaticResource Subtle}" Margin="0,3,0,0"/>
                 </StackPanel>
-              </StackPanel>
-              <Border Grid.Column="1" Background="#0B0B0F" BorderBrush="#FF4D4D" BorderThickness="1" CornerRadius="16" Padding="16,12" VerticalAlignment="Top"><StackPanel><TextBlock Text="VERSÃO" FontSize="10" FontWeight="Bold" Foreground="#FF8A8A" HorizontalAlignment="Center"/><TextBlock Text="1.1.2" FontSize="26" FontWeight="Black" Foreground="#FF4D4D" HorizontalAlignment="Center"/></StackPanel></Border>
+                <Border Grid.Column="1" Background="#E10600" CornerRadius="8" Padding="26,13" VerticalAlignment="Bottom"><TextBlock Text="v1.1.3" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/></Border>
+              </Grid>
             </Grid>
           </Border>
           <TextBlock x:Name="PlayHint" Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,20" Text="Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a AMD. Escolha como jogar e clique em JOGAR. O F10 dentro do jogo ajusta o resto na hora."/>
@@ -515,20 +517,20 @@ if (Test-Path $stateFile) {
       </ScrollViewer>
 
       <!-- pagina Graficos Avancados (ETAPA 44): as opcoes graficas do F10, montadas pelo codigo a partir de bin\graficos-avancados.txt -->
-      <Grid x:Name="PageGraphics" Grid.Row="1" Margin="34,0,22,0" Visibility="Collapsed">
+      <Grid x:Name="PageGraphics" Grid.Row="0" Margin="34,0,22,0" Visibility="Collapsed">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
         <StackPanel Grid.Row="0">
           <TextBlock Text="Gráficos Avançados" FontSize="30" FontWeight="Bold"/>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,14" Text="As mesmas opções gráficas do F10, para ajustar antes de abrir o jogo. Cada mudança é salva na hora no settings.ini. Padrão do jogo: deixa o valor que o jogo usaria. Geração de quadros e multiplicador ficam na aba Jogar."/>
           <WrapPanel x:Name="GraphicsTabs" Margin="0,0,0,8"/>
         </StackPanel>
-        <ScrollViewer x:Name="GraphicsScroll" Grid.Row="1" VerticalScrollBarVisibility="Hidden" Padding="0,0,0,10">
+        <ScrollViewer x:Name="GraphicsScroll" Grid.Row="0" VerticalScrollBarVisibility="Hidden" Padding="0,0,0,10">
           <StackPanel x:Name="GraphicsList"/>
         </ScrollViewer>
       </Grid>
 
       <!-- pagina Mods v1.1: igual aos prints do VODKA, visual Kauê Modz -->
-      <ScrollViewer x:Name="PageMods" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="40,0,24,24" Visibility="Collapsed">
+      <ScrollViewer x:Name="PageMods" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="40,0,24,24" Visibility="Collapsed">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel MaxWidth="860" HorizontalAlignment="Left">
           <TextBlock Text="Mods" FontSize="34" FontWeight="Bold" Margin="0,6,0,6"/>
@@ -582,7 +584,7 @@ if (Test-Path $stateFile) {
         </StackPanel>
       </ScrollViewer>
       <!-- pagina Sobre -->
-      <ScrollViewer x:Name="PageGuide" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10" Visibility="Collapsed">
+      <ScrollViewer x:Name="PageGuide" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10" Visibility="Collapsed">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
           <TextBlock Text="Orientações" FontSize="30" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -665,7 +667,7 @@ if (Test-Path $stateFile) {
           </Border>
         </StackPanel>
       </ScrollViewer>
-      <ScrollViewer x:Name="PageFixes" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10" Visibility="Collapsed">
+      <ScrollViewer x:Name="PageFixes" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10" Visibility="Collapsed">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
           <TextBlock Text="Correções realizadas" FontSize="30" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -743,7 +745,7 @@ if (Test-Path $stateFile) {
           </Border>
         </StackPanel>
       </ScrollViewer>
-      <ScrollViewer x:Name="PageAbout" Grid.Row="1" VerticalScrollBarVisibility="Hidden" Padding="34,0,30,10" Visibility="Collapsed">
+      <ScrollViewer x:Name="PageAbout" Grid.Row="0" VerticalScrollBarVisibility="Hidden" Padding="34,0,30,10" Visibility="Collapsed">
         <StackPanel>
           <TextBlock Text="Sobre e créditos" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
@@ -780,6 +782,7 @@ if (Test-Path $stateFile) {
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="larp-amd, por iceboerg00, GPL-3.0 (a base do núcleo para AMD): "/><Hyperlink NavigateUri="https://github.com/iceboerg00/larp-amd" Foreground="#FF4D4D">github.com/iceboerg00/larp-amd</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="VODKA v0.7.1, por skuza, GPL-3.0 (o núcleo principal, com tudo do 0.6.3 pra frente; F10 em português): "/><Hyperlink NavigateUri="https://github.com/skuza-oss/vodka" Foreground="#FF4D4D">github.com/skuza-oss/vodka</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8" Text="MFG Super Motion (dlssg_sm86), por sdli1995, MIT."/>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="Layout da interface inspirado no AmericasLauncher, por isaac-btw, GPL-3.0: "/><Hyperlink NavigateUri="https://github.com/isaac-btw/AmericasLauncher" Foreground="#FF4D4D">github.com/isaac-btw/AmericasLauncher</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="NVIDIA Streamline e DLSS. Intel XeSS Frame Generation."/>
             </StackPanel>
           </Border>
@@ -804,7 +807,7 @@ if (Test-Path $stateFile) {
     </Grid>
 
     <!-- barra de acao -->
-    <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{StaticResource Elev}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="20,12,20,12">
+    <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#0E0E12" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="20,12,20,12">
       <Grid>
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -816,7 +819,7 @@ if (Test-Path $stateFile) {
         <Button x:Name="BtnPlay" Grid.Column="3" Cursor="Hand">
           <Button.Template>
             <ControlTemplate TargetType="Button">
-              <Border x:Name="b" CornerRadius="16" Padding="52,16" Background="#E10600">
+              <Border x:Name="b" CornerRadius="8" Padding="40,12" Background="#E10600">
                 <StackPanel Orientation="Horizontal">
                   <TextBlock Text="&#x25B6;" FontSize="14" Foreground="#0B0B0F" VerticalAlignment="Center" Margin="0,0,10,0"/>
                   <TextBlock Text="JOGAR" FontSize="19" FontWeight="Black" Foreground="#0B0B0F"/>
@@ -833,7 +836,7 @@ if (Test-Path $stateFile) {
     </Border>
 
     <!-- progresso da atualizacao automatica: nao trava a janela -->
-    <Border x:Name="UpdateProgressPanel" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#CC0B0B0F" Visibility="Collapsed">
+    <Border x:Name="UpdateProgressPanel" Grid.RowSpan="3" Grid.ColumnSpan="2" Background="#CC0B0B0F" Visibility="Collapsed">
       <Border Background="#181212" BorderBrush="#E10600" BorderThickness="1" CornerRadius="16" Width="560" Padding="34,28" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
           <TextBlock Text="Atualizando o Kauê Modz" FontSize="22" FontWeight="Black" Foreground="#F2F2F5"/>
@@ -846,7 +849,7 @@ if (Test-Path $stateFile) {
     </Border>
 
     <!-- primeira vez: escolher a pasta do jogo -->
-    <Border x:Name="Welcome" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
+    <Border x:Name="Welcome" Grid.RowSpan="3" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
       <Border Background="#181212" BorderBrush="#E10600" BorderThickness="1" CornerRadius="14"
               Width="560" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
@@ -867,7 +870,7 @@ if (Test-Path $stateFile) {
       </Border>
     </Border>
     <!-- primeira vez: orientacao do arquivo de paginacao (ETAPA 66) -->
-    <Border x:Name="Guide" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
+    <Border x:Name="Guide" Grid.RowSpan="3" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
       <Border Background="#181212" BorderBrush="#E10600" BorderThickness="1" CornerRadius="14" Width="640" Padding="32,26" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
           <TextBlock FontSize="26" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Antes de jogar" Foreground="#F2F2F5"/></TextBlock>
@@ -907,6 +910,7 @@ $ui = @{}
 $win.FindName('TitleBar').Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
 $win.FindName('BtnMin').Add_Click({ $win.WindowState = 'Minimized' })
 $win.FindName('BtnClose').Add_Click({ $win.Close() })
+$win.FindName('BtnMax').Add_Click({ if ($win.WindowState -eq 'Maximized') { $win.WindowState = 'Normal' } else { $win.WindowState = 'Maximized' } })
 $win.FindName('BtnWelcomeClose').Add_Click({ $win.Close() })
 $pages = @('PagePlay', 'PageGraphics', 'PageMods', 'PageFixes', 'PageAbout', 'PageGuide')
 function Show-Page([string]$name) {
@@ -1723,7 +1727,7 @@ $win.FindName('BtnSavePreset').Add_Click({
 
 
 # --- versao e aviso de versao nova (ETAPA 28) ---
-$win.FindName('VerRun').Text = " v$appVersion"
+$win.FindName('VerRun').Text = $appVersion
 function Test-Newer([string]$tag) { try { [version]($tag.Trim().TrimStart('v', 'V')) -gt [version]$appVersion } catch { $false } }
 $script:updateTag = $null
 function Show-Update([string]$tag) {
