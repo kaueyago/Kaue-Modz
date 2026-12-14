@@ -24,6 +24,8 @@ Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a placas AM
 3. Escolha o gerador de quadros, o multiplicador e Series S ou X, e clique em **JOGAR**.
 4. Na primeira abertura o jogo compila os shaders ("Compilando pipelines"). Essa vez demora e engasga mais; depois fica normal.
 
+No **Início** do launcher, **Esquema de controles** troca os ícones que aparecem dentro do jogo entre **PC** (padrão, teclas do teclado/mouse), **PlayStation** e **Xbox**, com o mesmo mapeamento do VODKA. Vale na próxima vez que jogar.
+
 Dentro do jogo: **F10** abre as configurações (em português) e **F9** mostra FPS e memória.
 
 O F10 tem o visual novo do Larp: **Q / E** trocam de aba, **Enter** escolhe, **Espaço** volta a opção ao padrão, **F** volta a aba inteira, **Esc** volta, e as setas mudam a opção na hora. No controle: LB/RB, A, X, Y e B, e com o controle ligado o jogo mostra os botões dele e esconde o cursor do mouse. A tecla **M** troca para o menu clássico, que tem também a página de Controles (trocar teclas).

@@ -70,7 +70,14 @@ $env:LARP_PRELOAD_THREADS = '4'      # ETAPA 30/31: 4 threads compilando shaders
 # ETAPA 2: resolucao interna fina. 0.5 = performance (atual). Tire o # e teste 0.45 (mais FPS) ou 0.55 (mais nitido).
 # $env:LARP_UPSCALER_SCALE = '0.5'
 $env:LARP_DS_TRIGGERS = '1'
-$env:LARP_PROMPTS = 'auto'
+# Esquema de controles escolhido no Inicio do launcher (bin\launcher.json: controlScheme).
+# Mesmo mapeamento do VODKA: pc (padrao) = keys, playstation = playstation, xbox = xbox.
+$env:LARP_PROMPTS = 'keys'
+try {
+    $cs = [string](Get-Content (Join-Path $bin 'launcher.json') -Raw -ErrorAction Stop | ConvertFrom-Json).controlScheme
+    if ($cs -eq 'playstation') { $env:LARP_PROMPTS = 'playstation' }
+    elseif ($cs -eq 'xbox') { $env:LARP_PROMPTS = 'xbox' }
+} catch {}
 # ETAPA 40: cores do StivenLVDK (preto e rosa) no F9 (HUD), no F10 (menu) e no aviso "Compiling pipelines".
 # Formato do VODKA: preset base + cores trocadas, separados por ';'. Para voltar ao laranja do VODKA, apague a linha.
 $env:LARP_OVERLAY_THEME = 'obsidian;bg=#0B0B0F;bg-elevated=#121218;surface=#18141A;surface-hover=#24161F;border=#2A2A36;border-strong=#5A2440;fg=#F2F2F5;fg-muted=#A3A3B5;fg-subtle=#7C7C8E;accent=#FF2E88'

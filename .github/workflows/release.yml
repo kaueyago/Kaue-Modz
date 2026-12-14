@@ -113,6 +113,7 @@ jobs:
           - **Layout AmericasLauncher adaptado e autêntico Kauê Modz (hero GTA 6, nova logo KM na sidebar, dropdown de presets no visual do launcher, aba Gráficos sem sobreposição)**: barra de título no topo, sidebar com categorias Geral/Jogar/Biblioteca/Mais e hero Jogar rápido, com poucas modificações autênticas Kauê Modz em preto/vermelho; todo o back e as funções continuam os do Kauê Modz.
           - **Aba Mods igual aos prints do VODKA**: Mods nativos com toggle, pasta de mods com Abrir pasta, lista de .dll/.asi com toggle e selo ViceHook, pasta extra de mods (Procurar...), Console e Atualizar.
           - **Aba Mods** igual à do VODKA: pasta ``bin\mods`` — o que você colocar dentro (.dll/.asi e pastas de dados do mod) é o mod; marcar/desmarcar ativa/desativa, e dá para desligar todos os mods nativos.
+          - **Esquema de controles no Início**: PC (padrão), PlayStation ou Xbox — troca os ícones dentro do jogo, com o mesmo mapeamento do VODKA.
           - **Preset de save com barra de progresso** igual à da atualização, até finalizar a instalação. **Atualização automática com barra de progresso** pelo aviso no launcher: mostra MB baixados, % e instalação, sem travar a janela.
           - Dúvidas e ajuda pelo X: https://x.com/eukaueyago (sem servidor no Discord).
           - Geração de quadros até 6x (RTX 2000/3000), DLSS FG nativo (RTX 40/50), FSR 3 FG e XeSS FG/MVFG no AMD experimental, tudo em português, F10/F9 dentro do jogo.

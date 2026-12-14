@@ -14,7 +14,7 @@ $updateApiUrl = 'https://api.github.com/repos/kaueyago/Kaue-Modz/releases/latest
 $xUrl = 'https://x.com/eukaueyago'
 $youtubeUrl = 'https://www.youtube.com/@eukaueyago'
 
-$state = @{ console = 'S'; mode = 'dlss'; mult = '4x'; preset = 'A' }
+$state = @{ console = 'S'; mode = 'dlss'; mult = '4x'; preset = 'A'; controlScheme = 'pc' }
 if (Test-Path $stateFile) {
     try { (Get-Content $stateFile -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $state[$_.Name] = $_.Value } } catch {}
 }
@@ -386,6 +386,34 @@ if (Test-Path $stateFile) {
               <Border Grid.Column="2" Background="#241A20" BorderBrush="#E10600" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F9" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D"/></Border>
               <TextBlock Grid.Column="3" Style="{StaticResource Hint}" Margin="0" VerticalAlignment="Center" Text="Mostra o FPS. Aperte de novo para ver o painel completo e mais uma vez para desligar."/>
             </Grid>
+          </Border>
+
+          <!-- esquema de controles: icones dentro do jogo (mesmo mapeamento do VODKA: LARP_PROMPTS keys/playstation/xbox) -->
+          <Border Style="{StaticResource Panel}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="ESQUEMA DE CONTROLES"/>
+              <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10" Text="Troca os ícones que aparecem dentro do jogo (HUD, menus e avisos), igual ao VODKA. Vale na próxima vez que jogar."/>
+              <UniformGrid Columns="3">
+                <RadioButton x:Name="CtrlPc" GroupName="ctrlscheme" Style="{StaticResource CardOption}" IsChecked="True">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Title}" Text="PC"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="Padrão. Teclas do teclado e mouse (WASD, Espaço, Shift...)."/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="CtrlPlayStation" GroupName="ctrlscheme" Style="{StaticResource CardOption}">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Title}" Text="PlayStation"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="Botões do DualSense/DualShock (&#x25B3; &#x25CB; &#x2715; &#x25A1;, L1/R1, L2/R2)."/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="CtrlXbox" GroupName="ctrlscheme" Style="{StaticResource CardOption}">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Title}" Text="Xbox"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="Botões do controle Xbox (A B X Y, LB/RB, LT/RT)."/>
+                  </StackPanel>
+                </RadioButton>
+              </UniformGrid>
+            </StackPanel>
           </Border>
 
           <!-- geracao de quadros -->
@@ -950,7 +978,7 @@ if (Test-Path $stateFile) {
 $win = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
 $ui = @{}
 'ModeDlss','ModeNative','NativeHint','ModeMvfg','ModeXess','ModeFsr','PresetBox','PresetC','PresetA','MultPanel','MultHint','ConS','ConX','FgOn','FgOff','GenBox',
-'BtnRestore','BtnFolder','BtnPlay','Status','UpdateBox','GameDirText','BtnGameDir','Welcome','BtnWelcome','WelcomeStatus' |
+'BtnRestore','BtnFolder','BtnPlay','CtrlPc','CtrlPlayStation','CtrlXbox','Status','UpdateBox','GameDirText','BtnGameDir','Welcome','BtnWelcome','WelcomeStatus' |
     ForEach-Object { $ui[$_] = $win.FindName($_) }
 # ETAPA 40: janela sem a moldura do Windows (como o launcher do VODKA): arrastar, minimizar, fechar e as paginas.
 $win.FindName('TitleBar').Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
@@ -1294,6 +1322,17 @@ if (-not $ui.ModeDlss.IsEnabled -and $ui.ModeDlss.IsChecked) { if ($gpu.Amd) { i
 if ($state.mode -eq 'xess' -and $ui.ModeXess.Visibility -eq 'Visible') { $ui.ModeXess.IsChecked = $true }
 if ($state.preset -eq 'A') { $ui.PresetA.IsChecked = $true } else { $ui.PresetC.IsChecked = $true }
 if ($state.console -eq 'X') { $ui.ConX.IsChecked = $true } else { $ui.ConS.IsChecked = $true }
+# esquema de controles (icones no jogo): pc = padrao, playstation, xbox
+switch ([string]$state.controlScheme) { 'playstation' { $ui.CtrlPlayStation.IsChecked = $true } 'xbox' { $ui.CtrlXbox.IsChecked = $true } default { $ui.CtrlPc.IsChecked = $true; $state.controlScheme = 'pc' } }
+function Get-ControlScheme { if ($ui.CtrlPlayStation.IsChecked) { 'playstation' } elseif ($ui.CtrlXbox.IsChecked) { 'xbox' } else { 'pc' } }
+foreach ($pair in @(@($ui.CtrlPc,'PC'), @($ui.CtrlPlayStation,'PlayStation'), @($ui.CtrlXbox,'Xbox'))) {
+    $pair[0].Tag = $pair[1]
+    $pair[0].Add_Checked({
+        $state.controlScheme = Get-ControlScheme
+        try { $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8 } catch {}
+        $ui.Status.Text = "Esquema de controles: $($this.Tag). Os ícones do jogo trocam na próxima vez que jogar."
+    })
+}
 ($multButtons | Where-Object { $_.Tag -eq $state.mult } | Select-Object -First 1 | ForEach-Object { $_.IsChecked = $true })
 if (-not (Get-Mult)) { $multButtons[2].IsChecked = $true }   # 4x, o recomendado
 foreach ($r in @($ui.ModeDlss, $ui.ModeNative, $ui.ModeMvfg, $ui.ModeXess, $ui.ModeFsr, $ui.FgOn, $ui.FgOff)) { $r.Add_Checked({ Update-Ui }) }
@@ -1622,7 +1661,7 @@ $ui.BtnPlay.Add_Click({
         Set-IniValue $settingsIni 'frame_generator' $generator ' = '
         Set-IniValue $settingsIni 'frame_generation' $(if ($fgOn) { $mult } else { 'off' }) ' = '
         if ($mode -eq 'dlss') { Set-IniValue $sm86Ini 'Preset' $preset '=' }
-        $state.console = $console; $state.mode = $mode; $state.mult = $mult; $state.preset = $preset; $state.fg = $(if ($fgOn) { 'on' } else { 'off' })   # ETAPA 66: guarda junto o guide_seen
+        $state.controlScheme = Get-ControlScheme; $state.console = $console; $state.mode = $mode; $state.mult = $mult; $state.preset = $preset; $state.fg = $(if ($fgOn) { 'on' } else { 'off' })   # ETAPA 66: guarda junto o guide_seen
         $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8
 
         $args_ = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$(Join-Path $bin 'launch.ps1')`"")
