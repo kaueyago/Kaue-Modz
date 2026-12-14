@@ -102,3 +102,10 @@ Build feita por **Kauê Modz**: <https://www.youtube.com/@eukaueyago> · <https:
 GPL-3.0, a mesma do StivenLVDK, do VODKA e do Larp (veja `LICENSE`). Os componentes de terceiros seguem as próprias licenças.
 
 Projeto de fã, sem nenhuma ligação com a Rockstar Games ou a Take-Two Interactive.
+
+
+## v1.1.1
+
+- **1 só .exe**: `Kaue-Modz-Launcher.exe` instala em `%LOCALAPPDATA%\KaueModz\app`; mods em `%LOCALAPPDATA%\KaueModz\mods` (migra de `bin\mods`), abertos pelo launcher.
+- Aba Mods: botão **Instalar Kauê Modz Menu** baixa da Release e instala na pasta de mods.
+- Saves: importar busca no PC (Larp/VODKA), Abrir pasta manual e **presets de save** igual Americas Launcher, instalando em `data\7952987A\saves` com backup do atual.

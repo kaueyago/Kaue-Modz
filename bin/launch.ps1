@@ -56,7 +56,9 @@ if ($opt['stream_budget'] -notmatch '^(default|[1-9][0-9]{0,6})$') {
 
 # Only these switches: none taken over from the shell this is started in.
 Get-ChildItem env:LARP_* | ForEach-Object { Remove-Item "env:$($_.Name)" }
-$env:LARP_MODS_DIR = Join-Path $bin 'mods'
+$env:LARP_MODS_DIR = Join-Path $env:LOCALAPPDATA 'KaueModz\mods'
+# migra mods antigos de bin\mods na primeira vez
+try { $oldMods = Join-Path $bin 'mods'; if ((Test-Path $oldMods) -and -not (Get-ChildItem $env:LARP_MODS_DIR -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'LEIA-MODS.txt' })) { New-Item -ItemType Directory -Force $env:LARP_MODS_DIR | Out-Null; Get-ChildItem $oldMods -Force | Where-Object { $_.Name -ne 'LEIA-MODS.txt' } | ForEach-Object { Copy-Item $_.FullName $env:LARP_MODS_DIR -Recurse -Force -ErrorAction SilentlyContinue } } } catch {}
 if (-not (Test-Path $env:LARP_MODS_DIR)) { New-Item -ItemType Directory -Force $env:LARP_MODS_DIR | Out-Null }
 # aba Mods do launcher: mods nativos desligados viram LARP_NO_MODS=1 (igual ao VODKA)
 try {
