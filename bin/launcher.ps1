@@ -717,8 +717,18 @@ if (Test-Path $stateFile) {
             </StackPanel>
           </Border>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock Style="{StaticResource Section}" Margin="0,0,0,6" Text="APOIE MEU PROJETO"/>
+                <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Text="Para apoiar o Kauê Modz, é só se inscrever no canal e ativar o sino: youtube.com/@eukaueyago"/>
+              </StackPanel>
+              <Button x:Name="BtnYoutubeAbout" Grid.Column="1" Style="{StaticResource Btn}" Content="Inscrever-se no canal" FontSize="12.5" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+          <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
             <StackPanel>
-              <TextBlock Style="{StaticResource Section}" Text="STIVENLVDK NO GITHUB"/>
+              <TextBlock Style="{StaticResource Section}" Text="KAUÊ MODZ NO GITHUB"/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13"><Hyperlink NavigateUri="https://github.com/kaueyago/Kaue-Modz" Foreground="#FF4D4D">github.com/kaueyago/Kaue-Modz</Hyperlink></TextBlock>
             </StackPanel>
           </Border>
@@ -838,7 +848,7 @@ function Read-Image([string]$path) {
 $logoImg = Read-Image (Join-Path $bin 'assets\logo.png')
 if ($logoImg) { $win.FindName('LogoImg').Source = $logoImg; $win.FindName('WelcomeLogo').Source = $logoImg }
 # contato: X e YouTube, nas abas Sobre e Orientacoes
-foreach ($n in 'BtnDiscord', 'BtnDiscordGuide') {
+foreach ($n in 'BtnDiscord', 'BtnDiscordGuide', 'BtnYoutubeAbout') {
     $win.FindName($n).Add_Click({ Start-Process $youtubeUrl })
 }
 # Siga-nos no X, no menu lateral e nas abas Sobre e Orientacoes
