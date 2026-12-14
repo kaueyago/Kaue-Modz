@@ -1,5 +1,5 @@
-# Starts the game with the program in this folder, in its window, and waits for it to end. Started by
-# the StivenLVDK launcher (bin\launcher.ps1) or series-x/s-mvfg6x.cmd. -SeriesS: Xbox Series S;
+﻿# Starts the game with the program in this folder, in its window, and waits for it to end. Started by
+# the Kaue Modz launcher (bin\launcher.ps1) or series-x/s-mvfg6x.cmd. -SeriesS: Xbox Series S;
 # -Sm86 / -NativeFg / -Mvfg: frame generator mode; -Intro keeps the game's intro video.
 #
 # The game's folder is read from game-dir.txt (configure.cmd writes it), the frame-rate cap and the
@@ -22,9 +22,9 @@ $core = if ($Larp) { 'larp-amd\larp.exe' } else { 'vodka.exe' }
 # ETAPA 26: sem o vodka.exe, quase sempre e o codigo-fonte do GitHub (Code > Download ZIP) no lugar do pacote da Release.
 if (-not (Test-Path (Join-Path $bin $core))) {
     Write-Host ''
-    Write-Host "  Falta o bin\$core`: esta pasta e o codigo-fonte do StivenLVDK, nao o pacote para jogar." -ForegroundColor Yellow
-    Write-Host '  Baixe o StivenLVDK-vX.Y.zip em Assets, nesta pagina, e use a pasta dele:' -ForegroundColor Yellow
-    Write-Host '  https://github.com/Stiven0101/StivenLVDK/releases/latest' -ForegroundColor Cyan
+    Write-Host "  Falta o bin\$core`: esta pasta e o codigo-fonte do Kaue Modz, nao o pacote para jogar." -ForegroundColor Yellow
+    Write-Host '  Baixe o Kaue-Modz-vX.Y.zip em Assets, nesta pagina, e use a pasta dele:' -ForegroundColor Yellow
+    Write-Host '  https://github.com/kaueyago/Kaue-Modz/releases/latest' -ForegroundColor Cyan
     Write-Host '  (o "Source code" e o botao Code > Download ZIP nao trazem o jogo pronto.)'
     Write-Host ''
     exit 1
@@ -37,13 +37,13 @@ if (-not (Test-Path $title)) { throw "no game at ${title}: run configure.cmd aga
 
 # options.ini: `key = value` lines, `;` starts a comment. A key left out keeps the value below.
 $ini = Join-Path $here 'options.ini'
-$opt = @{ frame_rate = '60'; stream_budget = 'default'; fsr_fg_version = 'default' }   # fsr_fg_version: so no nucleo do Larp
+$opt = @{ frame_rate = '60'; stream_budget = 'default'; fsr_fg_version = 'default'; lazy_pipelines = 'on' }   # lazy_pipelines: on pula replay completo de pipelines na abertura (medido 3.609 x 99.773 na fila); off = comportamento antigo   # fsr_fg_version: so no nucleo do Larp
 if (Test-Path $ini) {
     foreach ($line in Get-Content $ini) {
         $t = ($line -replace '[;#].*$', '').Trim()
         if (-not $t) { continue }
         $k, $v = $t -split '=', 2 | ForEach-Object { $_.Trim().ToLowerInvariant() }
-        if ($null -eq $v -or -not $opt.ContainsKey($k)) { throw "${ini}: not an option: $line" }
+        if ($null -eq $v -or -not $opt.ContainsKey($k)) { Write-Host "Aviso: opcao desconhecida em options.ini ignorada: $line" -ForegroundColor Yellow; continue }
         $opt[$k] = $v
     }
 }
@@ -56,16 +56,29 @@ if ($opt['stream_budget'] -notmatch '^(default|[1-9][0-9]{0,6})$') {
 
 # Only these switches: none taken over from the shell this is started in.
 Get-ChildItem env:LARP_* | ForEach-Object { Remove-Item "env:$($_.Name)" }
+$env:LARP_MODS_DIR = Join-Path $env:LOCALAPPDATA 'KaueModz\mods'
+# migra mods antigos de bin\mods na primeira vez
+try { $oldMods = Join-Path $bin 'mods'; if ((Test-Path $oldMods) -and -not (Get-ChildItem $env:LARP_MODS_DIR -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'LEIA-MODS.txt' })) { New-Item -ItemType Directory -Force $env:LARP_MODS_DIR | Out-Null; Get-ChildItem $oldMods -Force | Where-Object { $_.Name -ne 'LEIA-MODS.txt' } | ForEach-Object { Copy-Item $_.FullName $env:LARP_MODS_DIR -Recurse -Force -ErrorAction SilentlyContinue } } } catch {}
+if (-not (Test-Path $env:LARP_MODS_DIR)) { New-Item -ItemType Directory -Force $env:LARP_MODS_DIR | Out-Null }
+# aba Mods do launcher: mods nativos desligados viram LARP_NO_MODS=1 (igual ao VODKA)
+try {
+    $launcherState = Get-Content (Join-Path $bin 'launcher.json') -Raw -ErrorAction Stop | ConvertFrom-Json
+    if ($launcherState.nativeMods -eq 'off') { $env:LARP_NO_MODS = '1' }
+    if ($launcherState.extraModsDir -and (Test-Path $launcherState.extraModsDir)) { $env:LARP_EXTRA_MODS_DIR = $launcherState.extraModsDir }
+} catch {}
 $env:LARP_CACHE_DIR = Join-Path $here 'cache'
 $env:LARP_DATA_DIR = Join-Path $here 'data'
 $env:LARP_FRAME_RATE = $opt['frame_rate']
+if ($opt['lazy_pipelines'] -eq 'on') { $env:LARP_LAZY_PIPELINES = '1' }
 $env:LARP_DLSS_PATH = Join-Path $bin 'dlss'
 $env:LARP_FSR_PATH = Join-Path $bin 'fsr'
 $env:LARP_DLSS_PRESET = 'K'   # DLSS K. Etapa 11: E -> K (E deu menos fluidez). Original do larp: M.
 # ETAPA 1 (2026-12-07, docs larpcity/larp): menos engasgos. Para voltar, apague estas 3 linhas.
 # $env:LARP_PIPELINE_WAIT_MS = '8'   # ETAPA 39: o VODKA nao tem esta chave (ele espera pelos shaders do seu jeito)
 # $env:LARP_KEEP_WORLD_LOAD = '1'    # ETAPA 13: desligado, segurava shaders extras na RAM (16 GB ficava sem RAM livre)
-$env:LARP_PRELOAD_THREADS = '4'      # ETAPA 30/31: 4 threads compilando shaders, como o larp original (mais rapido; usa mais RAM ao compilar). Faltou RAM? Use '2'.
+# v1.1 beta: threads de compilacao por RAM (16 GB=2, 32 GB=4, 48 GB+=6); compilar com thread demais estoura RAM/commit em PC fraco.
+$ramGB = 32; try { $ramGB = [math]::Round((Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).TotalPhysicalMemory / 1GB) } catch {}
+$env:LARP_PRELOAD_THREADS = if ($ramGB -le 20) { '2' } elseif ($ramGB -ge 48) { '6' } else { '4' }
 # $env:LARP_SKIP_INTRO = '1'       # ETAPA 39: o VODKA nao tem esta chave; o -skipToIIS abaixo ja pula a abertura
 # ETAPA 2: resolucao interna fina. 0.5 = performance (atual). Tire o # e teste 0.45 (mais FPS) ou 0.55 (mais nitido).
 # $env:LARP_UPSCALER_SCALE = '0.5'
@@ -78,9 +91,10 @@ try {
     if ($cs -eq 'playstation') { $env:LARP_PROMPTS = 'playstation' }
     elseif ($cs -eq 'xbox') { $env:LARP_PROMPTS = 'xbox' }
 } catch {}
-# ETAPA 40: cores do StivenLVDK (preto e rosa) no F9 (HUD), no F10 (menu) e no aviso "Compiling pipelines".
+$env:LARP_LANGUAGE = 'pt-BR'   # VODKA 0.7.3: menu F10/HUD em portugues
+# ETAPA 40: cores do Kaue Modz (preto e vermelho) no F9 (HUD), no F10 (menu) e no aviso "Compiling pipelines".
 # Formato do VODKA: preset base + cores trocadas, separados por ';'. Para voltar ao laranja do VODKA, apague a linha.
-$env:LARP_OVERLAY_THEME = 'obsidian;bg=#0B0B0F;bg-elevated=#121218;surface=#18141A;surface-hover=#24161F;border=#2A2A36;border-strong=#5A2440;fg=#F2F2F5;fg-muted=#A3A3B5;fg-subtle=#7C7C8E;accent=#FF2E88'
+$env:LARP_OVERLAY_THEME = 'obsidian;bg=#0B0B0F;bg-elevated=#121218;surface=#181212;surface-hover=#241212;border=#2A2A36;border-strong=#5A1A1A;fg=#F2F2F5;fg-muted=#A3A3B5;fg-subtle=#7C7C8E;accent=#E10600'
 # $env:LARP_TRAINER = '1'          # ETAPA 39: o VODKA nao tem esta chave
 # ETAPA 100: o nosso vodka.exe le a "resolution" do settings.ini, e ela tambem muda no F10. LARP_RESOLUTION nao e mais usada
 # (ela travava a linha no F10); STIVENLVDK_RESOLUTION so avisa o tamanho cedo, para as resolucoes 16:10.
@@ -122,6 +136,8 @@ if ($Larp) {
 $logs = Join-Path $here 'logs'
 New-Item -ItemType Directory -Force $env:LARP_CACHE_DIR, $env:LARP_DATA_DIR, $logs | Out-Null
 $log = Join-Path $logs 'play.log'
+# v1.1 beta: rotaciona o log anterior (mantem os 5 ultimos) para diagnosticar crash
+try { if (Test-Path $log) { Move-Item $log (Join-Path $logs ('play-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')) -Force; Get-ChildItem $logs -Filter 'play-*.log' | Sort-Object LastWriteTime -Descending | Select-Object -Skip 5 | Remove-Item -Force -ErrorAction SilentlyContinue } } catch {}
 Set-Location $here
 $args_ = @('run', "`"$title`"", '--execute')
 if ($SeriesS) { $args_ += @('--console', 'series-s') }
@@ -138,5 +154,7 @@ $null = $p.Handle
 $p.WaitForExit()
 Get-Content "$log.err" | Add-Content $log
 Remove-Item -LiteralPath "$log.err"
+# v1.1 beta: registra a saida para o launcher explicar crash em pt-BR na proxima abertura
+try { "exit=$($p.ExitCode)`ncore=$core`nwhen=$(Get-Date -Format o)" | Set-Content (Join-Path $logs 'last-exit.txt') -Encoding utf8 } catch {}
 Write-Host "exit $($p.ExitCode)"
 exit $p.ExitCode

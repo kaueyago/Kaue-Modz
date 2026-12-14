@@ -8,7 +8,8 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.0'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.1-beta'   # v1.1 beta (prerelease): a v1.0 continua sendo a estavel; tag v1.1-beta no GitHub
+$appVersionLabel = '1.1 beta'
 $releasesUrl = 'https://github.com/kaueyago/Kaue-Modz/releases/latest'
 $updateApiUrl = 'https://api.github.com/repos/kaueyago/Kaue-Modz/releases/latest'
 $xUrl = 'https://x.com/eukaueyago'
@@ -360,7 +361,7 @@ if (Test-Path $stateFile) {
                   <StackPanel VerticalAlignment="Bottom">
                     <TextBlock Text="KAUÊ MODZ" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D"/>
                     <TextBlock Text="Jogar rápido" FontSize="34" FontWeight="Bold" Margin="0,4,0,0"/>
-                    <TextBlock Text="Larp + VODKA 0.7.1 · Frame Gen até 6x · mods e saves em um só lugar" FontSize="12.5" Foreground="#D8D8E2" Margin="0,6,0,0"/>
+                    <TextBlock Text="Larp + VODKA 0.7.3 · v1.1 beta · Frame Gen até 6x · mods e saves em um só lugar" FontSize="12.5" Foreground="#D8D8E2" Margin="0,6,0,0"/>
                   </StackPanel>
                   <Button x:Name="BtnPlayHero" Grid.Column="1" Cursor="Hand" VerticalAlignment="Bottom"><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="b" Background="#E10600" CornerRadius="8" Padding="34,13"><TextBlock Text="&#x25B6;  JOGAR" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF2A2A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Button.Template></Button>
                 </Grid>
@@ -392,7 +393,7 @@ if (Test-Path $stateFile) {
           <Border Style="{StaticResource Panel}">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="ESQUEMA DE CONTROLES"/>
-              <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10" Text="Troca os ícones que aparecem dentro do jogo (HUD, menus e avisos), igual ao VODKA. Vale na próxima vez que jogar."/>
+              <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10" Text="Troca os ícones que aparecem dentro do jogo (HUD, menus e avisos), igual ao VODKA. Vale na próxima vez que jogar. DualSense: feche Steam Input e DS4Windows para o controle não ser sequestrado."/>
               <UniformGrid Columns="3">
                 <RadioButton x:Name="CtrlPc" GroupName="ctrlscheme" Style="{StaticResource CardOption}" IsChecked="True">
                   <StackPanel>
@@ -413,6 +414,21 @@ if (Test-Path $stateFile) {
                   </StackPanel>
                 </RadioButton>
               </UniformGrid>
+            </StackPanel>
+          </Border>
+
+          <!-- v1.1 beta: presets graficos nomeados, so chaves confirmadas -->
+          <Border Style="{StaticResource Panel}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="PRESET GRÁFICO (v1.1 beta)"/>
+              <TextBlock x:Name="GfxPresetHint" Style="{StaticResource Hint}" Margin="0,0,0,10" Text="Um clique ajusta console, resolução, upscaler, nitidez, texturas, limite de FPS e multiplicador num conjunto coerente. Depois dá para refinar no F10 e em Gráficos Avançados."/>
+              <UniformGrid Columns="4">
+                <Button x:Name="GfxFraco" Style="{StaticResource Btn}" Margin="0,0,8,0" Padding="10,10"><StackPanel><TextBlock Text="Fraco" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/><TextBlock Text="GTX/RTX 20 · 6-8 GB" FontSize="11" Foreground="#A3A3B5" HorizontalAlignment="Center"/></StackPanel></Button>
+                <Button x:Name="GfxEquilibrado" Style="{StaticResource Btn}" Margin="0,0,8,0" Padding="10,10"><StackPanel><TextBlock Text="Equilibrado" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/><TextBlock Text="RTX 3060/4060 · 8 GB" FontSize="11" Foreground="#A3A3B5" HorizontalAlignment="Center"/></StackPanel></Button>
+                <Button x:Name="GfxForte" Style="{StaticResource Btn}" Margin="0,0,8,0" Padding="10,10"><StackPanel><TextBlock Text="Forte" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/><TextBlock Text="RTX 4070+ · 12 GB+" FontSize="11" Foreground="#A3A3B5" HorizontalAlignment="Center"/></StackPanel></Button>
+                <Button x:Name="GfxUltra" Style="{StaticResource Btn}" Padding="10,10"><StackPanel><TextBlock Text="Ultra" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/><TextBlock Text="RTX 50 · 16 GB" FontSize="11" Foreground="#A3A3B5" HorizontalAlignment="Center"/></StackPanel></Button>
+              </UniformGrid>
+              <Button x:Name="BtnPrepareShaders" Style="{StaticResource Btn}" Margin="0,10,0,0" Padding="12,8" HorizontalAlignment="Left"><TextBlock Text="Preparar shaders agora (recomendado na 1ª abertura da beta)" FontWeight="SemiBold" Foreground="#FF4D4D"/></Button>
             </StackPanel>
           </Border>
 
@@ -733,7 +749,7 @@ if (Test-Path $stateFile) {
           <TextBlock Text="Correções realizadas" FontSize="30" FontWeight="Bold" Margin="0,0,0,6"/>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,18" Text="Tudo o que foi corrigido e melhorado no Kauê Modz até agora, incluindo erros do VODKA e do Larp que a nossa build resolveu."/>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10"><StackPanel>
-              <TextBlock Style="{StaticResource Section}" Text="PORT VODKA 0.6.3 → 0.7.1 (TUDO QUE VEIO DO PORT)"/>
+              <TextBlock Style="{StaticResource Section}" Text="PORT VODKA 0.6.3 → 0.7.3 (TUDO QUE VEIO DO PORT)"/>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.6.3: menu inicial responde enquanto pipelines compilam; alinhamento de renderização restaurado atrás dos reflexos listrados; hotfix de entrada do menu e reflexos."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.0: saves em segundo plano; FOV de primeira pessoa 70°–120° no F10; página de Mods/VISE; suporte experimental Radeon RDNA 2+."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.0: colunas granuladas e blocos quadrados nas sombras ray-traced corrigidos; reflexos Ultra GI listrados corrigidos; overlay F9 redimensionável."/></Grid>
@@ -744,6 +760,9 @@ if (Test-Path $stateFile) {
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: Radeon — vidro do carro pulado na RX 6000 (evita hang de driver), padrões RDNA 3 na RX 7600M XT e matemática mais conservadora nas RX 9000."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: diagnósticos melhores — DLL/função faltante nomeada, parada antes do gameplay se o D3D12 falhar e leitura de save inconsistente rejeitada."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.1: limite de 40 FPS explícito preservado, histórico do FSR resetado após upscale perdido e Frame Warp opt-in (desligado por padrão)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.2: shaders ligando recursos direto (mais FPS), streaming devolvendo memória antes quando a VRAM estoura e menos páginas guardadas em PC com 16 GB de RAM. Os arquivos novos de ligação (.cbvs/.srvs/.tsrvs/.tuavs) vêm completos no pacote — atualizar por cima sem eles era o erro documentado do updater antigo."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="VODKA 0.7.3: hotfix dos blocos escuros 16x16 nas RTX 40, sidecars faltantes restaurados, streaming e ritmo de CPU melhores. Na primeira abertura desta beta os shaders recompilam uma vez (formato novo); mantenha a pasta cache."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Kauê Modz v1.1 beta: preset de save agora SUBSTITUI o save (antes copiava por cima e o jogo continuava no save antigo), com backup renomeado, verificação por hash e restauração se falhar. Presets gráficos Fraco/Equilibrado/Forte/Ultra, catálogo de Gráficos Avançados com os nomes atuais das chaves e atualização preservando settings/options/cache AMD."/></Grid>
             </StackPanel></Border>
 
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10">
@@ -753,7 +772,7 @@ if (Test-Path $stateFile) {
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Correção oficial da NVIDIA para os blocos que apareciam nas sombras do sol."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Menos uso de memória RAM: acabou com os congelamentos em PCs com 16 GB."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Shaders compilados em 4 threads: a primeira abertura fica mais rápida."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Núcleo trocado para o VODKA, mais rápido e estável, e atualizado para a versão 0.7.1 (a mais nova, com tudo do 0.6.3 pra frente)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Núcleo trocado para o VODKA, mais rápido e estável, e atualizado para a versão 0.7.3 na v1.1 beta (com tudo do 0.6.3 pra frente)."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Suporte experimental a placas AMD: o launcher detecta a placa e abre o núcleo do Larp nas AMD e o VODKA nas NVIDIA."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Núcleo para AMD trocado para o larp-amd 4.7.3, com todas as nossas melhorias mantidas."/></Grid>
               <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#E10600" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Abertura em uns 10 segundos depois da primeira vez (VODKA 0.5.5)."/></Grid>
@@ -854,7 +873,7 @@ if (Test-Path $stateFile) {
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="StivenLVDK, por Stiven Melo, GPL-3.0 (a base desta build): "/><Hyperlink NavigateUri="https://github.com/Stiven0101/StivenLVDK" Foreground="#FF4D4D">github.com/Stiven0101/StivenLVDK</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="Larp (LarpCity), o projeto original e base das features, GPL-3.0: "/><Hyperlink NavigateUri="https://github.com/larpcity/larp" Foreground="#FF4D4D">github.com/larpcity/larp</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="larp-amd, por iceboerg00, GPL-3.0 (a base do núcleo para AMD): "/><Hyperlink NavigateUri="https://github.com/iceboerg00/larp-amd" Foreground="#FF4D4D">github.com/iceboerg00/larp-amd</Hyperlink></TextBlock>
-              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="VODKA v0.7.1, por skuza, GPL-3.0 (o núcleo principal, com tudo do 0.6.3 pra frente; F10 em português): "/><Hyperlink NavigateUri="https://github.com/skuza-oss/vodka" Foreground="#FF4D4D">github.com/skuza-oss/vodka</Hyperlink></TextBlock>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="VODKA v0.7.3, por skuza, GPL-3.0 (o núcleo principal, com tudo do 0.6.3 pra frente; F10 em português): "/><Hyperlink NavigateUri="https://github.com/skuza-oss/vodka" Foreground="#FF4D4D">github.com/skuza-oss/vodka</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8" Text="MFG Super Motion (dlssg_sm86), por sdli1995, MIT."/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="Layout da interface inspirado no AmericasLauncher, por isaac-btw, GPL-3.0: "/><Hyperlink NavigateUri="https://github.com/isaac-btw/AmericasLauncher" Foreground="#FF4D4D">github.com/isaac-btw/AmericasLauncher</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="NVIDIA Streamline e DLSS. Intel XeSS Frame Generation."/>
@@ -1266,8 +1285,8 @@ if (-not $gpu.Nvidia) {
 $gpuUnsupported = [bool]$gpu.Name -and -not $gpu.Nvidia -and -not $gpu.Amd
 # ETAPA 80: placa AMD abre o nucleo do Larp (bin\larp-amd\larp.exe) em vez do VODKA. Geradores: MVFG (ate 6x) e FSR (2x).
 if ($gpu.Amd) {
-    $win.FindName('GpuWarnTitle').Text = 'Placa AMD: o jogo abre com o núcleo do Larp (em teste)'
-    $win.FindName('GpuWarnText').Text = "Sua placa: $($gpu.Name). O VODKA só funciona em NVIDIA, então o launcher usa o Larp, que tem suporte a AMD. Os saves são os mesmos. Algumas placas AMD ainda podem ter crashes."
+    $win.FindName('GpuWarnTitle').Text = 'Placa AMD: EXPERIMENTAL — não testado numa AMD de verdade'
+    $win.FindName('GpuWarnText').Text = "Sua placa: $($gpu.Name). O VODKA só funciona em NVIDIA, então o launcher usa o núcleo larp-amd 4.7.3 (recompilado, não é binário oficial). NÃO testamos numa placa AMD real: pode crashar, ter estradas pretas/sombras em blocos e precisar do preset Fraco. Se fechar, mande a pasta logs."
     $win.FindName('GpuWarnMore').Visibility = 'Collapsed'
     $win.FindName('GpuWarn').Visibility = 'Visible'
     foreach ($n in 'ModeDlss', 'PresetBox', 'OtherGenTitle', 'ModeNative') { $win.FindName($n).Visibility = 'Collapsed' }
@@ -1276,7 +1295,7 @@ if ($gpu.Amd) {
     $win.FindName("PlayHint").Text = "Escolha como jogar e clique em JOGAR. O F10 dentro do jogo ajusta o resto na hora."
 }
 if ($gpuUnsupported) {
-    $win.FindName('GpuWarnText').Text = "Sua placa: $($gpu.Name). O Kauê Modz é para NVIDIA RTX e, em teste, AMD. Em outras placas o jogo costuma fechar sozinho ao compilar os shaders, com qualquer gerador de quadros."
+    $win.FindName('GpuWarnText').Text = "Sua placa: $($gpu.Name). RISCO ALTO: Intel (Arc ou integrada) não é suportada nesta beta — o jogo costuma fechar sozinho ao compilar os shaders, com qualquer gerador. XeSS aqui é só gerador no núcleo AMD, não caminho Intel testado."
     $win.FindName('GpuWarn').Visibility = 'Visible'
 }
 
@@ -1371,14 +1390,20 @@ $win.FindName('BtnGuideAll').Add_Click({ & $hideGuide; $win.FindName('NavGuide')
 if ($env:KAUEMODZ_LAUNCHER_PAGE -eq 'guide') { $win.FindName('NavGuide').IsChecked = $true }   # so para conferir o visual
 
 function Set-IniValue([string]$path, [string]$key, [string]$value, [string]$sep) {
+    # v1.1 beta: settings apagado/enxuto nao mata mais o botao Jogar: cria arquivo/chave que faltar
+    if (-not (Test-Path $path)) {
+        New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+        [IO.File]::WriteAllText($path, "[picture]`r`n$key$sep$value`r`n"); return
+    }
     $text = [IO.File]::ReadAllText($path)
     $pattern = '(?m)^' + [regex]::Escape($key) + '\s*=[^\r\n]*'
-    if (-not [regex]::IsMatch($text, $pattern)) { throw "$key não encontrado em $path" }
-    $text = [regex]::Replace($text, $pattern, "$key$sep$value")
+    if ([regex]::IsMatch($text, $pattern)) { $text = [regex]::Replace($text, $pattern, "$key$sep$value") }
+    elseif ($text -match '(?m)^\[picture\]') { $text = [regex]::Replace($text, '(?m)^(\[picture\][^\r\n]*)', "`$1`r`n$key$sep$value", 1) }
+    else { $text = $text.TrimEnd() + "`r`n$key$sep$value`r`n" }
     [IO.File]::WriteAllText($path, $text)
 }
 
-function Test-GameOpen { [bool](Get-Process vodka, larp -ErrorAction SilentlyContinue) }
+function Test-GameOpen { [bool](Get-Process vodka, larp, game_scarlett_master -ErrorAction SilentlyContinue) }   # v1.1 beta: inclui o processo do jogo
 
 # --- ETAPA 44: pagina Graficos Avancados ---
 # bin\graficos-avancados.txt: secao|chave|nome|valor1;valor2;...|descricao (tirado do codigo do VODKA).
@@ -1439,7 +1464,7 @@ $graphicsCategories = @(
 function Get-GraphicsCategory([string]$k) {
     switch -regex ($k) {
         '^(resolution|display_mode|hdr|frame_rate|sync_interval|desired_fps|gamma)$' { return 'video' }
-        '^(upscaler.*|ray_reconstruction|scaling_mode|taa|sharpen_intensity|manual_mip_bias|map_msaa)$' { return 'upscale' }
+        '^(upscaler.*|ray_reconstruction|scaling_mode|taa|sharpen_intensity|manual_mip_bias|map_msaa|exposure)$' { return 'upscale' }
         '^(reflex|texture_detail|draw_scale|crowd_density|traffic_density|async_compute_enabled|transfer_queues_enabled|vrs_enabled|graphics_quality_preset)$' { return 'perf' }
         '^(first_person|depth_of_field|vignette|aim_vignette|dark_edges|heat_haze|motion_blur.*|lens_flares.*)$' { return 'camera' }
         '^(rt_.*|bvh_quality)$' { return 'rt' }
@@ -1558,6 +1583,8 @@ function Step-GraphicsValue($info, [int]$dir) {
     $v = $info.Opts[$info.Index]
     try {
         Set-IniKey $settingsIni $info.Sec $info.Key $v
+        # v1.1 beta: frame_rate unico - options.ini (que vira LARP_FRAME_RATE) acompanha a aba/F10
+        if ($info.Key -eq 'frame_rate' -and $v -in '30','40','60') { try { Set-IniValue (Join-Path $here 'options.ini') 'frame_rate' $v ' = ' } catch {} }
         $info.Val.Text = Get-ValueName $v
         $info.Val.Foreground = $(if ($v -eq 'default') { '#A3A3B5' } else { '#FF4D4D' })
         $ui.Status.Text = "Salvo: $($info.Label) = $(Get-ValueName $v)"
@@ -1622,6 +1649,149 @@ public static class StivenHags {
     return 'unknown'
 }
 
+
+# --- v1.1 beta: presets graficos nomeados (so chaves confirmadas no settings do nucleo) ---
+function Get-VramGB {
+    try {
+        $base = 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}'
+        $best = 0
+        foreach ($k in Get-ChildItem $base -ErrorAction SilentlyContinue) {
+            $pr = Get-ItemProperty $k.PSPath -ErrorAction SilentlyContinue
+            if ($pr.DriverDesc -and $gpu.Name -and $pr.DriverDesc -like "*$($gpu.Name)*" -and $pr.'HardwareInformation.qwMemorySize') {
+                $gb = [math]::Round([int64]$pr.'HardwareInformation.qwMemorySize' / 1GB)
+                if ($gb -gt $best) { $best = $gb }
+            }
+        }
+        return $best
+    } catch { return 0 }
+}
+function Get-RamGB { try { [math]::Round((Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).TotalPhysicalMemory / 1GB) } catch { 0 } }
+$script:vramGB = Get-VramGB; $script:ramGB = Get-RamGB
+$script:suggestedPreset = if ($gpu.Gtx -or ($script:vramGB -gt 0 -and $script:vramGB -le 6) -or ($script:ramGB -gt 0 -and $script:ramGB -le 20)) { 'Fraco' }
+    elseif ($script:vramGB -ge 16 -and $script:ramGB -ge 30) { 'Ultra' }
+    elseif ($script:vramGB -ge 12) { 'Forte' } else { 'Equilibrado' }
+try {
+    $hw = @(); if ($script:vramGB -gt 0) { $hw += "$($script:vramGB) GB de VRAM" }; if ($script:ramGB -gt 0) { $hw += "$($script:ramGB) GB de RAM" }
+    $win.FindName('GfxPresetHint').Text = "Um clique ajusta console, resolução, upscaler, nitidez, texturas, limite de FPS e multiplicador num conjunto coerente (só opções confirmadas). Para o seu PC$(if ($hw) { ' (' + ($hw -join ', ') + ')' }): recomendado o preset $($script:suggestedPreset). Depois dá para refinar no F10 e em Gráficos Avançados. FPS gerado não é FPS real: o F9 mostra os dois."
+} catch {}
+function Apply-GraphicsPreset([string]$name) {
+    if (Test-GameOpen) { $ui.Status.Text = 'Feche o jogo antes de aplicar o preset gráfico.'; return }
+    $up = if ($gpu.Amd -or $gpu.Gtx) { 'fsr' } else { 'dlss' }
+    $defs = @{
+        'Fraco'       = @{ console='S'; res='1664x936';  mode='performance';   sharp='0.6'; tex='1 level down'; reflex='on';    fps='40'; budget='2000';    mult='2x'; draw='60%';  crowd='50%';  traffic='50%' }
+        'Equilibrado' = @{ console='S'; res='1920x1080'; mode='balanced';      sharp='0.5'; tex='default';      reflex='boost'; fps='60'; budget='default'; mult='4x'; draw='100%'; crowd='100%'; traffic='100%' }
+        'Forte'       = @{ console='X'; res='2560x1440'; mode='quality';       sharp='0.4'; tex='full';         reflex='boost'; fps='60'; budget='default'; mult='4x'; draw='125%'; crowd='100%'; traffic='100%' }
+        'Ultra'       = @{ console='X'; res='2560x1440'; mode='ultra quality'; sharp='0.2'; tex='full';         reflex='boost'; fps='60'; budget='default'; mult='4x'; draw='150%'; crowd='125%'; traffic='125%' }
+    }
+    $d = $defs[$name]; if (-not $d) { return }
+    if ($name -in 'Forte','Ultra' -and $script:vramGB -gt 0 -and $script:vramGB -le 8) {
+        if ([Windows.MessageBox]::Show("Sua placa tem $($script:vramGB) GB de VRAM. O preset $name (Series X + $($d.res)) costuma encher a VRAM e derrubar o FPS depois de alguns minutos.`n`nAplicar mesmo assim?", 'Kauê Modz', 'YesNo', 'Warning', 'No') -ne 'Yes') { return }
+    }
+    try {
+        # backup do settings antes de mexer no conjunto
+        if (Test-Path $settingsIni) { Copy-Item $settingsIni "$settingsIni.bak-pre-preset" -Force -ErrorAction SilentlyContinue }
+        Set-IniKey $settingsIni 'picture' 'resolution' $d.res
+        Set-IniKey $settingsIni 'picture' 'upscaler' $up
+        Set-IniKey $settingsIni 'picture' 'upscaler_mode' $d.mode
+        Set-IniKey $settingsIni 'picture' 'upscaler_sharpening' $d.sharp
+        Set-IniKey $settingsIni 'picture' 'texture_detail' $d.tex
+        Set-IniKey $settingsIni 'picture' 'reflex' $(if ($gpu.Amd) { 'default' } else { $d.reflex })
+        Set-IniKey $settingsIni 'picture' 'frame_rate' $d.fps
+        if (-not $gpu.Amd) {
+            Set-IniKey $settingsIni 'picture' 'draw_scale' $d.draw
+            Set-IniKey $settingsIni 'picture' 'crowd_density' $d.crowd
+            Set-IniKey $settingsIni 'picture' 'traffic_density' $d.traffic
+        }
+        Set-IniValue (Join-Path $here 'options.ini') 'frame_rate' $d.fps ' = '
+        Set-IniValue (Join-Path $here 'options.ini') 'stream_budget' $d.budget ' = '
+        if ($d.console -eq 'X') { $ui.ConX.IsChecked = $true } else { $ui.ConS.IsChecked = $true }
+        $modeNow = Get-Mode
+        $mult = if ($modeNow -in 'fsr','xess') { '2x' } else { $d.mult }
+        ($multButtons | Where-Object { $_.Tag -eq $mult } | Select-Object -First 1 | ForEach-Object { $_.IsChecked = $true })
+        if ($name -eq 'Fraco') { $ui.PresetC.IsChecked = $true } else { $ui.PresetA.IsChecked = $true }
+        $state.gfxPreset = $name; $state.console = $d.console; $state.mult = $mult
+        try { $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8 } catch {}
+        Update-Ui
+        $ui.Status.Text = "Preset $name aplicado: Series $($d.console), $($d.res), $($up.ToUpper()) $($d.mode), texturas $($d.tex), limite $($d.fps) FPS, geração $mult. Vale ao clicar em JOGAR."
+    } catch { $ui.Status.Text = "Não deu para aplicar o preset: $($_.Exception.Message)" }
+}
+foreach ($pair in @(@('GfxFraco','Fraco'), @('GfxEquilibrado','Equilibrado'), @('GfxForte','Forte'), @('GfxUltra','Ultra'))) {
+    $btn = $win.FindName($pair[0]); $btn.Tag = $pair[1]
+    $btn.Add_Click({ Apply-GraphicsPreset ([string]$this.Tag) })
+}
+# integridade do shader-replace (manifesto empacotado): pacote incompleto vira artefato/crash silencioso
+function Test-ShaderReplace {
+    $man = if ($gpu.Amd) { Join-Path $bin 'larp-amd\shader-replace-manifest.txt' } else { Join-Path $bin 'shader-replace-manifest.txt' }
+    $dir = if ($gpu.Amd) { Join-Path $bin 'larp-amd\shader-replace' } else { Join-Path $bin 'shader-replace' }
+    if (-not (Test-Path $man)) { return $true }
+    $bad = 0; $n = 0
+    foreach ($line in Get-Content $man) {
+        if ($line -match '^([0-9A-Fa-f]{64})\s+(.+)$') {
+            $n++; $f = Join-Path $dir $Matches[2].Trim()
+            if (-not (Test-Path $f) -or (Get-FileHash $f).Hash -ne $Matches[1].ToUpper()) { $bad++ }
+        }
+    }
+    if ($bad -gt 0) {
+        [void][Windows.MessageBox]::Show("O pacote de shaders (shader-replace) está incompleto: $bad de $n arquivos faltando ou diferentes.`n`nIsso causa artefatos e crashes. Baixe o pacote completo da Release e copie por cima da pasta, mantendo data e cache. Não apague seu save.", 'Kauê Modz', 'OK', 'Error')
+        return $false
+    }
+    return $true
+}
+# pos-crash em pt-BR: launch.ps1 grava logs\last-exit.txt; mostra uma vez por saida
+try {
+    $exitFile = Join-Path $here 'logs\last-exit.txt'
+    if ((Test-Path $exitFile) -and -not $env:KAUEMODZ_LAUNCHER_SNAPSHOT) {
+        $kv = @{}; foreach ($l in Get-Content $exitFile) { if ($l -match '^([^=]+)=(.*)$') { $kv[$Matches[1]] = $Matches[2] } }
+        $code = 0; [void][int]::TryParse([string]$kv['exit'], [ref]$code)
+        if ($code -ne 0 -and $state.lastCrashSeen -ne [string]$kv['when']) {
+            $cause = switch ($code) {
+                -2005270523 { 'A placa de vídeo foi removida/perdida pelo driver (device removed). Costuma ser VRAM cheia, perfil manual no NVIDIA Profile Inspector ou shader heap. Tente o preset Fraco/Equilibrado, feche overlays e atualize o driver.' }
+                -1073741819 { 'Falha de acesso à memória (comum no compilador de shaders AMD ou em placa sem memória). Tente o preset Fraco, Series S e deixe a primeira compilação terminar sem fechar.' }
+                -1073740791 { 'Faltou memória de vídeo ou a placa errada foi escolhida (notebook com vídeo integrado). Confira se o jogo abre na placa dedicada e use o preset Fraco.' }
+                -2147483645 { 'Arquivo do jogo faltando ou ilegível. Confira a pasta do jogo escolhida e se o disco não encheu.' }
+                -529697949 { 'Exceção do núcleo ao preparar shaders ou carregar recurso. Clique em Preparar shaders (continua de onde parou) e tente de novo; se repetir, mande logs\\play.log.' }
+                default { 'Saída inesperada do núcleo. Veja o fim de logs\play.log: as últimas linhas dizem o motivo. Preset Fraco e fechar programas pesados ajuda na maioria dos PCs.' }
+            }
+            $state.lastCrashSeen = [string]$kv['when']; try { $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8 } catch {}
+            [void][Windows.MessageBox]::Show("Da última vez o jogo fechou com erro (código $code).`n`n$cause`n`nLogs em: $(Join-Path $here 'logs')`nPara pedir ajuda, mande a pasta logs (sem seu save).", 'Kauê Modz — o que aconteceu', 'OK', 'Warning')
+        }
+    }
+} catch {}
+
+
+# v1.1 beta: Prepare Shaders do VODKA (Full) com progresso, sem abrir o jogo
+$win.FindName('BtnPrepareShaders').Add_Click({
+    if (Test-GameOpen) { $ui.Status.Text = 'Feche o jogo antes de preparar os shaders.'; return }
+    if ($gpu.Amd) { $ui.Status.Text = 'Preparar shaders antecipado é do núcleo NVIDIA (VODKA). No AMD a compilação acontece na primeira abertura.'; return }
+    $gameDir = Get-GameDir; if (-not $gameDir) { Show-GameDir; return }
+    $panel = $win.FindName('UpdateProgressPanel'); $bar = $win.FindName('UpdateProgress')
+    $txt = $win.FindName('UpdateProgressText'); $pct = $win.FindName('UpdateProgressPct')
+    $win.FindName('UpdateProgressTitle').Text = 'Preparando shaders'
+    $win.FindName('UpdateProgressHint').Text = 'Pode levar vários minutos na primeira vez. Não feche o launcher; se interromper, continua de onde parou.'
+    $panel.Visibility = 'Visible'; $bar.Value = 0; $pct.Text = '0%'; $txt.Text = 'Começando...'
+    $log = Join-Path $here 'logs\prepare-shaders.log'
+    New-Item -ItemType Directory -Force (Join-Path $here 'logs') | Out-Null
+    $env:LARP_CACHE_DIR = Join-Path $here 'cache'; $env:LARP_DATA_DIR = Join-Path $here 'data'
+    $proc = Start-Process (Join-Path $bin 'vodka.exe') -ArgumentList @('prepare-shaders', "`"$gameDir`"", '--pipelines') -WorkingDirectory $here -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+    $timer = New-Object Windows.Threading.DispatcherTimer; $timer.Interval = [TimeSpan]::FromMilliseconds(700)
+    $timer.Add_Tick({
+        try {
+            $last = Get-Content $log -Tail 5 -ErrorAction SilentlyContinue | Where-Object { $_ -match 'PROGRESS (\d+)/(\d+)' } | Select-Object -Last 1
+            if ($last -match 'PROGRESS (\d+)/(\d+)') {
+                $done = [int]$Matches[1]; $total = [math]::Max(1, [int]$Matches[2]); $p = [int](100 * $done / $total)
+                $bar.Value = $p; $pct.Text = "$p%"; $txt.Text = "Preparando shaders... $done de $total"
+                $ui.Status.Text = $txt.Text
+            }
+        } catch {}
+        if ($proc.HasExited) {
+            $timer.Stop(); $panel.Visibility = 'Collapsed'
+            if ($proc.ExitCode -eq 0) { $state.shader_notice_073 = $true; try { $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8 } catch {}; $ui.Status.Text = 'Shaders preparados. Agora é só clicar em JOGAR.' }
+            else { $ui.Status.Text = "Preparar shaders terminou com erro ($($proc.ExitCode)). Veja logs\prepare-shaders.log; clicar de novo continua de onde parou." }
+        }
+    }.GetNewClosure())
+    $timer.Start()
+})
+
 $ui.BtnPlay.Add_Click({
     try {
         if (Test-GameOpen) { $ui.Status.Text = 'O jogo já está aberto.'; return }
@@ -1657,6 +1827,26 @@ $ui.BtnPlay.Add_Click({
         $preset = if ($ui.PresetA.IsChecked) { 'A' } else { 'C' }
         $console = if ($ui.ConX.IsChecked) { 'X' } else { 'S' }
 
+        try {
+            $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($here))
+            if ($drive.AvailableFreeSpace -lt 10GB) {
+                if ([Windows.MessageBox]::Show("Só restam $([math]::Round($drive.AvailableFreeSpace/1GB,1)) GB livres no disco do Kauê Modz.`n`nCache de shaders e saves precisam de espaço: com o disco cheio o jogo crasha compilando. Liberar espaço antes é o recomendado.`n`nJogar mesmo assim?", 'Kauê Modz', 'YesNo', 'Warning', 'No') -ne 'Yes') { return }
+            }
+        } catch {}
+        if (-not (Test-ShaderReplace)) { return }
+        # v1.1 beta: primeira abertura da beta recompila shaders uma vez (formato novo do VODKA 0.7.3)
+        if (-not $state.shader_notice_073) {
+            [void][Windows.MessageBox]::Show("Primeira abertura da v1.1 beta: os shaders recompilam UMA vez (núcleo novo).`n`nPode levar de 10 a 30 minutos (mais em PC fraco), com engasgos e o controle respondendo só no fim. NÃO feche o jogo no meio e não apague a pasta cache: depois dessa vez abre rápido.", 'Kauê Modz v1.1 beta', 'OK', 'Information')
+            $state.shader_notice_073 = $true; try { $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8 } catch {}
+        }
+        # v1.1 beta: geracao de quadros exige upscaler explicito (default/off = FG liga sem gerar)
+        if ($fgOn) {
+            $curUp = $null
+            try { $curUp = (Read-IniValues $settingsIni)['picture|upscaler'] } catch {}
+            if (-not $curUp -or $curUp -in 'default','off','xess') {
+                Set-IniKey $settingsIni 'picture' 'upscaler' $(if ($gpu.Amd -or $gpu.Gtx) { 'fsr' } else { 'dlss' })
+            }
+        }
         $generator = if ($mode -eq 'native') { 'dlss' } else { $mode }
         Set-IniValue $settingsIni 'frame_generator' $generator ' = '
         Set-IniValue $settingsIni 'frame_generation' $(if ($fgOn) { $mult } else { 'off' }) ' = '
@@ -1677,12 +1867,19 @@ $ui.BtnRestore.Add_Click({
     if (Test-GameOpen) { $ui.Status.Text = 'Feche o jogo antes de restaurar.'; return }
     $p = Join-Path $here 'padrao-stivenlarp'
     try {
-        Copy-Item (Join-Path $p 'settings.ini') $settingsIni -Force
-        Copy-Item (Join-Path $p 'launch.ps1') (Join-Path $bin 'launch.ps1') -Force
-        Copy-Item (Join-Path $p 'vodka.exe') (Join-Path $bin 'vodka.exe') -Force
-        Copy-Item (Join-Path $p 'options.ini') (Join-Path $here 'options.ini') -Force
-        Copy-Item (Join-Path $p 'menu_style.ini') (Join-Path (Split-Path $settingsIni) 'menu_style.ini') -Force   # F10 com o menu novo (ETAPA 51)
-        $ui.Status.Text = 'Padrão do Kauê Modz restaurado.'
+        # v1.1 beta: valida as fontes antes e so copia o que existe (o repo nao traz vodka.exe no padrao;
+        # antes a falha no meio deixava estado misto). Backup do settings atual primeiro.
+        $jobs = @(
+            @((Join-Path $p 'settings.ini'), $settingsIni),
+            @((Join-Path $p 'launch.ps1'), (Join-Path $bin 'launch.ps1')),
+            @((Join-Path $p 'options.ini'), (Join-Path $here 'options.ini')),
+            @((Join-Path $p 'menu_style.ini'), (Join-Path (Split-Path $settingsIni) 'menu_style.ini'))
+        ) | Where-Object { Test-Path $_[0] }
+        if ($jobs.Count -eq 0) { throw 'pasta padrao-stivenlarp vazia ou faltando' }
+        if (Test-Path $settingsIni) { Copy-Item $settingsIni "$settingsIni.bak-pre-restore" -Force -ErrorAction SilentlyContinue }
+        foreach ($j in $jobs) { Copy-Item $j[0] $j[1] -Force -ErrorAction Stop }
+        $ui.PresetA.IsChecked = $true
+        $ui.Status.Text = "Padrão do Kauê Modz restaurado ($($jobs.Count) arquivos; settings anterior em settings.ini.bak-pre-restore)."
     } catch { $ui.Status.Text = "Erro ao restaurar: $($_.Exception.Message)" }
 })
 
@@ -1719,7 +1916,7 @@ function Find-SaveSource([string]$pick) {
 function Find-KnownSaves {
     # ETAPA 76: onde o Larp, o LarpCity e o VODKA guardam o save em %LOCALAPPDATA% (os mesmos lugares que o VODKA
     # procura): larp\data e as pastas dos launchers, ate dois niveis abaixo. Do mais novo para o mais antigo.
-    $dirs = @(Join-Path $env:LOCALAPPDATA 'larp\data')
+    $dirs = @((Join-Path $env:LOCALAPPDATA 'larp\data'), (Join-Path $env:APPDATA 'app.skuza.vodka\data'))   # v1.1 beta: VODKA GUI guarda no Roaming
     foreach ($d in @(Get-ChildItem $env:LOCALAPPDATA -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'larp|americas|gta|vodka' })) {
         $dirs += Join-Path $d.FullName 'data'
         foreach ($s in @(Get-ChildItem $d.FullName -Directory -Force -ErrorAction SilentlyContinue)) {
@@ -1738,6 +1935,57 @@ function Find-KnownSaves {
     }
     @($found | Sort-Object Last -Descending)
 }
+
+# v1.1 beta: troca de save de verdade. Cada container guarda o conteudo numa subpasta vNN e o jogo le a
+# MAIOR versao: copiar por cima (merge) deixava a vNN antiga vencendo o preset/importado. Aqui: valida a
+# origem, RENOMEIA a raiz saves inteira para backup (arvore exata, sem aninhar), cria destino vazio,
+# copia, verifica 1 vNN por container + hashes, e restaura o backup se qualquer passo falhar.
+function Get-SaveTreeInfo([string]$root) {
+    $files = @(Get-ChildItem $root -Recurse -File -ErrorAction SilentlyContinue)
+    $containers = @(Get-ChildItem $root -Directory -Recurse -Depth 6 -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(SARC\d+|Player|SettingsProfileSettings)~' })
+    $bad = @($containers | Where-Object { @(Get-ChildItem $_.FullName -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^v\d+$' }).Count -ne 1 })
+    @{ Files = $files; Containers = $containers; Bad = $bad }
+}
+function Install-SaveTree([string]$srcSaves, [string]$saveRoot, [string]$here) {
+    # $srcSaves = pasta 'saves' da origem (contem <usuario>\<perfil>\containers)
+    $info = Get-SaveTreeInfo $srcSaves
+    if ($info.Containers.Count -eq 0 -or $info.Files.Count -eq 0) { throw 'origem sem containers de save reconhecidos (SARC/Player)' }
+    if ($info.Bad.Count -gt 0) { throw "origem inconsistente: container sem exatamente uma pasta vNN ($($info.Bad[0].Name))" }
+    $hashes = @{}
+    foreach ($f in $info.Files) { $hashes[$f.FullName.Substring($srcSaves.Length).TrimStart('\')] = (Get-FileHash $f.FullName).Hash }
+    $backup = $null
+    if (Test-Path $saveRoot) {
+        $backup = Join-Path $here ('data\7952987A\saves-backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
+        New-Item -ItemType Directory -Force (Split-Path $backup) | Out-Null
+        if (Test-Path $backup) { $backup = "$backup-$([guid]::NewGuid().ToString('N').Substring(0,6))" }
+        Move-Item -LiteralPath $saveRoot -Destination $backup -ErrorAction Stop
+    }
+    try {
+        New-Item -ItemType Directory -Force $saveRoot | Out-Null
+        foreach ($f in $info.Files) {
+            $rel = $f.FullName.Substring($srcSaves.Length).TrimStart('\')
+            $destFile = Join-Path $saveRoot $rel
+            New-Item -ItemType Directory -Force (Split-Path $destFile) | Out-Null
+            Copy-Item $f.FullName $destFile -Force -ErrorAction Stop
+        }
+        $after = Get-SaveTreeInfo $saveRoot
+        if ($after.Containers.Count -ne $info.Containers.Count) { throw "verificacao falhou: $($after.Containers.Count) containers instalados, esperado $($info.Containers.Count)" }
+        if ($after.Bad.Count -gt 0) { throw "verificacao falhou: container com vNN duplicada ($($after.Bad[0].Name))" }
+        foreach ($rel in $hashes.Keys) {
+            $destFile = Join-Path $saveRoot $rel
+            if (-not (Test-Path $destFile) -or (Get-FileHash $destFile).Hash -ne $hashes[$rel]) { throw "verificacao falhou: hash diferente em $rel" }
+        }
+    } catch {
+        # restaura o save anterior exatamente como estava
+        try {
+            if (Test-Path $saveRoot) { Remove-Item $saveRoot -Recurse -Force -ErrorAction Stop }
+            if ($backup -and (Test-Path $backup)) { Move-Item -LiteralPath $backup -Destination $saveRoot -ErrorAction Stop }
+        } catch { throw "$($_.Exception.Message) (e a restauracao do backup falhou: $($_.Exception.Message); backup em $backup)" }
+        throw
+    }
+    return $backup
+}
+
 function Import-Save {
     if (Test-GameOpen) { $ui.Status.Text = 'Feche o jogo antes de importar o save.'; return }
     $src = $null
@@ -1760,24 +2008,18 @@ function Import-Save {
         if (-not $src) { [void][Windows.MessageBox]::Show("Não achei nenhum save em:`n$($dlg.SelectedPath)`n`nEscolha a pasta da outra instalação: a que tem data\7952987A\saves.", 'Kauê Modz', 'OK', 'Warning'); return }
     }
     $s = Get-SaveSummary $src.FullName
-    $msg = "Importar o save de:`n$($src.FullName)`n`n{0} jogo(s) salvo(s), o último em {1:dd/MM/yyyy HH:mm}.`n`nO save atual será guardado em data\7952987A\saves-backup antes, e o importado entra no lugar dele." -f $s.Count, $s.Last
+    $msg = "Importar o save de:`n$($src.FullName)`n`n{0} jogo(s) salvo(s), o último em {1:dd/MM/yyyy HH:mm}.`n`nDestino (esta instalação):`n$saveRoot`n`nO save atual inteiro vira backup em data\7952987A\saves-backup (renomeado, sem misturar) e o importado entra no lugar dele, com verificação." -f $s.Count, $s.Last
     if ([Windows.MessageBox]::Show($msg, 'Kauê Modz', 'YesNo', 'Question') -ne 'Yes') { return }
     try {
-        $dest = @(Get-SaveProfiles $saveRoot) | Select-Object -First 1
-        if ($dest) {
-            $bk = Join-Path $here ('data\7952987A\saves-backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
-            New-Item -ItemType Directory -Force $bk | Out-Null
-            Copy-Item $saveRoot $bk -Recurse -Force -ErrorAction Stop
-            $destPath = $dest.FullName
-            Remove-Item $destPath -Recurse -Force -ErrorAction Stop
-        } else {
-            # sem save ainda: usa o mesmo caminho relativo da origem (usuario\perfil)
-            $destPath = Join-Path $saveRoot ((Split-Path (Split-Path $src.FullName -Parent) -Leaf) + '\' + $src.Name)
-        }
-        New-Item -ItemType Directory -Force $destPath | Out-Null
-        Copy-Item (Join-Path $src.FullName '*') $destPath -Recurse -Force -ErrorAction Stop
-        Show-Saves; $ui.Status.Text = 'Save importado. O anterior ficou em saves-backup.'
-    } catch { [void][Windows.MessageBox]::Show("Não deu para importar: $($_.Exception.Message)`nO backup do save atual está em data\7952987A\saves-backup.", 'Kauê Modz', 'OK', 'Error') }
+        # origem no formato saves\<usuario>\<perfil>: monta uma arvore saves temporaria so com esse perfil
+        $stage = Join-Path $env:TEMP ('kaue-modz-import-' + [guid]::NewGuid().ToString('N'))
+        $relProfile = (Split-Path (Split-Path $src.FullName -Parent) -Leaf) + '\' + $src.Name
+        $stageProfile = Join-Path $stage $relProfile
+        New-Item -ItemType Directory -Force $stageProfile | Out-Null
+        Copy-Item (Join-Path $src.FullName '*') $stageProfile -Recurse -Force -ErrorAction Stop
+        try { $bk = Install-SaveTree $stage $saveRoot $here } finally { Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue }
+        Show-Saves; $ui.Status.Text = "Save importado e verificado. O anterior ficou em $bk."
+    } catch { [void][Windows.MessageBox]::Show("Não deu para importar: $($_.Exception.Message)`nSeu save anterior foi restaurado (backup em data\7952987A\saves-backup).", 'Kauê Modz', 'OK', 'Error') }
 }
 $win.FindName('BtnSaveOpen').Add_Click({
     New-Item -ItemType Directory -Force $saveRoot | Out-Null
@@ -1796,7 +2038,7 @@ $win.FindName('BtnSavePreset').Add_Click({
     if (Test-GameOpen) { $ui.Status.Text = 'Feche o jogo antes de instalar o preset.'; return }
     $name = [string]$presetBox.SelectedItem
     if (-not $name) { return }
-    if ([Windows.MessageBox]::Show("Instalar o preset '$name'?`n`nSeu save atual será guardado em data\7952987A\saves-backup antes, e o preset entra no lugar dele.", 'Kauê Modz', 'YesNo', 'Question') -ne 'Yes') { return }
+    if ([Windows.MessageBox]::Show("Instalar o preset '$name'?`n`nDestino (esta instalação):`n$saveRoot`n`nSeu save atual inteiro vira backup em data\7952987A\saves-backup (renomeado, sem misturar com o preset) e o preset entra no lugar dele, com verificação por hash. Se falhar, o save anterior volta sozinho.", 'Kauê Modz', 'YesNo', 'Question') -ne 'Yes') { return }
     # barra de progresso igual a da atualizacao: download/instalacao em outra thread, janela nao trava
     $panel = $win.FindName('UpdateProgressPanel'); $bar = $win.FindName('UpdateProgress')
     $txt = $win.FindName('UpdateProgressText'); $pct = $win.FindName('UpdateProgressPct')
@@ -1804,7 +2046,7 @@ $win.FindName('BtnSavePreset').Add_Click({
     $win.FindName('UpdateProgressHint').Text = 'Pode deixar aberto: o launcher continua respondendo até finalizar a instalação.'
     $panel.Visibility = 'Visible'; $bar.Value = 0; $pct.Text = '0%'; $txt.Text = "Preparando o preset $name..."
     $ui.Status.Text = "Instalando preset $name..."
-    $presetState = [hashtable]::Synchronized(@{ pct = 2; msg = "Preparando o preset $name..."; done = $false; error = '' })
+    $presetState = [hashtable]::Synchronized(@{ pct = 2; msg = "Preparando o preset $name..."; done = $false; error = ''; backup = '' })
     $presetPs = [powershell]::Create()
     [void]$presetPs.AddScript({
         param($state, $name, $here, $saveRoot)
@@ -1833,23 +2075,54 @@ $win.FindName('BtnSavePreset').Add_Click({
             $srcSaves = Join-Path $tmp 'saves'
             if (-not (Test-Path $srcSaves)) { $srcSaves = (Get-ChildItem $tmp -Directory -Recurse | Where-Object { $_.Name -eq 'saves' } | Select-Object -First 1).FullName }
             if (-not $srcSaves -or -not (Get-ChildItem $srcSaves -Recurse -File -ErrorAction SilentlyContinue)) { throw 'preset sem save reconhecido' }
-            $state.pct = 82; $state.msg = 'Guardando seu save atual em saves-backup...'
-            if (Test-Path $saveRoot) {
-                $bk = Join-Path $here ('data\7952987A\saves-backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
-                New-Item -ItemType Directory -Force $bk | Out-Null
-                Copy-Item $saveRoot $bk -Recurse -Force -ErrorAction Stop
+            # v1.1 beta (causa-raiz do bug): o preset SUBSTITUI a raiz saves. Copiar por cima deixava a
+            # pasta vNN antiga (maior) vencendo a do preset e o jogo voltava ao save anterior/prologo.
+            $containers = @(Get-ChildItem $srcSaves -Directory -Recurse -Depth 6 -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(SARC\d+|Player|SettingsProfileSettings)~' })
+            if ($containers.Count -eq 0) { throw 'preset sem containers de save reconhecidos (SARC/Player)' }
+            foreach ($c in $containers) {
+                if (@(Get-ChildItem $c.FullName -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^v\d+$' }).Count -ne 1) { throw "preset inconsistente: container $($c.Name) sem exatamente uma pasta vNN" }
             }
-            $state.pct = 90; $state.msg = 'Instalando o preset no lugar certo...'
-            New-Item -ItemType Directory -Force $saveRoot | Out-Null
             $files = @(Get-ChildItem $srcSaves -Recurse -File)
-            $doneFiles = 0
-            foreach ($f in $files) {
-                $rel = $f.FullName.Substring($srcSaves.Length).TrimStart('\')
-                $destFile = Join-Path $saveRoot $rel
-                New-Item -ItemType Directory -Force (Split-Path $destFile) | Out-Null
-                Copy-Item $f.FullName $destFile -Force -ErrorAction Stop
-                $doneFiles++
-                if ($files.Count -gt 0) { $state.pct = [int](90 + (9 * $doneFiles / $files.Count)); $state.msg = "Instalando o preset... arquivo $doneFiles de $($files.Count)" }
+            $hashes = @{}
+            foreach ($f in $files) { $hashes[$f.FullName.Substring($srcSaves.Length).TrimStart('\')] = (Get-FileHash $f.FullName).Hash }
+            $state.pct = 82; $state.msg = 'Guardando seu save atual (backup renomeado, sem misturar)...'
+            $backup = $null
+            if (Test-Path $saveRoot) {
+                $backup = Join-Path $here ('data\7952987A\saves-backup\' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
+                New-Item -ItemType Directory -Force (Split-Path $backup) | Out-Null
+                if (Test-Path $backup) { $backup = "$backup-$([guid]::NewGuid().ToString('N').Substring(0,6))" }
+                Move-Item -LiteralPath $saveRoot -Destination $backup -ErrorAction Stop
+            }
+            try {
+                $state.pct = 90; $state.msg = 'Instalando o preset no destino vazio...'
+                New-Item -ItemType Directory -Force $saveRoot | Out-Null
+                $doneFiles = 0
+                foreach ($f in $files) {
+                    $rel = $f.FullName.Substring($srcSaves.Length).TrimStart('\')
+                    $destFile = Join-Path $saveRoot $rel
+                    New-Item -ItemType Directory -Force (Split-Path $destFile) | Out-Null
+                    Copy-Item $f.FullName $destFile -Force -ErrorAction Stop
+                    $doneFiles++
+                    if ($files.Count -gt 0) { $state.pct = [int](90 + (8 * $doneFiles / $files.Count)); $state.msg = "Instalando o preset... arquivo $doneFiles de $($files.Count)" }
+                }
+                $state.pct = 99; $state.msg = 'Verificando o preset instalado (containers, vNN e hashes)...'
+                $after = @(Get-ChildItem $saveRoot -Directory -Recurse -Depth 6 -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(SARC\d+|Player|SettingsProfileSettings)~' })
+                if ($after.Count -ne $containers.Count) { throw "verificacao falhou: $($after.Count) containers instalados, esperado $($containers.Count)" }
+                foreach ($c in $after) {
+                    if (@(Get-ChildItem $c.FullName -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^v\d+$' }).Count -ne 1) { throw "verificacao falhou: vNN duplicada em $($c.Name)" }
+                }
+                foreach ($rel in $hashes.Keys) {
+                    $destFile = Join-Path $saveRoot $rel
+                    if (-not (Test-Path $destFile) -or (Get-FileHash $destFile).Hash -ne $hashes[$rel]) { throw "verificacao falhou: hash diferente em $rel" }
+                }
+                $state.backup = [string]$backup
+            } catch {
+                $fail = $_.Exception.Message
+                try {
+                    if (Test-Path $saveRoot) { Remove-Item $saveRoot -Recurse -Force -ErrorAction Stop }
+                    if ($backup -and (Test-Path $backup)) { Move-Item -LiteralPath $backup -Destination $saveRoot -ErrorAction Stop }
+                } catch { throw "$fail (restauracao do backup falhou: $($_.Exception.Message); backup em $backup)" }
+                throw "$fail Seu save anterior foi restaurado."
             }
             Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
             $state.pct = 100; $state.msg = 'Preset instalado.'
@@ -1870,14 +2143,14 @@ $win.FindName('BtnSavePreset').Add_Click({
             [void][Windows.MessageBox]::Show("Não deu para instalar o preset:`n$($presetState.error)`nSeu save anterior está em data\7952987A\saves-backup.", 'Kauê Modz', 'OK', 'Error')
             return
         }
-        Show-Saves; $ui.Status.Text = "Preset '$name' instalado. O save anterior ficou em saves-backup."
+        Show-Saves; $ui.Status.Text = "Preset '$name' instalado e verificado em $saveRoot. O save anterior ficou em $($presetState.backup)."
     }.GetNewClosure())
     $presetTimer.Start()
 })
 
 # --- versao e aviso de versao nova (ETAPA 28) ---
-$win.FindName('VerRun').Text = $appVersion
-function Test-Newer([string]$tag) { try { [version]($tag.Trim().TrimStart('v', 'V')) -gt [version]$appVersion } catch { $false } }
+$win.FindName('VerRun').Text = $appVersionLabel
+function Test-Newer([string]$tag) { try { $num = { param($s) [version](($s.Trim().TrimStart('v','V')) -replace '-.*$','') }; (& $num $tag) -gt (& $num $appVersion) } catch { $false } }   # beta: compara so o numero; prerelease nao entra no aviso automatico
 $script:updateTag = $null
 function Show-Update([string]$tag) {
     $script:updateTag = $tag

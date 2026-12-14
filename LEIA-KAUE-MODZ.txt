@@ -1,4 +1,4 @@
-KAUE MODZ - LEIA-ME
+KAUE MODZ v1.1 beta - LEIA-ME (a v1.0 continua a estavel)
 ===================
 
 Kauê Modz reune as melhores features do Larp e do VODKA em uma coisa so,
@@ -13,7 +13,8 @@ COMO JOGAR
 2. Na primeira vez, escolha a pasta do seu jogo (a que tem game_scarlett_master.exe).
    O jogo NAO esta incluido; voce precisa da sua propria copia.
 3. Escolha gerador de quadros, multiplicador e Series S ou X, e clique em JOGAR.
-4. Na primeira abertura os shaders sao compilados ("Compilando pipelines"): demora
+4. Na primeira abertura da beta os shaders RECOMPILAM uma vez (10-30 min,
+   mais em PC fraco): nao feche no meio e nao apague a pasta cache. ("Compilando pipelines"): demora
    e engasga mais; depois fica normal.
 
 Dentro do jogo: F10 abre as configuracoes (em portugues), F9 mostra FPS e memoria.
@@ -36,7 +37,7 @@ CREDITOS
 --------
 Build: Kauê Modz (youtube.com/@eukaueyago)
 Base: StivenLVDK, de Stiven Melo (GPL-3.0) - github.com/Stiven0101/StivenLVDK
-Nucleo NVIDIA: VODKA v0.6.3, de skuza (GPL-3.0) - github.com/skuza-oss/vodka
+Nucleo NVIDIA: VODKA v0.7.3, de skuza (GPL-3.0) - github.com/skuza-oss/vodka
 Nucleo AMD experimental: larp-amd 4.7.3, de iceboerg00 (GPL-3.0-or-later),
 fork do Larp/LarpCity (github.com/larpcity/larp).
 MFG Super Motion / dlssg_sm86, de sdli1995 (MIT). VI-Ultrawide, de outcome.

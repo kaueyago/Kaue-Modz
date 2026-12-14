@@ -13,13 +13,19 @@ $log = Join-Path $Dest 'kaue-modz-update.log'
 function Log($m) { try { Add-Content -Path $log -Value "$(Get-Date -Format o) $m" -Encoding UTF8 } catch {} }
 
 # arquivos/pastas do usuario: nunca sobrescrever nem apagar
+# v1.1 beta: preserva tambem settings/options/sm86/bindings/menu_style e os dois caches de shader
 $preserve = @(
     'game-dir.txt',
     'bin\launcher.json',
+    'bin\sm86\dlssg_sm86.ini',
+    'options.ini',
+    'bindings.ini',
+    'data\7952987A\settings.ini',
+    'data\7952987A\menu_style.ini',
     'kaue-modz-update.log',
     'kaue-modz-install.log'
 )
-$preserveDirs = @('cache', 'logs', 'data\7952987A\saves', 'data\7952987A\saves-backup', 'data\7952987A\temp', 'data\7952987A\storage')
+$preserveDirs = @('cache', 'cache-amd', 'logs', 'data\7952987A\saves', 'data\7952987A\saves-backup', 'data\7952987A\temp', 'data\7952987A\storage', 'bin\mods')
 
 # janela de progresso da instalacao (preto/vermelho), para nao parecer travado
 $script:progWin = $null; $script:progBar = $null; $script:progTxt = $null
@@ -56,6 +62,12 @@ try {
 
     $srcRoot = (Resolve-Path $Source).Path.TrimEnd('\')
     $dstRoot = (Resolve-Path $Dest).Path.TrimEnd('\')
+    # backup restauravel da configuracao antes de copiar qualquer arquivo
+    try {
+        $bkDir = Join-Path $dstRoot ('backup-pre-update-' + (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'))
+        foreach ($rel in $preserve) { $s = Join-Path $dstRoot $rel; if (Test-Path $s) { $d = Join-Path $bkDir $rel; New-Item -ItemType Directory -Force (Split-Path $d) | Out-Null; Copy-Item $s $d -Force } }
+        Log "UPDATE config backup=$bkDir"
+    } catch { Log "UPDATE config backup falhou: $($_.Exception.Message)" }
     $copied = 0
     $allFiles = @(Get-ChildItem $srcRoot -Recurse -File)
     $totalFiles = [Math]::Max(1, $allFiles.Count); $seen = 0
@@ -73,6 +85,16 @@ try {
     }
     Set-Prog 100 "Pronto! Reabrindo o Kauê Modz..."
     Log "UPDATE copied=$copied"
+    # integridade do shader-replace novo: contagem e hashes do manifesto empacotado
+    try {
+        $man = Join-Path $dstRoot 'bin\shader-replace-manifest.txt'
+        if (Test-Path $man) {
+            $bad = 0; $n = 0
+            foreach ($line in Get-Content $man) { if ($line -match '^([0-9A-Fa-f]{64})\s+(.+)$') { $n++; $f = Join-Path $dstRoot ('bin\shader-replace\' + $Matches[2].Trim()); if (-not (Test-Path $f) -or (Get-FileHash $f).Hash -ne $Matches[1].ToUpper()) { $bad++ } } }
+            Log "UPDATE shader-replace manifesto arquivos=$n divergentes=$bad"
+            if ($bad -gt 0) { throw "shader-replace incompleto ($bad de $n arquivos). Baixe o pacote completo da Release e copie por cima, mantendo data/cache." }
+        }
+    } catch { if ($_.Exception.Message -like 'shader-replace incompleto*') { throw }; Log "UPDATE manifesto nao conferido: $($_.Exception.Message)" }
     if ($LauncherExe -and (Test-Path $LauncherExe)) {
         Start-Process $LauncherExe -WorkingDirectory $dstRoot
         Log "UPDATE relaunched $LauncherExe"

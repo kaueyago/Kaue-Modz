@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $t = Get-Content bin/launcher.ps1 -Raw
-          if ($t -notmatch "\`$appVersion\s*=\s*'([0-9.]+)'") { throw 'appVersion nao encontrada' }
+          if ($t -notmatch "\`$appVersion\s*=\s*'([0-9.]+(?:-beta)?)'") { throw 'appVersion nao encontrada' }
           $v = $Matches[1]
           "version=$v" >> $env:GITHUB_OUTPUT
           gh release view "v$v" --repo $env:GITHUB_REPOSITORY *> $null
@@ -61,11 +61,11 @@ jobs:
           Copy-Item (Join-Path $pkg 'LICENSE') (Join-Path $pkg 'LICENSE.txt') -Force
           if (-not (Test-Path (Join-Path $pkg 'bin\mods'))) { New-Item -ItemType Directory -Force (Join-Path $pkg 'bin\mods') | Out-Null }
 
-          # nucleo VODKA mais novo (v0.7.1, hash conferido): troca vodka.exe + shader-replace
-          $vurl = 'https://github.com/skuza-oss/vodka/releases/download/v0.7.1/vodka-win64.zip'
+          # nucleo VODKA 0.7.3 oficial completo (hash = SHA256SUMS.txt do projeto): troca vodka.exe + shader-replace com sidecars
+          $vurl = 'https://github.com/skuza-oss/vodka/releases/download/v0.7.3/vodka-win64.zip'
           Invoke-WebRequest -Uri $vurl -OutFile vodka.zip -UseBasicParsing
           $vhash = (Get-FileHash vodka.zip -Algorithm SHA256).Hash
-          if ($vhash -ne '6A71A72E4FF896DDA4811592E2CF4F1107B3929305F9E206E0D177A18BF158FF') { throw "hash do vodka nao confere: $vhash" }
+          if ($vhash -ne '6FC2091E7F894448AE57934873C2848472AA63996B9678FF5EB25769FBB61047') { throw "hash do vodka nao confere: $vhash" }
           Expand-Archive vodka.zip -DestinationPath vodka-extract -Force
           Copy-Item 'vodka-extract\vodka.exe' (Join-Path $pkg 'bin\vodka.exe') -Force
           if (Test-Path (Join-Path $pkg 'bin\shader-replace')) { Remove-Item (Join-Path $pkg 'bin\shader-replace') -Recurse -Force }
@@ -73,6 +73,11 @@ jobs:
           New-Item -ItemType Directory -Force (Join-Path $pkg 'bin\licencas-vodka') | Out-Null
           Copy-Item 'vodka-extract\licenses\*' (Join-Path $pkg 'bin\licencas-vodka') -Force
           Copy-Item 'vodka-extract\CHANGELOG.md' (Join-Path $pkg 'bin\VODKA-CHANGELOG.md') -Force
+          # manifesto de integridade do shader-replace (launcher/updater conferem contagem e hashes)
+          $srDir = Join-Path $pkg 'bin\shader-replace'
+          $man = Get-ChildItem $srDir -Recurse -File | Sort-Object FullName | ForEach-Object { "$((Get-FileHash $_.FullName).Hash)  $($_.FullName.Substring($srDir.Length + 1))" }
+          $man | Set-Content (Join-Path $pkg 'bin\shader-replace-manifest.txt') -Encoding utf8
+          "shader-replace arquivos=$($man.Count) sidecars=$(@(Get-ChildItem $srDir -File | Where-Object { $_.Extension -in '.cbvs','.srvs','.tsrvs','.tuavs' }).Count)"
           "vodka.exe $((Get-Item (Join-Path $pkg 'bin\vodka.exe')).Length) $((Get-FileHash (Join-Path $pkg 'bin\vodka.exe')).Hash)"
           # compila o exe do launcher com o icone novo
           $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -92,9 +97,11 @@ jobs:
           if (Test-Path (Join-Path $upd 'bin\shader-replace')) { Remove-Item (Join-Path $upd 'bin\shader-replace') -Recurse -Force }
           Copy-Item (Join-Path $pkg 'bin\shader-replace') (Join-Path $upd 'bin\shader-replace') -Recurse -Force
           Copy-Item (Join-Path $pkg 'bin\VODKA-CHANGELOG.md') (Join-Path $upd 'bin\VODKA-CHANGELOG.md') -Force
+          Copy-Item (Join-Path $pkg 'bin\shader-replace-manifest.txt') (Join-Path $upd 'bin\shader-replace-manifest.txt') -Force
           Copy-Item (Join-Path $pkg 'Kauê Modz Launcher.exe') 'Kaue-Modz-Launcher.exe' -Force
           Compress-Archive -Path "$upd\*" -DestinationPath "Kaue-Modz-update-v$v.zip" -Force
-          Get-ChildItem *.zip | ForEach-Object { "$($_.Name) $($_.Length) $((Get-FileHash $_.FullName -Algorithm SHA256).Hash)" }
+          Get-ChildItem "Kaue-Modz-v$v.zip", "Kaue-Modz-update-v$v.zip", 'Kaue-Modz-Launcher.exe' | ForEach-Object { "$($_.Name) $($_.Length) $((Get-FileHash $_.FullName -Algorithm SHA256).Hash)" }
+          Get-ChildItem "Kaue-Modz-v$v.zip", "Kaue-Modz-update-v$v.zip", 'Kaue-Modz-Launcher.exe' | ForEach-Object { "$((Get-FileHash $_.FullName).Hash.ToLower())  $($_.Name)" } | Set-Content 'SHA256SUMS.txt' -Encoding utf8
 
       - name: Criar ou atualizar Release
         shell: pwsh
@@ -103,44 +110,42 @@ jobs:
         run: |
           $v = '${{ steps.ver.outputs.version }}'
           $notes = @"
-          ## Kauê Modz v$v
+          ## Kauê Modz v$v (beta — a v1.0 continua sendo a estável)
 
-          **Primeira vez?** Baixe o ``Kaue-Modz-v$v.zip`` (pacote completo), extraia e abra o ``Kauê Modz Launcher.exe``. Na primeira vez ele pede a pasta do jogo.
+          > **Beta de verdade, download manual:** ela **não** entra pelo aviso automático de atualização. Quem está bem na v1.0 pode esperar. **Primeira abertura recompila os shaders uma vez** (núcleo novo): 10–30 min, mais em PC fraco, com engasgos — não feche no meio e não apague a pasta ``cache``.
 
-          **Já tem o Kauê Modz?** Não precisa baixar nada na mão: abra o launcher e **clique no aviso de nova versão** — ele baixa o ``Kaue-Modz-update-v$v.zip``, instala sozinho mantendo saves e configurações, e abre de novo. Se o jogo estiver aberto, ele avisa que precisa fechar para atualizar.
+          **Primeira vez?** Baixe o ``Kaue-Modz-v$v.zip`` (pacote completo), extraia e abra o ``Kauê Modz Launcher.exe``. **Já tem o Kauê Modz?** Feche jogo e launcher e copie o conteúdo do ``Kaue-Modz-update-v$v.zip`` por cima da sua pasta (saves, configurações, mods e caches são preservados; backup da configuração é feito). O ``Kaue-Modz-Launcher.exe`` sozinho instala em ``%LOCALAPPDATA%\KaueModz``.
 
-          **O Kauê Modz não inclui o jogo.** Você precisa ter a sua própria cópia do GTA 6 de Xbox: escolha a pasta que tem o arquivo ``game_scarlett_master.exe``.
+          **O Kauê Modz não inclui o jogo.** Você precisa ter a sua própria cópia do GTA 6 de Xbox: escolha a pasta que tem o arquivo ``game_scarlett_master.exe``. Só baixe de ``github.com/kaueyago/Kaue-Modz``; nunca rode comando colado de comentário. O exe não tem assinatura digital (aviso do SmartScreen é esperado).
 
-          ### O que tem nesta versão
-          - **1 só .exe**: baixe o ``Kaue-Modz-Launcher.exe``, abra e ele instala sozinho em ``%LOCALAPPDATA%\KaueModz`` (mods em ``%LOCALAPPDATA%\KaueModz\mods``, abertos pelo launcher). Botão **Instalar Kauê Modz Menu** na aba Mods e **presets de save** (igual Americas Launcher) instalando no lugar certo, com backup. Importar save busca no PC e Abrir pasta continua manual.
-          - **Layout AmericasLauncher adaptado e autêntico Kauê Modz (hero GTA 6, nova logo KM na sidebar, dropdown de presets no visual do launcher, aba Gráficos sem sobreposição)**: barra de título no topo, sidebar com categorias Geral/Jogar/Biblioteca/Mais e hero Jogar rápido, com poucas modificações autênticas Kauê Modz em preto/vermelho; todo o back e as funções continuam os do Kauê Modz.
-          - **Aba Mods igual aos prints do VODKA**: Mods nativos com toggle, pasta de mods com Abrir pasta, lista de .dll/.asi com toggle e selo ViceHook, pasta extra de mods (Procurar...), Console e Atualizar.
-          - **Aba Mods** igual à do VODKA: pasta ``bin\mods`` — o que você colocar dentro (.dll/.asi e pastas de dados do mod) é o mod; marcar/desmarcar ativa/desativa, e dá para desligar todos os mods nativos.
-          - **Esquema de controles no Inicio**: PC (padrao), PlayStation ou Xbox - troca os icones dentro do jogo, com o mesmo mapeamento do VODKA.
-          - **Preset de save com barra de progresso** igual à da atualização, até finalizar a instalação. **Atualização automática com barra de progresso** pelo aviso no launcher: mostra MB baixados, % e instalação, sem travar a janela.
-          - Dúvidas e ajuda pelo X: https://x.com/eukaueyago (sem servidor no Discord).
-          - Geração de quadros até 6x (RTX 2000/3000), DLSS FG nativo (RTX 40/50), FSR 3 FG e XeSS FG/MVFG no AMD experimental, tudo em português, F10/F9 dentro do jogo.
+          ### O que mudou
+          - **Saves corrigidos (causa-raiz):** preset/importar agora **substitui** a pasta de saves (antes copiava por cima e o jogo voltava ao save anterior ou ao prólogo). Backup renomeado em ``data\7952987A\saves-backup``, destino vazio, verificação de containers/versão/hash e restauração automática se falhar. O diálogo mostra o caminho do destino.
+          - **Núcleo NVIDIA VODKA 0.7.3 oficial completo** (hash conferido contra o SHA256SUMS do projeto, sidecars ``.cbvs/.srvs/.tsrvs/.tuavs`` incluídos): binding direto de shaders, streaming melhor, hotfix de blocos escuros RTX 40. **Impacto no cache: recompila uma vez.** DLSS 5 Neural fica desligado/não incluído.
+          - **AMD:** continua larp-amd 4.7.3 recompilado (versão mais nova do projeto), **experimental e não testado numa AMD real**. Intel não suportada.
+          - **Presets gráficos Fraco/Equilibrado/Forte/Ultra** com sugestão por VRAM/RAM; gerador de quadros garante upscaler explícito; catálogo de Gráficos Avançados com os nomes atuais das chaves (antes ~20 opções não faziam efeito); limite de FPS sincronizado.
+          - **Atualização preserva** settings/options/launcher.json/saves/mods e os caches ``cache`` e ``cache-amd``; integridade do shader-replace por manifesto de hashes; aviso de primeira abertura e explicação pós-crash em português; logs rotacionados.
+
+          ### Problemas conhecidos / não testado
+          - AMD real, Intel, GTX, notebook híbrido e 16 GB de RAM não testados nesta beta.
+          - Colapso de FPS após 15–90 min em placa de 8 GB, áudio estalando após ~1h e artefatos por placa são conhecidos do upstream: mitigados, não eliminados.
+          - FPS gerado não é FPS real (F9 mostra os dois). Título do F10 continua o do núcleo upstream.
 
           ### Créditos
           Build feita por **Kauê Modz**: https://www.youtube.com/@eukaueyago · https://x.com/eukaueyago
-          Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo principal: **VODKA v0.7.1** (tudo do 0.6.3 pra frente: saves em segundo plano, FOV 1ª pessoa, Mods/VISE, partículas e shaders corrigidos) de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. Layout da interface: **AmericasLauncher** de isaac-btw (GPL-3.0). NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
+          Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo principal: **VODKA v0.7.3** de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. Layout e presets de save: **AmericasLauncher** de isaac-btw (GPL-3.0). NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
           "@
           Set-Content notes.md $notes -Encoding utf8
-          # menu vem do repo Kaue-Modz-Menu: mesmo zip de la (com bodyshape.ini
-          # em mods\KaueModz, ao lado do KaueModz.asi), sem depender de release antiga
+          # menu vem do repo Kaue-Modz-Menu: mesmo zip de la (com bodyshape.ini)
           New-Item -ItemType Directory -Force keep-menu | Out-Null
           Invoke-WebRequest 'https://github.com/kaueyago/Kaue-Modz-Menu/releases/download/v0.0.1-alpha/Kaue-Modz-Menu-0.0.1-alpha-larp.zip' -OutFile 'keep-menu\Kaue-Modz-Menu-0.0.1-alpha-larp.zip' -UseBasicParsing
           $menuAsset = Get-Item 'keep-menu\Kaue-Modz-Menu-0.0.1-alpha-larp.zip'
           if (gh release view "v$v" --repo $env:GITHUB_REPOSITORY 2>$null) {
-            gh release upload "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --clobber
-            gh release edit "v$v" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+            gh release upload "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" "SHA256SUMS.txt" --repo $env:GITHUB_REPOSITORY --clobber
+            gh release edit "v$v" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md --prerelease
           } else {
-            gh release create "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+            gh release create "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" "SHA256SUMS.txt" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md --prerelease
           }
           # remove asset antigo duplicado do menu (nome errado de release anterior)
           gh release delete-asset "v$v" 'Kaue-Modz-Menu-0.11.1-alpha-larp.zip' --repo $env:GITHUB_REPOSITORY --yes 2>$null
           if ($menuAsset) { gh release upload "v$v" $menuAsset.FullName --repo $env:GITHUB_REPOSITORY --clobber }
-          # v1.0 final: apaga todas as outras releases (com tags), deixa so esta
-          foreach ($rel in (gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName --jq '.[].tagName')) {
-            if ($rel -ne "v$v") { gh release delete $rel --repo $env:GITHUB_REPOSITORY --cleanup-tag -y }
-          }
+          # v1.1 beta e prerelease: a v1.0 estavel fica intacta (nada de apagar outras releases)

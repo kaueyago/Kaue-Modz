@@ -1,8 +1,8 @@
 picture|resolution|Resolução|1280x720;1664x936;1920x1080;2560x1440;3840x2160|Tamanho da imagem do jogo. 2K e 4K são mais nítidos e bem mais pesados: com 8 GB de memória de vídeo ou menos, prefira 1080p. Vale na próxima vez que você abrir o jogo.
 picture|display_mode|Modo de janela|borderless;windowed|Sem bordas: ocupa o monitor todo, Alt+Tab instantâneo (padrão). Janela: janela comum com moldura. Alt+Enter alterna.
 picture|hdr|HDR10|off;on|Saída HDR10 (BT.2020 PQ). Precisa do HDR do Windows ligado no monitor; senão volta para SDR.
-picture|frame_rate|Limite de FPS|20;30;40;60|Quadros por segundo que o jogo busca: o intervalo de quadro pedido e o menor passo do relógio do jogo.
-picture|upscaler|Upscaler|off;dlss;fsr;xess|Quem faz o upscale: NVIDIA DLSS ou AMD FSR, no lugar do upscaler do próprio jogo (desligado).
+picture|frame_rate|Limite de FPS|30;40;60|Quadros por segundo que o jogo busca: o intervalo de quadro pedido e o menor passo do relógio do jogo.
+picture|upscaler|Upscaler|off;dlss;fsr|Quem faz o upscale: NVIDIA DLSS ou AMD FSR, no lugar do upscaler do próprio jogo (desligado). XeSS aqui é só gerador de quadros (aba Jogar, AMD), não upscaler.
 picture|upscaler_mode|Modo do upscaler|native;ultra quality;quality;balanced;performance;ultra performance|Tamanho de render: nativo 1.0 (DLAA), ultra qualidade 0.77, qualidade 0.667, equilibrado 0.58, desempenho 0.5, ultra desempenho 0.333.
 picture|upscaler_sharpening|Nitidez do upscaler|off;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8;0.9;1|Força da nitidez na imagem com upscale (desligado a 1.0): RCAS ou CAS da AMD no DLSS, o RCAS do próprio FSR no FSR.
 picture|upscaler_sharpener|Filtro de nitidez do DLSS|rcas;cas|Filtro de nitidez usado com o DLSS: AMD RCAS (anti-halo e menos ruído, padrão) ou AMD CAS (microcontraste). Troca na hora.
@@ -24,6 +24,7 @@ picture|motion_blur|Desfoque de movimento|off;on|O desfoque de movimento do jogo
 picture|motion_blur_limit|Limite do desfoque|4;8;12;16;24;32|O maior desfoque, o limite do comprimento do desfoque de movimento (o padrão do jogo é 16).
 picture|motion_blur_scale|Força do desfoque|0.25;0.5;0.75;1;1.5;2|Força do desfoque de movimento, um fator no seu comprimento (o padrão do jogo é 1).
 picture|gamma|Gama|0;1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30|O gama da imagem, 2.4 no padrão do jogo, 15 (gama x 0.0533 + 1.6).
+picture|exposure|Exposição (EV)|-2.0;-1.5;-1.0;-0.75;-0.5;-0.25;0.0;+0.25;+0.5;+0.75;+1.0;+1.5;+2.0|Brilho da imagem final em EV (-2 a +2). Vale na hora.
 picture|sync_interval|Intervalo de sincronia|1;2;3;4|Atualizações da tela por quadro; só define o FPS quando o limite de FPS está em 0.
 untested|desired_fps|FPS desejado|30;40;60|Um FPS que o jogo guarda ao lado do limite; nada que o leia foi achado.
 untested|directional_shadow_quality|Qualidade da sombra do sol|low;medium;high;ultra|Qualidade deste efeito no jogo (baixo, médio, alto, ultra).

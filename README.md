@@ -10,7 +10,7 @@
 
 Build feita por **Kauê Modz** — YouTube: <https://www.youtube.com/@eukaueyago> · X: <https://x.com/eukaueyago>
 
-Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a placas AMD. Traz um launcher próprio, em preto e vermelho, v1.0 final: layout AmericasLauncher adaptado e autêntico Kauê Modz em preto/vermelho, hero Jogar rápido com arte GTA 6, nova logo KM na sidebar, aba Mods estilo VODKA com toggles, pasta extra e console, onde você escolhe o gerador de quadros, o multiplicador e o console, e ajusta todas as opções gráficas antes de jogar.
+Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a placas AMD. Traz um launcher próprio, em preto e vermelho, v1.1 beta (a v1.0 continua a estável): layout AmericasLauncher adaptado e autêntico Kauê Modz em preto/vermelho, hero Jogar rápido com arte GTA 6, nova logo KM na sidebar, aba Mods estilo VODKA com toggles, pasta extra e console, onde você escolhe o gerador de quadros, o multiplicador e o console, e ajusta todas as opções gráficas antes de jogar.
 
 > [!WARNING]
 > **O suporte a placas AMD é experimental.** O launcher detecta a placa sozinho: NVIDIA abre o núcleo VODKA, AMD abre o núcleo do Larp (larp-amd 4.7.3). Ainda não testamos numa AMD de verdade, e há relatos de crashes em algumas placas. Placas Intel não são suportadas. Placas GTX não têm suporte oficial: o launcher avisa e deixa marcado o FSR 3 FG em 2x para quem quiser tentar.
@@ -80,10 +80,10 @@ No launcher, a aba **Gráficos Avançados** traz as mesmas opções gráficas do
 
 ## O que tem aqui
 
-- Launcher gráfico (`bin/launcher.ps1`), aberto por `Kauê Modz Launcher.exe` (fonte em `bin/assets/launcher-exe.cs`), em preto e vermelho, v1.0 final: layout AmericasLauncher adaptado e autêntico Kauê Modz em preto/vermelho, hero Jogar rápido com arte GTA 6, nova logo KM na sidebar, aba Mods estilo VODKA com toggles, pasta extra e console, com atualização automática pelo aviso de nova versão (`bin/updater.ps1`).
+- Launcher gráfico (`bin/launcher.ps1`), aberto por `Kauê Modz Launcher.exe` (fonte em `bin/assets/launcher-exe.cs`), em preto e vermelho, v1.1 beta (a v1.0 continua a estável): layout AmericasLauncher adaptado e autêntico Kauê Modz em preto/vermelho, hero Jogar rápido com arte GTA 6, nova logo KM na sidebar, aba Mods estilo VODKA com toggles, pasta extra e console, com atualização automática pelo aviso de nova versão (`bin/updater.ps1`).
 - `bin/placa.ps1`: descobre se a placa é NVIDIA ou AMD pelo código do fabricante.
 - `bin/launch.ps1`: abre o `vodka.exe` (NVIDIA) ou o `larp-amd/larp.exe` (AMD) com o gerador escolhido e o tema vermelho do menu.
-- `bin/vodka.exe` (na Release): o [VODKA v0.7.1](https://github.com/skuza-oss/vodka) oficial (tudo do 0.6.3 pra frente: saves em segundo plano, FOV de primeira pessoa, Mods/VISE, partículas, shaders e streaming corrigidos), F10 em português.
+- `bin/vodka.exe` (na Release): o [VODKA v0.7.3](https://github.com/skuza-oss/vodka) oficial (tudo do 0.6.3 pra frente: saves em segundo plano, FOV de primeira pessoa, Mods/VISE, partículas, shaders, streaming, binding direto de shaders e hotfix de blocos escuros RTX 40 corrigidos; sidecars .cbvs/.srvs/.tsrvs/.tuavs completos), F10 em português.
 - `bin/larp-amd/larp.exe` (na Release): o [larp-amd 4.7.3](https://github.com/iceboerg00/larp-amd), de iceboerg00, recompilado com o MVFG, o visual e os ajustes do StivenLVDK (`bin/larp-amd/stivenlvdk-larp.patch`). Não é uma build oficial do larp-amd nem do LarpCity.
 - Configurações otimizadas em `data/7952987A/settings.ini`, e "Restaurar padrão" no launcher para voltar a elas.
 
@@ -116,3 +116,31 @@ Versão final consolidada, com tudo junto:
 - **Atualização automática com barra de progresso** pelo aviso no launcher, sem travar a janela.
 - **Saves**: importar buscando no PC, Abrir pasta manual e presets de save (dropdown no visual do launcher) instalando no lugar certo, com backup.
 - Créditos mantidos: StivenLVDK/Stiven Melo, VODKA/skuza, Larp/LarpCity, larp-amd, AmericasLauncher (layout), dlssg_sm86 e demais componentes nas licenças próprias.
+
+## v1.1 beta (prerelease — a v1.0 continua sendo a estável)
+
+> [!WARNING]
+> **Beta de verdade:** núcleo novo (VODKA 0.7.3), primeira abertura recompila os shaders **uma vez** (10–30 min, mais em PC fraco; não feche no meio e não apague a pasta `cache`). AMD continua **experimental e não testado numa AMD real**; Intel não é suportada. Quem está bem na v1.0 pode esperar a versão estável — a beta **não** entra pelo aviso automático de atualização, é download manual na página de Releases.
+
+O que mudou:
+
+- **Saves corrigidos (causa-raiz):** instalar preset/importar agora **substitui** a pasta de saves inteira (antes copiava por cima e o jogo continuava lendo a versão antiga do save, ou caía no prólogo). Backup do save atual renomeado em `data\7952987A\saves-backup\<data-hora>`, destino vazio, verificação de containers/versão/hash e restauração automática se falhar. O diálogo mostra o caminho completo do destino.
+- **Núcleo NVIDIA VODKA 0.7.3 oficial** (pacote completo, hash conferido contra o `SHA256SUMS.txt` do projeto, incluindo os sidecars `.cbvs/.srvs/.tsrvs/.tuavs` que o updater antigo pulava). **Impacto no cache:** recompila uma vez na primeira abertura. DLSS 5 Neural do VODKA fica **desligado/não incluído** nesta beta.
+- **Núcleo AMD:** continua larp-amd 4.7.3 recompilado (é a versão mais nova do projeto; não é binário oficial e não foi testado em AMD real).
+- **Presets gráficos nomeados** na aba Jogar: **Fraco / Equilibrado / Forte / Ultra**, só com opções confirmadas, com sugestão pela sua VRAM/RAM detectadas. Gerador de quadros ligado agora garante upscaler explícito (DLSS/FSR).
+- **Gráficos Avançados:** nomes das chaves atualizados para os do núcleo atual (antes ~20 opções gravavam chave antiga que o jogo ignorava), XeSS removido como upscaler (é só gerador, no AMD), limite de FPS sincronizado com o `options.ini`.
+- **Atualização/restaurar:** updater preserva `settings.ini`, `options.ini`, `launcher.json`, preset sm86, saves, mods e os caches `cache` **e** `cache-amd`, com backup da configuração antes; integridade do `shader-replace` conferida por manifesto de hashes. Restaurar padrão não falha mais no meio.
+- **Avisos:** primeira abertura da beta explica a recompilação; se o jogo fechar com erro, o launcher explica a causa provável em português na próxima abertura e aponta a pasta `logs` (logs anteriores rotacionados, últimos 5).
+
+Problemas conhecidos / não testado:
+
+- AMD real, Intel, GTX, notebook híbrido e PC com 16 GB de RAM: **não testados** nesta beta.
+- Colapso de FPS após 15–90 min em placa de 8 GB, áudio estalando após ~1h e artefatos visuais por placa são problemas conhecidos da cena (upstream), mitigados mas não eliminados.
+- FPS gerado (Frame Generation) não é FPS real; o F9 mostra os dois.
+- O título do menu F10 dentro do núcleo continua sendo o do binário upstream.
+- Só baixe de `github.com/kaueyago/Kaue-Modz`. Nunca rode comando colado de comentário/vídeo; o `.exe` não tem assinatura digital (aviso do SmartScreen é esperado).
+
+Créditos: Kauê Modz (build), StivenLVDK/Stiven Melo (base, GPL-3.0), VODKA/skuza (GPL-3.0), Larp/LarpCity e larp-amd/iceboerg00 (GPL-3.0-or-later), AmericasLauncher/isaac-btw (layout e presets de save, GPL-3.0), dlssg_sm86/sdli1995 (MIT), VI-Ultrawide/outcome, NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS nas licenças próprias.
+
+
+> Abertura do jogo (v1.1 beta): `lazy_pipelines = on` é o padrão em `options.ini` — pula o replay completo de pipelines (fila medida no PC de teste: 3.609 x 99.773). Com `off` volta o comportamento antigo: abertura bem mais longa, menos engasgo ao entrar em área nova.
