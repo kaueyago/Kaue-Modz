@@ -136,7 +136,7 @@ jobs:
             gh release create "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
           }
           # remove asset antigo duplicado do menu (nome errado de release anterior)
-          gh release delete-asset "v$v" 'Kaue-Modz-Menu-0.0.1-alpha-larp.zip' --repo $env:GITHUB_REPOSITORY -y 2>$null
+          gh release delete-asset "v$v" 'Kaue-Modz-Menu-0.0.1-alpha-larp.zip' --repo $env:GITHUB_REPOSITORY --yes 2>$null
           if ($menuAsset) { gh release upload "v$v" $menuAsset.FullName --repo $env:GITHUB_REPOSITORY --clobber }
           # v1.0 final: apaga todas as outras releases (com tags), deixa so esta
           foreach ($rel in (gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName --jq '.[].tagName')) {
