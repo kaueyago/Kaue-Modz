@@ -23,19 +23,19 @@ if (Test-Path $stateFile) {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Kauê Modz" Width="1280" Height="880" WindowStartupLocation="CenterScreen"
-        WindowStyle="None" ResizeMode="CanMinimize" Background="#050D18" BorderBrush="#1D3A5C" BorderThickness="1"
+        WindowStyle="None" ResizeMode="CanMinimize" Background="#0B0B0F" BorderBrush="#2A2A36" BorderThickness="1"
         FontFamily="Segoe UI" Foreground="#F2F2F5">
   <!-- ETAPA 40: visual no estilo do launcher do VODKA (trilho lateral, cabecalho de pagina, cartoes planos,
        barra de acao embaixo), nas cores do Kauê Modz (preto e vermelho). As opcoes e as recomendacoes sao as mesmas de antes. -->
   <Window.Resources>
     <SolidColorBrush x:Key="Pink" Color="#E10600"/>
     <SolidColorBrush x:Key="PinkSoft" Color="#FF4D4D"/>
-    <SolidColorBrush x:Key="Bg" Color="#07111F"/>
-    <SolidColorBrush x:Key="Elev" Color="#0A1828"/>
-    <SolidColorBrush x:Key="Card" Color="#0E2138"/>
-    <SolidColorBrush x:Key="Line" Color="#1D3A5C"/>
-    <SolidColorBrush x:Key="Muted" Color="#A9BED4"/>
-    <SolidColorBrush x:Key="Subtle" Color="#7E97B0"/>
+    <SolidColorBrush x:Key="Bg" Color="#0B0B0F"/>
+    <SolidColorBrush x:Key="Elev" Color="#121218"/>
+    <SolidColorBrush x:Key="Card" Color="#181212"/>
+    <SolidColorBrush x:Key="Line" Color="#2A2A36"/>
+    <SolidColorBrush x:Key="Muted" Color="#A3A3B5"/>
+    <SolidColorBrush x:Key="Subtle" Color="#7C7C8E"/>
 
     <Style x:Key="CardOption" TargetType="RadioButton">
       <Setter Property="Foreground" Value="#F2F2F5"/>
@@ -44,7 +44,7 @@ if (Test-Path $stateFile) {
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="b" Background="#10263F" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,11">
+            <Border x:Name="b" Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,11">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
@@ -68,7 +68,7 @@ if (Test-Path $stateFile) {
 
     <!-- ETAPA 104: chave Ligada / Desligada da geracao de quadros -->
     <Style x:Key="Switch" TargetType="RadioButton">
-      <Setter Property="Foreground" Value="#A9BED4"/>
+      <Setter Property="Foreground" Value="#A3A3B5"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -80,7 +80,7 @@ if (Test-Path $stateFile) {
               <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#F2F2F5"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
                 <Setter TargetName="b" Property="Background" Value="#E10600"/>
-                <Setter Property="Foreground" Value="#07111F"/>
+                <Setter Property="Foreground" Value="#0B0B0F"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -91,7 +91,7 @@ if (Test-Path $stateFile) {
     <!-- item do trilho lateral -->
     <Style x:Key="Nav" TargetType="RadioButton">
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Foreground" Value="#A9BED4"/>
+      <Setter Property="Foreground" Value="#A3A3B5"/>
       <Setter Property="Margin" Value="0,0,0,4"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -103,7 +103,7 @@ if (Test-Path $stateFile) {
               <Border x:Name="bar" Width="3" HorizontalAlignment="Left" Margin="0,8" CornerRadius="2" Background="#E10600" Visibility="Hidden"/>
             </Grid>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#10263F"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1E1418"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
                 <Setter TargetName="b" Property="Background" Value="#3A0E18"/>
                 <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
@@ -183,7 +183,7 @@ if (Test-Path $stateFile) {
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="b" Background="#10263F" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="16,12">
+            <Border x:Name="b" Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="16,12">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -195,7 +195,7 @@ if (Test-Path $stateFile) {
     </Style>
     <Style x:Key="WinBtn" TargetType="Button">
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Foreground" Value="#A9BED4"/>
+      <Setter Property="Foreground" Value="#A3A3B5"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
@@ -203,7 +203,7 @@ if (Test-Path $stateFile) {
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#16304F"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#241A20"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -214,7 +214,7 @@ if (Test-Path $stateFile) {
       <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
         <Border x:Name="track" Width="52" Height="30" CornerRadius="15" Background="#3A3A42">
-          <Ellipse x:Name="knob" Width="24" Height="24" Fill="#050D18" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+          <Ellipse x:Name="knob" Width="24" Height="24" Fill="#0B0B0F" HorizontalAlignment="Left" Margin="3,0,0,0"/>
         </Border>
         <ControlTemplate.Triggers>
           <Trigger Property="IsChecked" Value="True">
@@ -239,7 +239,7 @@ if (Test-Path $stateFile) {
     </Grid.ColumnDefinitions>
 
     <!-- trilho lateral -->
-    <Border x:Name="Rail" Grid.Row="0" Grid.Column="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0B2447" Offset="0"/><GradientStop Color="#050D18" Offset="1"/></LinearGradientBrush></Border.Background>
+    <Border x:Name="Rail" Grid.Row="0" Grid.Column="0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1A0E12" Offset="0"/><GradientStop Color="#0B0B0F" Offset="1"/></LinearGradientBrush></Border.Background>
       <Grid Margin="16,18,16,16">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <StackPanel Grid.Row="0" Margin="4,0,0,22">
@@ -273,7 +273,7 @@ if (Test-Path $stateFile) {
                 <Border x:Name="b" Background="#3D0F16" BorderBrush="#E10600" BorderThickness="1" CornerRadius="12" Padding="12,8">
                   <StackPanel>
                     <TextBlock Text="{TemplateBinding Tag}" Foreground="#FF4D4D" FontWeight="Bold" FontSize="12.5" TextWrapping="Wrap"/>
-                    <TextBlock Text="Clique para atualizar automaticamente" Foreground="#A9BED4" FontSize="11"/>
+                    <TextBlock Text="Clique para atualizar automaticamente" Foreground="#A3A3B5" FontSize="11"/>
                   </StackPanel>
                 </Border>
                 <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#3A1212"/></Trigger></ControlTemplate.Triggers>
@@ -287,15 +287,15 @@ if (Test-Path $stateFile) {
                 <Border x:Name="b" Background="#111111" BorderBrush="#E10600" BorderThickness="1" CornerRadius="12" Padding="12,8">
                   <StackPanel>
                     <TextBlock Text="Siga-nos no X" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12.5"/>
-                    <TextBlock Text="@eukaueyago · novidades e comunidade" Foreground="#A9BED4" FontSize="11"/>
+                    <TextBlock Text="@eukaueyago · novidades e comunidade" Foreground="#A3A3B5" FontSize="11"/>
                   </StackPanel>
                 </Border>
                 <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2A1212"/></Trigger></ControlTemplate.Triggers>
               </ControlTemplate>
             </Button.Template>
           </Button>
-          <Border Background="#10263F" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="12,9">
-            <TextBlock FontSize="12" Foreground="{StaticResource Muted}"><Run Text="Kauê Modz" Foreground="#FF4D4D" FontWeight="Bold"/><Run x:Name="VerRun" Text="" Foreground="#FF4D4D" FontWeight="Bold"/><LineBreak/><Run Text="Larp + VODKA · até 6x" Foreground="#7E97B0" FontSize="11"/></TextBlock>
+          <Border Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="12,9">
+            <TextBlock FontSize="12" Foreground="{StaticResource Muted}"><Run Text="Kauê Modz" Foreground="#FF4D4D" FontWeight="Bold"/><Run x:Name="VerRun" Text="" Foreground="#FF4D4D" FontWeight="Bold"/><LineBreak/><Run Text="Larp + VODKA · até 6x" Foreground="#7C7C8E" FontSize="11"/></TextBlock>
           </Border>
         </StackPanel>
       </Grid>
@@ -318,11 +318,11 @@ if (Test-Path $stateFile) {
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
           <Border CornerRadius="20" Padding="28,24" Margin="0,6,12,22" BorderBrush="#E10600" BorderThickness="1">
-            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#0B2447" Offset="0"/><GradientStop Color="#3D0A12" Offset="0.62"/><GradientStop Color="#E10600" Offset="1.35"/></LinearGradientBrush></Border.Background>
+            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1A0E12" Offset="0"/><GradientStop Color="#3D0A12" Offset="0.62"/><GradientStop Color="#E10600" Offset="1.35"/></LinearGradientBrush></Border.Background>
             <StackPanel>
               <TextBlock Text="KAUÊ MODZ" FontSize="13" FontWeight="Bold" Foreground="#FF8A8A"/>
               <TextBlock Text="Jogar" FontSize="44" FontWeight="Bold" Margin="0,2,0,4"/>
-              <TextBlock Text="Larp + VODKA · até 6x · mods e saves em um só lugar" FontSize="14" Foreground="#D7E6F5"/>
+              <TextBlock Text="Larp + VODKA · até 6x · mods e saves em um só lugar" FontSize="14" Foreground="#E8E8EE"/>
             </StackPanel>
           </Border>
           <TextBlock x:Name="PlayHint" Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,20" Text="Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a AMD. Escolha como jogar e clique em JOGAR. O F10 dentro do jogo ajusta o resto na hora."/>
@@ -339,9 +339,9 @@ if (Test-Path $stateFile) {
           <Border Background="#120D0D" BorderBrush="#2E1414" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,0,0,14">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="1.15*"/></Grid.ColumnDefinitions>
-              <Border Background="#16304F" BorderBrush="#E10600" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F10" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D"/></Border>
+              <Border Background="#241A20" BorderBrush="#E10600" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F10" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D"/></Border>
               <TextBlock Grid.Column="1" Style="{StaticResource Hint}" Margin="0,0,18,0" VerticalAlignment="Center" Text="Abre as configurações gráficas dentro do jogo. Aperte de novo para fechar."/>
-              <Border Grid.Column="2" Background="#16304F" BorderBrush="#E10600" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F9" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D"/></Border>
+              <Border Grid.Column="2" Background="#241A20" BorderBrush="#E10600" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F9" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D"/></Border>
               <TextBlock Grid.Column="3" Style="{StaticResource Hint}" Margin="0" VerticalAlignment="Center" Text="Mostra o FPS. Aperte de novo para ver o painel completo e mais uma vez para desligar."/>
             </Grid>
           </Border>
@@ -352,7 +352,7 @@ if (Test-Path $stateFile) {
               <Grid Margin="0,-4,10,8">
                 <TextBlock Style="{StaticResource Section}" Margin="0" VerticalAlignment="Center" Text="GERAÇÃO DE QUADROS"/>
                 <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,156,0" FontSize="12" Foreground="{StaticResource Muted}"><Run Text="Recomendado: "/><Run Text="ligada" Foreground="#FF4D4D" FontWeight="SemiBold"/></TextBlock>
-                <Border HorizontalAlignment="Right" Background="#10263F" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="2">
+                <Border HorizontalAlignment="Right" Background="#1E1418" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="2">
                   <StackPanel Orientation="Horizontal">
                     <RadioButton x:Name="FgOn" GroupName="fg" Style="{StaticResource Switch}" IsChecked="True"><TextBlock Text="Ligada" FontSize="12" FontWeight="SemiBold"/></RadioButton>
                     <RadioButton x:Name="FgOff" GroupName="fg" Style="{StaticResource Switch}"><TextBlock Text="Desligada" FontSize="12" FontWeight="SemiBold"/></RadioButton>
@@ -367,11 +367,11 @@ if (Test-Path $stateFile) {
                     <TextBlock Style="{StaticResource Title}" FontSize="17"><Run Text="MFG Super Motion"/><Run Text="  ·  DLSS Frame Generation" Foreground="#FF4D4D" FontSize="13"/></TextBlock>
                     <TextBlock Style="{StaticResource Hint}" Text="O DLSS Frame Generation da NVIDIA liberado nas RTX 2000 e 3000. Usa o movimento e a profundidade reais do jogo: a sensação de fluidez mais forte do Kauê Modz, até 6x."/>
                   </StackPanel>
-                  <Border x:Name="DlssBadge" Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Top" Margin="12,2,0,0" Padding="9,3"><TextBlock Text="RECOMENDADO" FontSize="10.5" FontWeight="Bold" Foreground="#07111F"/></Border>
+                  <Border x:Name="DlssBadge" Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Top" Margin="12,2,0,0" Padding="9,3"><TextBlock Text="RECOMENDADO" FontSize="10.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border>
                 </Grid>
               </RadioButton>
 
-              <Border x:Name="PresetBox" Background="#0A1A2E" BorderBrush="#2E1414" BorderThickness="1" CornerRadius="12" Padding="14,4,4,4" Margin="16,0,10,12">
+              <Border x:Name="PresetBox" Background="#120D10" BorderBrush="#2E1414" BorderThickness="1" CornerRadius="12" Padding="14,4,4,4" Margin="16,0,10,12">
                 <StackPanel>
                   <TextBlock Style="{StaticResource Section}" Margin="0,8,0,8" Text="ESTILO DO MFG SUPER MOTION"/>
                   <UniformGrid Columns="2">
@@ -383,7 +383,7 @@ if (Test-Path $stateFile) {
                     </RadioButton>
                     <RadioButton x:Name="PresetA" GroupName="preset" Style="{StaticResource CardOption}">
                       <StackPanel>
-                        <WrapPanel><TextBlock Style="{StaticResource Title}" Text="Fluidez alta, imagem mais limpa" Margin="0,0,8,0"/><Border Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#07111F"/></Border></WrapPanel>
+                        <WrapPanel><TextBlock Style="{StaticResource Title}" Text="Fluidez alta, imagem mais limpa" Margin="0,0,8,0"/><Border Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
                         <TextBlock Style="{StaticResource Hint}" Text="Modelo completo: fios, bordas e o personagem mais definidos, com movimento um pouco menos suave."/>
                       </StackPanel>
                     </RadioButton>
@@ -395,25 +395,25 @@ if (Test-Path $stateFile) {
               <UniformGrid x:Name="OtherGenGrid" Columns="2">
                 <RadioButton x:Name="ModeNative" GroupName="mode" Style="{StaticResource CardOption}">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="DLSS FG nativo" Margin="0,0,8,0"/><Border x:Name="NativeBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#07111F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="DLSS FG nativo" Margin="0,0,8,0"/><Border x:Name="NativeBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
                     <TextBlock x:Name="NativeHint" Style="{StaticResource Hint}" Text="Tem RTX 40 ou 50? Esta é a melhor opção possível: usa o Frame Generation nativo da sua placa, sem mods. RTX 50 até 6x, RTX 40 em 2x."/>
                   </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="ModeMvfg" GroupName="mode" Style="{StaticResource CardOption}" Visibility="Collapsed">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="MVFG" Margin="0,0,8,0"/><Border x:Name="MvfgBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#07111F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="MVFG" Margin="0,0,8,0"/><Border x:Name="MvfgBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
                     <TextBlock Style="{StaticResource Hint}" Text="O gerador de quadros do Larp, que não depende da marca da placa. Vai até 6x. Quanto menos, mais limpa a imagem."/>
                   </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="ModeXess" GroupName="mode" Style="{StaticResource CardOption}" Visibility="Collapsed">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="XeSS FG" Margin="0,0,8,0"/><Border x:Name="XessBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#07111F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="XeSS FG" Margin="0,0,8,0"/><Border x:Name="XessBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
                     <TextBlock Style="{StaticResource Hint}" Text="O gerador de quadros da Intel, que também funciona em placas AMD. Só 2x."/>
                   </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="ModeFsr" GroupName="mode" Style="{StaticResource CardOption}">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="FSR 3 FG" Margin="0,0,8,0"/><Border x:Name="FsrBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#07111F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="FSR 3 FG" Margin="0,0,8,0"/><Border x:Name="FsrBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
                     <TextBlock Style="{StaticResource Hint}" Text="O gerador de quadros da AMD (FSR). Imagem boa e leve, mas só 2x."/>
                   </StackPanel>
                 </RadioButton>
@@ -431,7 +431,7 @@ if (Test-Path $stateFile) {
                 <StackPanel x:Name="MultPanel" Orientation="Horizontal">
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="2x"><TextBlock Text="2x" FontWeight="SemiBold"/></RadioButton>
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="3x"><TextBlock Text="3x" FontWeight="SemiBold"/></RadioButton>
-                  <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="4x"><StackPanel Orientation="Horizontal"><TextBlock Text="4x" FontWeight="SemiBold" VerticalAlignment="Center"/><Border x:Name="Mult4Badge" Style="{StaticResource Badge}" Margin="8,0,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#07111F"/></Border></StackPanel></RadioButton>
+                  <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="4x"><StackPanel Orientation="Horizontal"><TextBlock Text="4x" FontWeight="SemiBold" VerticalAlignment="Center"/><Border x:Name="Mult4Badge" Style="{StaticResource Badge}" Margin="8,0,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></StackPanel></RadioButton>
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="5x"><TextBlock Text="5x" FontWeight="SemiBold"/></RadioButton>
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="6x"><TextBlock Text="6x" FontWeight="SemiBold"/></RadioButton>
                 </StackPanel>
@@ -535,7 +535,7 @@ if (Test-Path $stateFile) {
             <TextBlock Text="Mods nativos" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
             <CheckBox x:Name="ChkNativeMods" Grid.Column="1" Style="{StaticResource Toggle}"/>
           </Grid>
-          <Border Background="#0E2138" BorderBrush="#1D3A5C" BorderThickness="1" CornerRadius="14" Padding="20,16" Margin="0,0,0,8">
+          <Border Background="#181212" BorderBrush="#2A2A36" BorderThickness="1" CornerRadius="14" Padding="20,16" Margin="0,0,0,8">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
@@ -808,12 +808,12 @@ if (Test-Path $stateFile) {
             <ControlTemplate TargetType="Button">
               <Border x:Name="b" CornerRadius="12" Padding="40,12" Background="#E10600">
                 <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="&#x25B6;" FontSize="14" Foreground="#07111F" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                  <TextBlock Text="JOGAR" FontSize="17" FontWeight="Black" Foreground="#07111F"/>
+                  <TextBlock Text="&#x25B6;" FontSize="14" Foreground="#0B0B0F" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                  <TextBlock Text="JOGAR" FontSize="17" FontWeight="Black" Foreground="#0B0B0F"/>
                 </StackPanel>
               </Border>
               <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF5AA0"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#FF2A2A"/></Trigger>
                 <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -822,9 +822,22 @@ if (Test-Path $stateFile) {
       </Grid>
     </Border>
 
+    <!-- progresso da atualizacao automatica: nao trava a janela -->
+    <Border x:Name="UpdateProgressPanel" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#CC0B0B0F" Visibility="Collapsed">
+      <Border Background="#181212" BorderBrush="#E10600" BorderThickness="1" CornerRadius="16" Width="560" Padding="34,28" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock Text="Atualizando o Kauê Modz" FontSize="22" FontWeight="Black" Foreground="#F2F2F5"/>
+          <TextBlock x:Name="UpdateProgressText" Text="Preparando..." FontSize="13" Foreground="#A3A3B5" Margin="0,8,0,16" TextWrapping="Wrap"/>
+          <ProgressBar x:Name="UpdateProgress" Minimum="0" Maximum="100" Value="0" Height="14" Foreground="#E10600" Background="#2A2A36" BorderThickness="0"/>
+          <TextBlock x:Name="UpdateProgressPct" Text="0%" FontSize="13" FontWeight="Bold" Foreground="#FF4D4D" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+          <TextBlock Text="Pode deixar aberto: o launcher continua respondendo e reabre sozinho no final." FontSize="11.5" Foreground="#7C7C8E" Margin="0,6,0,0"/>
+        </StackPanel>
+      </Border>
+    </Border>
+
     <!-- primeira vez: escolher a pasta do jogo -->
     <Border x:Name="Welcome" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
-      <Border Background="#0E2138" BorderBrush="#E10600" BorderThickness="1" CornerRadius="14"
+      <Border Background="#181212" BorderBrush="#E10600" BorderThickness="1" CornerRadius="14"
               Width="560" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
           <Image x:Name="WelcomeLogo" Height="160" HorizontalAlignment="Center" Margin="0,-6,0,10" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -845,12 +858,12 @@ if (Test-Path $stateFile) {
     </Border>
     <!-- primeira vez: orientacao do arquivo de paginacao (ETAPA 66) -->
     <Border x:Name="Guide" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
-      <Border Background="#0E2138" BorderBrush="#E10600" BorderThickness="1" CornerRadius="14" Width="640" Padding="32,26" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Border Background="#181212" BorderBrush="#E10600" BorderThickness="1" CornerRadius="14" Width="640" Padding="32,26" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
           <TextBlock FontSize="26" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Antes de jogar" Foreground="#F2F2F5"/></TextBlock>
           <TextBlock Style="{StaticResource Hint}" FontSize="14" TextAlignment="Center" Margin="0,10,0,14" TextWrapping="Wrap" Text="É altamente recomendado deixar o arquivo de paginação do Windows no Disco Local C:, de preferência num SSD NVMe, junto com o jogo. Sem isso o jogo pode congelar e engasgar quando a memória RAM enche."/>
           <TextBlock x:Name="GuidePagefilePop" Style="{StaticResource Hint}" FontSize="13.5" Foreground="#FF4D4D" TextAlignment="Center" Margin="0,0,0,14" TextWrapping="Wrap"/>
-          <Border Background="#0A1A2E" BorderBrush="#2E1414" BorderThickness="1" CornerRadius="12" Padding="16,12,16,8">
+          <Border Background="#120D10" BorderBrush="#2E1414" BorderThickness="1" CornerRadius="12" Padding="16,12,16,8">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Margin="0,0,0,8" Text="COMO TROCAR"/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="0,0,0,4" Text="1.  Aperte Win + R, digite sysdm.cpl e aperte Enter."/>
@@ -938,7 +951,7 @@ function Get-ModFiles([string]$dir) {
 function Add-ModRows($list, $mods, [bool]$hasViceHook) {
     foreach ($m in $mods) {
         $border = New-Object Windows.Controls.Border
-        $border.BorderBrush = [Windows.Media.BrushConverter]::new().ConvertFromString('#1D3A5C')
+        $border.BorderBrush = [Windows.Media.BrushConverter]::new().ConvertFromString('#2A2A36')
         $border.BorderThickness = '0,0,0,1'; $border.Padding = '4,14,4,14'
         $row = New-Object Windows.Controls.Grid
         $c1 = New-Object Windows.Controls.ColumnDefinition; $c1.Width = '*'
@@ -952,7 +965,7 @@ function Add-ModRows($list, $mods, [bool]$hasViceHook) {
         if ($m.Enabled -and $hasViceHook -and $m.Name -match '\.asi$') {
             $sub = New-Object Windows.Controls.TextBlock
             $sub.Text = 'ViceHook'; $sub.FontSize = 12.5; $sub.Margin = '0,2,0,0'
-            $sub.Foreground = [Windows.Media.BrushConverter]::new().ConvertFromString('#A9BED4')
+            $sub.Foreground = [Windows.Media.BrushConverter]::new().ConvertFromString('#A3A3B5')
             $stack.Children.Add($sub) | Out-Null
         }
         [Windows.Controls.Grid]::SetColumn($stack, 0); $row.Children.Add($stack) | Out-Null
@@ -1352,7 +1365,7 @@ function Update-GraphicsPage {
     if (-not (Test-Path $graphicsFile)) { $list.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = 'Falta o bin\graficos-avancados.txt.'; Foreground = '#FF6B6B' })) | Out-Null; return }
     $values = Read-IniValues $settingsIni
     $cat = $graphicsCategories | Where-Object { $_[0] -eq $script:graphicsTab } | Select-Object -First 1
-    if ($cat -and $cat[2]) { $list.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $cat[2]; FontSize = 12; Foreground = '#7E97B0'; Margin = '2,0,0,10' })) | Out-Null }
+    if ($cat -and $cat[2]) { $list.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $cat[2]; FontSize = 12; Foreground = '#7C7C8E'; Margin = '2,0,0,10' })) | Out-Null }
     foreach ($row in [IO.File]::ReadAllLines($graphicsFile, [Text.Encoding]::UTF8)) {
         $f = $row -split '\|', 5; if ($f.Count -lt 5) { continue }
         if ((Get-GraphicsCategory $f[1]) -ne $script:graphicsTab) { continue }
@@ -1362,7 +1375,7 @@ function Update-GraphicsPage {
         $cur = $values["$sec|$key"]; if (-not $cur) { $cur = 'default' }
         if ($opts -notcontains $cur) { $opts += $cur }
 
-        $card = New-Object Windows.Controls.Border -Property @{ Background = '#0A1828'; BorderBrush = '#1D3A5C'; BorderThickness = 1; CornerRadius = 8; Padding = '14,10'; Margin = '0,0,0,6' }
+        $card = New-Object Windows.Controls.Border -Property @{ Background = '#121218'; BorderBrush = '#2A2A36'; BorderThickness = 1; CornerRadius = 8; Padding = '14,10'; Margin = '0,0,0,6' }
         $g = New-Object Windows.Controls.Grid
         $c0 = New-Object Windows.Controls.ColumnDefinition; $c0.Width = '*'
         $c1 = New-Object Windows.Controls.ColumnDefinition; $c1.Width = 'Auto'
@@ -1372,11 +1385,11 @@ function Update-GraphicsPage {
         $nameRow.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $label; FontSize = 14; FontWeight = 'SemiBold'; Foreground = '#F2F2F5'; Margin = '0,0,8,0' })) | Out-Null
         if ($sec -eq 'untested') {
             $tag = New-Object Windows.Controls.Border -Property @{ BorderBrush = '#5A1A1A'; BorderThickness = 1; CornerRadius = 4; Padding = '5,0'; VerticalAlignment = 'Center'; ToolTip = 'O jogo lê esta opção, mas o efeito dela neste port não foi confirmado.' }
-            $tag.Child = New-Object Windows.Controls.TextBlock -Property @{ Text = 'NÃO TESTADO'; FontSize = 9.5; FontWeight = 'Bold'; Foreground = '#A9BED4' }
+            $tag.Child = New-Object Windows.Controls.TextBlock -Property @{ Text = 'NÃO TESTADO'; FontSize = 9.5; FontWeight = 'Bold'; Foreground = '#A3A3B5' }
             $nameRow.Children.Add($tag) | Out-Null
         }
         $txt.Children.Add($nameRow) | Out-Null
-        $txt.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $about; FontSize = 12; Foreground = '#A9BED4'; TextWrapping = 'Wrap'; Margin = '0,2,0,0' })) | Out-Null
+        $txt.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $about; FontSize = 12; Foreground = '#A3A3B5'; TextWrapping = 'Wrap'; Margin = '0,2,0,0' })) | Out-Null
         $g.Children.Add($txt) | Out-Null
 
         if ($key -eq 'resolution') {
@@ -1389,7 +1402,7 @@ function Update-GraphicsPage {
                 $rb = New-Object Windows.Controls.RadioButton -Property @{ GroupName = 'gres'; Style = $win.FindResource('Pill'); Tag = @($info, $o); Margin = '0,0,8,0'; MinWidth = 96 }
                 $sp = New-Object Windows.Controls.StackPanel
                 $sp.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $name; FontWeight = 'SemiBold'; FontSize = 13; HorizontalAlignment = 'Center' })) | Out-Null
-                $sp.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $sub; FontSize = 11; Foreground = '#A9BED4'; HorizontalAlignment = 'Center' })) | Out-Null
+                $sp.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $sub; FontSize = 11; Foreground = '#A3A3B5'; HorizontalAlignment = 'Center' })) | Out-Null
                 $rb.Content = $sp
                 if ($o -eq $cur) { $rb.IsChecked = $true }
                 $rb.Add_Checked({ param($s, $e) Set-GraphicsResolution $s.Tag[0] $s.Tag[1] })
@@ -1408,7 +1421,7 @@ function Update-GraphicsPage {
         $next = New-Object Windows.Controls.Button -Property @{ Content = '›'; Width = 34; FontSize = 16; Style = $win.FindResource('Btn'); Padding = '0' }
         $info = @{ Sec = $sec; Key = $key; Label = $label; Opts = $opts; Index = [array]::IndexOf($opts, $cur); Val = $val }
         $val.Text = Get-ValueName $cur
-        $val.Foreground = $(if ($cur -eq 'default') { '#A9BED4' } else { '#FF4D4D' })
+        $val.Foreground = $(if ($cur -eq 'default') { '#A3A3B5' } else { '#FF4D4D' })
         $prev.Tag = @($info, -1); $next.Tag = @($info, 1)
         foreach ($b in $prev, $next) { $b.Add_Click({ param($s, $e) Step-GraphicsValue $s.Tag[0] $s.Tag[1] }) }
         $pick.Children.Add($prev) | Out-Null; $pick.Children.Add($val) | Out-Null; $pick.Children.Add($next) | Out-Null
@@ -1436,7 +1449,7 @@ function Step-GraphicsValue($info, [int]$dir) {
     try {
         Set-IniKey $settingsIni $info.Sec $info.Key $v
         $info.Val.Text = Get-ValueName $v
-        $info.Val.Foreground = $(if ($v -eq 'default') { '#A9BED4' } else { '#FF4D4D' })
+        $info.Val.Foreground = $(if ($v -eq 'default') { '#A3A3B5' } else { '#FF4D4D' })
         $ui.Status.Text = "Salvo: $($info.Label) = $(Get-ValueName $v)"
     } catch { $ui.Status.Text = "Não deu para salvar: $($_.Exception.Message)" }
 }
@@ -1712,51 +1725,87 @@ function Test-GameOpenForUpdate {
     [bool](Get-Process vodka, larp, game_scarlett_master -ErrorAction SilentlyContinue)
 }
 function Invoke-AutoUpdate {
-    # Clique no aviso de atualização: baixa a Release mais nova e instala sozinho,
-    # sem o usuário precisar baixar/mover pasta na mão.
     if (Test-GameOpenForUpdate) {
         [void][Windows.MessageBox]::Show("O jogo está aberto. Feche o jogo para atualizar o Kauê Modz: a atualização troca arquivos do launcher e dos núcleos, e isso não pode ser feito com o jogo rodando.", 'Kauê Modz', 'OK', 'Warning')
         return
     }
     $answer = [Windows.MessageBox]::Show("Baixar e instalar a atualização $($script:updateTag) agora?`n`nSeus saves, configurações e a pasta do jogo escolhida são mantidos. O launcher fecha e abre de novo sozinho no final.", 'Kauê Modz', 'YesNo', 'Question')
     if ($answer -ne 'Yes') { return }
-    try {
-        $ui.UpdateBox.IsEnabled = $false
-        $ui.Status.Text = 'Procurando a atualização no GitHub...'
-        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $rel = Invoke-RestMethod $updateApiUrl -Headers @{ 'User-Agent' = 'Kaue-Modz-Launcher' } -TimeoutSec 20
-        $asset = $rel.assets | Where-Object { $_.name -like 'Kaue-Modz-update-*.zip' } | Select-Object -First 1
-        if (-not $asset) { $asset = $rel.assets | Where-Object { $_.name -like 'Kaue-Modz-v*.zip' } | Select-Object -First 1 }
-        if (-not $asset) { throw 'Nenhum pacote de atualização encontrado na Release.' }
-        $tmpRoot = Join-Path $env:TEMP ('kaue-modz-update-' + [Guid]::NewGuid().ToString('N'))
-        New-Item -ItemType Directory -Force $tmpRoot | Out-Null
-        $zip = Join-Path $tmpRoot $asset.name
-        $ui.Status.Text = "Baixando $($asset.name)..."
-        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip -UseBasicParsing -TimeoutSec 900
-        if ($asset.size -and (Get-Item $zip).Length -ne [int64]$asset.size) { throw 'O download veio incompleto. Tente de novo.' }
-        $ui.Status.Text = 'Extraindo a atualização...'
-        $stage = Join-Path $tmpRoot 'stage'
-        Expand-Archive -Path $zip -DestinationPath $stage -Force
-        $found = Get-ChildItem $stage -Recurse -Filter 'launcher.ps1' | Where-Object { $_.Directory.Name -eq 'bin' } | Select-Object -First 1
-        if (-not $found) { throw 'Pacote de atualização inválido: não achei bin\launcher.ps1.' }
-        $srcRoot = $found.Directory.Parent.FullName
-        # o atualizador roda de fora da pasta (cópia no TEMP) para poder trocar tudo, inclusive ele mesmo
-        $updaterSrc = Join-Path $bin 'updater.ps1'
-        if (-not (Test-Path $updaterSrc)) { $updaterSrc = Join-Path $srcRoot 'bin\updater.ps1' }
-        $updaterTmp = Join-Path $tmpRoot 'updater.ps1'
-        Copy-Item $updaterSrc $updaterTmp -Force
-        $launcherExe = Get-ChildItem $here -Filter '*Launcher.exe' | Select-Object -First 1
-        $exePath = if ($launcherExe) { $launcherExe.FullName } else { '' }
-        $ui.Status.Text = 'Instalando... o launcher vai fechar e abrir de novo.'
-        $args_ = @('-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File',"`"$updaterTmp`"",
-                   '-Source',"`"$srcRoot`"",'-Dest',"`"$here`"",'-LauncherExe',"`"$exePath`"",'-WaitPid',"$PID")
+    $ui.UpdateBox.IsEnabled = $false
+    $panel = $win.FindName('UpdateProgressPanel'); $bar = $win.FindName('UpdateProgress')
+    $txt = $win.FindName('UpdateProgressText'); $pct = $win.FindName('UpdateProgressPct')
+    $panel.Visibility = 'Visible'; $bar.Value = 0; $pct.Text = '0%'; $txt.Text = 'Procurando a atualização no GitHub...'
+    $ui.Status.Text = 'Atualizando...'
+    # Download + extracao rodam em outra thread (runspace): a janela nao trava e a barra anda de verdade.
+    $state = [hashtable]::Synchronized(@{ pct = 2; msg = 'Procurando a atualização no GitHub...'; done = $false; error = ''; tmpRoot = ''; srcRoot = ''; exePath = '' })
+    $ps = [powershell]::Create()
+    [void]$ps.AddScript({
+        param($state, $updateApiUrl, $here, $bin)
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $rel = Invoke-RestMethod $updateApiUrl -Headers @{ 'User-Agent' = 'Kaue-Modz-Launcher' } -TimeoutSec 20
+            $asset = $rel.assets | Where-Object { $_.name -like 'Kaue-Modz-update-*.zip' } | Select-Object -First 1
+            if (-not $asset) { $asset = $rel.assets | Where-Object { $_.name -like 'Kaue-Modz-v*.zip' } | Select-Object -First 1 }
+            if (-not $asset) { throw 'Nenhum pacote de atualização encontrado na Release.' }
+            $tmpRoot = Join-Path $env:TEMP ('kaue-modz-update-' + [Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Force $tmpRoot | Out-Null
+            $zip = Join-Path $tmpRoot $asset.name
+            $state.tmpRoot = $tmpRoot
+            $state.msg = "Baixando $($asset.name)..."
+            $req = [Net.HttpWebRequest]::Create($asset.browser_download_url)
+            $req.UserAgent = 'Kaue-Modz-Launcher'; $req.Timeout = 900000
+            $resp = $req.GetResponse(); $total = $resp.ContentLength
+            if ($asset.size) { $total = [int64]$asset.size }
+            $in = $resp.GetResponseStream(); $out = [IO.File]::Create($zip)
+            $buf = New-Object byte[] 262144; $got = [int64]0
+            try {
+                while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) {
+                    $out.Write($buf, 0, $n); $got += $n
+                    if ($total -gt 0) {
+                        $state.pct = [int](5 + (80 * $got / $total))
+                        $state.msg = ("Baixando {0}... {1:N1} de {2:N1} MB" -f $asset.name, ($got/1MB), ($total/1MB))
+                    }
+                }
+            } finally { $out.Close(); $in.Close(); $resp.Close() }
+            if ($asset.size -and (Get-Item $zip).Length -ne [int64]$asset.size) { throw 'O download veio incompleto. Tente de novo.' }
+            $state.pct = 88; $state.msg = 'Extraindo a atualização...'
+            $stage = Join-Path $tmpRoot 'stage'
+            Expand-Archive -Path $zip -DestinationPath $stage -Force
+            $state.pct = 94; $state.msg = 'Conferindo o pacote...'
+            $found = Get-ChildItem $stage -Recurse -Filter 'launcher.ps1' | Where-Object { $_.Directory.Name -eq 'bin' } | Select-Object -First 1
+            if (-not $found) { throw 'Pacote de atualização inválido: não achei bin\launcher.ps1.' }
+            $state.srcRoot = $found.Directory.Parent.FullName
+            $updaterSrc = Join-Path $bin 'updater.ps1'
+            if (-not (Test-Path $updaterSrc)) { $updaterSrc = Join-Path $state.srcRoot 'bin\updater.ps1' }
+            Copy-Item $updaterSrc (Join-Path $tmpRoot 'updater.ps1') -Force
+            $launcherExe = Get-ChildItem $here -Filter '*Launcher.exe' | Select-Object -First 1
+            $state.exePath = if ($launcherExe) { $launcherExe.FullName } else { '' }
+            $state.pct = 97; $state.msg = 'Instalando... o launcher vai fechar e abrir de novo.'
+        } catch { $state.error = $_.Exception.Message }
+        $state.done = $true
+    }).AddArgument($state).AddArgument($updateApiUrl).AddArgument($here).AddArgument($bin)
+    $async = $ps.BeginInvoke()
+    $timer = New-Object Windows.Threading.DispatcherTimer
+    $timer.Interval = [TimeSpan]::FromMilliseconds(120)
+    $timer.Add_Tick({
+        $bar.Value = [double]$state.pct; $pct.Text = "$([int]$state.pct)%"; $txt.Text = [string]$state.msg
+        $ui.Status.Text = [string]$state.msg
+        if (-not $state.done) { return }
+        $timer.Stop(); try { $ps.EndInvoke($async) } catch {}; $ps.Dispose()
+        if ($state.error) {
+            $panel.Visibility = 'Collapsed'; $ui.UpdateBox.IsEnabled = $true
+            $ui.Status.Text = 'Não deu para atualizar automaticamente.'
+            [void][Windows.MessageBox]::Show("Não deu para atualizar automaticamente:`n$($state.error)`n`nVocê também pode baixar na página de Releases:`n$releasesUrl", 'Kauê Modz', 'OK', 'Error')
+            return
+        }
+        $bar.Value = 100; $pct.Text = '100%'; $txt.Text = 'Instalando... o launcher vai fechar e abrir de novo.'
+        $updaterTmp = Join-Path $state.tmpRoot 'updater.ps1'
+        $args_ = @('-STA','-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File',"`"$updaterTmp`"",
+                   '-Source',"`"$($state.srcRoot)`"",'-Dest',"`"$here`"",'-LauncherExe',"`"$($state.exePath)`"",'-WaitPid',"$PID")
         Start-Process powershell.exe -ArgumentList $args_ -WindowStyle Hidden
         $win.Close()
-    } catch {
-        $ui.UpdateBox.IsEnabled = $true
-        $ui.Status.Text = 'Não deu para atualizar automaticamente.'
-        [void][Windows.MessageBox]::Show("Não deu para atualizar automaticamente:`n$($_.Exception.Message)`n`nVocê também pode baixar na página de Releases:`n$releasesUrl", 'Kauê Modz', 'OK', 'Error')
-    }
+    }.GetNewClosure())
+    $timer.Start()
 }
 $ui.UpdateBox.Add_Click({ Invoke-AutoUpdate })
 if ($env:KAUEMODZ_LAUNCHER_FAKE_LATEST) {
@@ -1787,6 +1836,7 @@ if ($env:KAUEMODZ_LAUNCHER_FAKE_LATEST) {
 if ($env:KAUEMODZ_LAUNCHER_PAGE -eq 'graphics') { $win.FindName('NavGraphics').IsChecked = $true }   # so para conferir o visual
 if ($env:KAUEMODZ_LAUNCHER_SNAPSHOT) {
     # so para conferir o visual: desenha a janela num PNG e sai, sem abrir nada
+    if ($env:KAUEMODZ_LAUNCHER_SNAPSHOT_PROGRESS) { $win.FindName('UpdateProgressPanel').Visibility='Visible'; $win.FindName('UpdateProgress').Value=42; $win.FindName('UpdateProgressPct').Text='42%'; $win.FindName('UpdateProgressText').Text='Baixando Kaue-Modz-update-v1.1.1.zip... 5,9 de 13,9 MB' }
     $win.Show(); $win.UpdateLayout()
     $rtb = New-Object Windows.Media.Imaging.RenderTargetBitmap ([int]$win.ActualWidth), ([int]$win.ActualHeight), 96, 96, ([Windows.Media.PixelFormats]::Pbgra32)
     $rtb.Render($win)

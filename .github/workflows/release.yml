@@ -36,7 +36,6 @@ jobs:
           exit 0
 
       - name: Baixar base StivenLVDK v3.8 e montar pacotes
-        if: steps.ver.outputs.exists == 'false'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -75,8 +74,7 @@ jobs:
           Compress-Archive -Path "$upd\*" -DestinationPath "Kaue-Modz-update-v$v.zip" -Force
           Get-ChildItem *.zip | ForEach-Object { "$($_.Name) $($_.Length) $((Get-FileHash $_.FullName -Algorithm SHA256).Hash)" }
 
-      - name: Criar Release
-        if: steps.ver.outputs.exists == 'false'
+      - name: Criar ou atualizar Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -96,7 +94,7 @@ jobs:
           - **Design novo completo v1.1**: launcher profissional e moderno em preto e vermelho, inspirado no Americas Launcher e no VODKA, exclusivo do Kauê Modz, com ícone novo vermelho.
           - **Aba Mods igual aos prints do VODKA**: Mods nativos com toggle, pasta de mods com Abrir pasta, lista de .dll/.asi com toggle e selo ViceHook, pasta extra de mods (Procurar...), Console e Atualizar.
           - **Aba Mods** igual à do VODKA: pasta ``bin\mods`` — o que você colocar dentro (.dll/.asi e pastas de dados do mod) é o mod; marcar/desmarcar ativa/desativa, e dá para desligar todos os mods nativos.
-          - **Atualização automática** pelo aviso no launcher.
+          - **Atualização automática com barra de progresso** pelo aviso no launcher: mostra MB baixados, % e instalação, sem travar a janela.
           - Dúvidas e ajuda pelo X: https://x.com/eukaueyago (sem servidor no Discord).
           - Geração de quadros até 6x (RTX 2000/3000), DLSS FG nativo (RTX 40/50), FSR 3 FG e XeSS FG/MVFG no AMD experimental, tudo em português, F10/F9 dentro do jogo.
 
@@ -105,4 +103,9 @@ jobs:
           Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo NVIDIA: **VODKA v0.6.3** de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
           "@
           Set-Content notes.md $notes -Encoding utf8
-          gh release create "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+          if (gh release view "v$v" --repo $env:GITHUB_REPOSITORY 2>$null) {
+            gh release upload "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --clobber
+            gh release edit "v$v" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+          } else {
+            gh release create "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+          }
