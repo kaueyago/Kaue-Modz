@@ -81,6 +81,7 @@ $env:LARP_PRELOAD_THREADS = '4'      # ETAPA 30/31: 4 threads compilando shaders
 # $env:LARP_UPSCALER_SCALE = '0.5'
 $env:LARP_DS_TRIGGERS = '1'
 $env:LARP_PROMPTS = 'auto'
+$env:LARP_LANGUAGE = 'pt-BR'   # VODKA 0.7.1: menu F10/HUD em portugues
 # ETAPA 40: cores do Kaue Modz (preto e vermelho) no F9 (HUD), no F10 (menu) e no aviso "Compiling pipelines".
 # Formato do VODKA: preset base + cores trocadas, separados por ';'. Para voltar ao laranja do VODKA, apague a linha.
 $env:LARP_OVERLAY_THEME = 'obsidian;bg=#0B0B0F;bg-elevated=#121218;surface=#181212;surface-hover=#241212;border=#2A2A36;border-strong=#5A1A1A;fg=#F2F2F5;fg-muted=#A3A3B5;fg-subtle=#7C7C8E;accent=#E10600'

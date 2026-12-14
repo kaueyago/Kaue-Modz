@@ -36,7 +36,6 @@ jobs:
           exit 0
 
       - name: Baixar base StivenLVDK v3.8 e montar pacotes
-        if: steps.ver.outputs.exists == 'false'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -50,7 +49,7 @@ jobs:
           $pkg = Join-Path $PWD 'Kauê Modz'
           Move-Item $launcher.Directory.Parent.FullName $pkg
           # overlay deste repositorio (sem .git/.github)
-          Get-ChildItem $PWD -Force | Where-Object { $_.Name -notin '.git', '.github', 'extract', 'base.zip', 'Kauê Modz' } | ForEach-Object {
+          Get-ChildItem $PWD -Force | Where-Object { $_.Name -notin '.git', '.github', 'extract', 'base.zip', 'vodka.zip', 'vodka-extract', 'Kauê Modz' } | ForEach-Object {
             Copy-Item $_.FullName $pkg -Recurse -Force
           }
           Remove-Item (Join-Path $pkg 'LEIA-STIVENLVDK.txt') -ErrorAction SilentlyContinue
@@ -58,6 +57,20 @@ jobs:
           Remove-Item (Join-Path $pkg 'StivenLVDK Launcher.exe') -ErrorAction SilentlyContinue
           Copy-Item (Join-Path $pkg 'LICENSE') (Join-Path $pkg 'LICENSE.txt') -Force
           if (-not (Test-Path (Join-Path $pkg 'bin\mods'))) { New-Item -ItemType Directory -Force (Join-Path $pkg 'bin\mods') | Out-Null }
+
+          # nucleo VODKA mais novo (v0.7.1, hash conferido): troca vodka.exe + shader-replace
+          $vurl = 'https://github.com/skuza-oss/vodka/releases/download/v0.7.1/vodka-win64.zip'
+          Invoke-WebRequest -Uri $vurl -OutFile vodka.zip -UseBasicParsing
+          $vhash = (Get-FileHash vodka.zip -Algorithm SHA256).Hash
+          if ($vhash -ne '6A71A72E4FF896DDA4811592E2CF4F1107B3929305F9E206E0D177A18BF158FF') { throw "hash do vodka nao confere: $vhash" }
+          Expand-Archive vodka.zip -DestinationPath vodka-extract -Force
+          Copy-Item 'vodka-extract\vodka.exe' (Join-Path $pkg 'bin\vodka.exe') -Force
+          if (Test-Path (Join-Path $pkg 'bin\shader-replace')) { Remove-Item (Join-Path $pkg 'bin\shader-replace') -Recurse -Force }
+          Copy-Item 'vodka-extract\shader-replace' (Join-Path $pkg 'bin\shader-replace') -Recurse -Force
+          New-Item -ItemType Directory -Force (Join-Path $pkg 'bin\licencas-vodka') | Out-Null
+          Copy-Item 'vodka-extract\licenses\*' (Join-Path $pkg 'bin\licencas-vodka') -Force
+          Copy-Item 'vodka-extract\CHANGELOG.md' (Join-Path $pkg 'bin\VODKA-CHANGELOG.md') -Force
+          "vodka.exe $((Get-Item (Join-Path $pkg 'bin\vodka.exe')).Length) $((Get-FileHash (Join-Path $pkg 'bin\vodka.exe')).Hash)"
           # compila o exe do launcher com o icone novo
           $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
           & $csc /target:winexe /reference:System.IO.Compression.FileSystem.dll "/win32icon:$pkg\bin\assets\icon.ico" "/out:$pkg\Kauê Modz Launcher.exe" "$pkg\bin\assets\launcher-exe.cs"
@@ -67,16 +80,20 @@ jobs:
           # pacote de atualizacao: so os arquivos deste repo + exe novo (o launcher baixa este)
           $upd = Join-Path $PWD 'update-stage'
           New-Item -ItemType Directory -Force $upd | Out-Null
-          Get-ChildItem $PWD -Force | Where-Object { $_.Name -notin '.git', '.github', 'extract', 'base.zip', 'Kauê Modz', 'update-stage', "Kaue-Modz-v$v.zip" } | ForEach-Object {
+          Get-ChildItem $PWD -Force | Where-Object { $_.Name -notin '.git', '.github', 'extract', 'base.zip', 'vodka.zip', 'vodka-extract', 'Kauê Modz', 'update-stage', "Kaue-Modz-v$v.zip" } | ForEach-Object {
             Copy-Item $_.FullName $upd -Recurse -Force
           }
           Copy-Item (Join-Path $pkg 'Kauê Modz Launcher.exe') $upd -Force
+          New-Item -ItemType Directory -Force (Join-Path $upd 'bin') | Out-Null
+          Copy-Item (Join-Path $pkg 'bin\vodka.exe') (Join-Path $upd 'bin\vodka.exe') -Force
+          if (Test-Path (Join-Path $upd 'bin\shader-replace')) { Remove-Item (Join-Path $upd 'bin\shader-replace') -Recurse -Force }
+          Copy-Item (Join-Path $pkg 'bin\shader-replace') (Join-Path $upd 'bin\shader-replace') -Recurse -Force
+          Copy-Item (Join-Path $pkg 'bin\VODKA-CHANGELOG.md') (Join-Path $upd 'bin\VODKA-CHANGELOG.md') -Force
           Copy-Item (Join-Path $pkg 'Kauê Modz Launcher.exe') 'Kaue-Modz-Launcher.exe' -Force
           Compress-Archive -Path "$upd\*" -DestinationPath "Kaue-Modz-update-v$v.zip" -Force
           Get-ChildItem *.zip | ForEach-Object { "$($_.Name) $($_.Length) $((Get-FileHash $_.FullName -Algorithm SHA256).Hash)" }
 
-      - name: Criar Release
-        if: steps.ver.outputs.exists == 'false'
+      - name: Criar ou atualizar Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -96,13 +113,18 @@ jobs:
           - **Design novo completo v1.1**: launcher profissional e moderno em preto e vermelho, inspirado no Americas Launcher e no VODKA, exclusivo do Kauê Modz, com ícone novo vermelho.
           - **Aba Mods igual aos prints do VODKA**: Mods nativos com toggle, pasta de mods com Abrir pasta, lista de .dll/.asi com toggle e selo ViceHook, pasta extra de mods (Procurar...), Console e Atualizar.
           - **Aba Mods** igual à do VODKA: pasta ``bin\mods`` — o que você colocar dentro (.dll/.asi e pastas de dados do mod) é o mod; marcar/desmarcar ativa/desativa, e dá para desligar todos os mods nativos.
-          - **Atualização automática** pelo aviso no launcher.
+          - **Atualização automática com barra de progresso** pelo aviso no launcher: mostra MB baixados, % e instalação, sem travar a janela.
           - Dúvidas e ajuda pelo X: https://x.com/eukaueyago (sem servidor no Discord).
           - Geração de quadros até 6x (RTX 2000/3000), DLSS FG nativo (RTX 40/50), FSR 3 FG e XeSS FG/MVFG no AMD experimental, tudo em português, F10/F9 dentro do jogo.
 
           ### Créditos
           Build feita por **Kauê Modz**: https://www.youtube.com/@eukaueyago · https://x.com/eukaueyago
-          Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo NVIDIA: **VODKA v0.6.3** de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
+          Base: **StivenLVDK v3.8**, de Stiven Melo (GPL-3.0). Núcleo principal: **VODKA v0.7.1** (tudo do 0.6.3 pra frente: saves em segundo plano, FOV 1ª pessoa, Mods/VISE, partículas e shaders corrigidos) de skuza (GPL-3.0). Núcleo AMD: **larp-amd 4.7.3** de iceboerg00 (GPL-3.0-or-later), fork do **Larp/LarpCity**. **MFG Super Motion** (dlssg_sm86) por sdli1995 (MIT). **VI-Ultrawide** de outcome. NVIDIA Streamline/DLSS, AMD FSR e Intel XeSS seguem as licenças próprias.
           "@
           Set-Content notes.md $notes -Encoding utf8
-          gh release create "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+          if (gh release view "v$v" --repo $env:GITHUB_REPOSITORY 2>$null) {
+            gh release upload "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --clobber
+            gh release edit "v$v" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+          } else {
+            gh release create "v$v" "Kaue-Modz-v$v.zip" "Kaue-Modz-update-v$v.zip" "Kaue-Modz-Launcher.exe" --repo $env:GITHUB_REPOSITORY --title "Kauê Modz v$v" --notes-file notes.md
+          }
