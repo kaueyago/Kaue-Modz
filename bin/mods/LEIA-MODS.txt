@@ -1,0 +1,2 @@
+Coloque aqui os mods (.dll ou .asi). O que estiver nesta pasta e o mod.
+Pastas de dados do mod ficam aqui dentro, ao lado do .asi/.dll.
